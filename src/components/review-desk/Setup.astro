@@ -8,7 +8,7 @@ import { setups } from './content';
       <p class="micro">{item.label} · {item.context}</p>
       <h3>{item.title}</h3>
       <p>{item.body}</p>
-      <pre aria-label={`${item.label} example`}><code>{item.code}</code></pre>
+      <pre aria-label={`${item.label} example`}><code>{item.code.startsWith('/mortis') ? <><span class="cmd">/mortis</span>{item.code.slice('/mortis'.length)}</> : item.code}</code></pre>
       <a class="under" href={item.href}>{item.link}</a>
     </article>)}
   </div>
@@ -24,6 +24,7 @@ import { setups } from './content';
   .setup-card h3 { font-size: clamp(23px, 2vw, 30px); line-height: 1.05; letter-spacing: -.045em; }
   .setup-card > p:not(.micro) { color: var(--soft); }
   .setup-card pre { align-self: stretch; margin-top: 4px; padding: 14px 16px; border-radius: .625rem; background: #1f1f1f; color: #f5f4ef; font: 13.5px/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .setup-card .cmd { color: #ff8456; }
   .setup-card a { justify-self: start; }
   @media (max-width: 860px) {
     .setup-cards { grid-template-columns: minmax(0, 1fr); }
