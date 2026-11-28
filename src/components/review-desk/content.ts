@@ -10,8 +10,9 @@ export const captures = {
   graph: ['Code graph', 'Follow indexed imports around reminders.py at commit fc902bd to see which files depend on one another.', 1280, 720],
 } as const;
 export type Capture = keyof typeof captures;
-const urls = import.meta.glob<string>('../../../assets/code-mortis-*.svg', { eager: true, query: '?url', import: 'default' });
-export const captureUrl = (key: Capture) => urls[`../../../assets/code-mortis-${key}.svg`];
+// Vector illustrations of the App drawn for the homepage (fictional data, not screenshots).
+const urls = import.meta.glob<string>('../../../assets/landing/code-mortis-*.svg', { eager: true, query: '?url', import: 'default' });
+export const captureUrl = (key: Capture) => urls[`../../../assets/landing/code-mortis-${key}.svg`];
 
 export const setups = [
   { key: 'engine', label: 'Engine', context: 'Terminal & Python', title: 'Review before you push.', body: 'Preview the files Mortis would analyze without contacting a provider. When you are ready, connect your model and review the same staged changes. The CLI keeps run history locally.', file: 'Terminal · in a Git repository', code: 'uv tool install mortis-engine\nmortis review --staged --preview', href: '/docs/engine/cli/', link: 'Open the CLI guide', extra: 'Use the Python library', extraHref: '/docs/engine/python/' },

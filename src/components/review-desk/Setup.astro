@@ -1,16 +1,31 @@
 ---
 import { setups } from './content';
-interface Props { compact?: boolean }
-const { compact = false } = Astro.props;
 ---
-<section class:list={['setup', { 'setup-section section shell': !compact }]} id="setup" aria-label="Ways to use Mortis">
-  {!compact && <header class="section-head"><p class="kicker">Engine / Action / App</p><h2>Three ways to <em>run Mortis.</em></h2><p>Start at the point where you already review code. Each setup has its own guide.</p></header>}
-  <div class="setup-console" data-switch>
-    <div class="tabbar" role="tablist" aria-label="Choose your Mortis setup">{setups.map((item, i) => <button type="button" role="tab" id={`setup-tab-${item.key}`} aria-controls={`setup-${item.key}`} aria-selected={i === 0} tabindex={i ? -1 : 0}>{item.label}</button>)}</div>
-    {setups.map((item, i) => <div class="setup-content" id={`setup-${item.key}`} role="tabpanel" aria-labelledby={`setup-tab-${item.key}`} hidden={i !== 0}>
-      <p class="micro">{item.context}</p><h3>{item.title}</h3><p>{item.body}</p>
-      <div class="code-sample"><div class="code-top"><span>{item.file}</span><button type="button" data-copy aria-label={`Copy ${item.label} example`}>Copy</button></div><pre><code>{item.code}</code></pre></div>
-      <div class="guide-links"><a href={item.href}>{item.link} <span aria-hidden="true">↗</span></a><a href={item.extraHref}>{item.extra}</a></div>
-    </div>)}
+<section class="setup section shell" id="setup" aria-labelledby="setup-title">
+  <header class="setup-head"><p class="kicker">Engine / Action / App</p><h2 id="setup-title">Three ways to <em>run Mortis.</em></h2><p>Start at the point where you already review code. Each setup has its own guide.</p></header>
+  <div class="setup-cards">
+    {setups.map((item) => <article class="setup-card">
+      <p class="micro">{item.label} · {item.context}</p>
+      <h3>{item.title}</h3>
+      <p>{item.body}</p>
+      <pre aria-label={`${item.label} example`}><code>{item.code}</code></pre>
+      <a class="under" href={item.href}>{item.link}</a>
+    </article>)}
   </div>
 </section>
+
+<style>
+  .setup-head { max-width: 720px; margin: 0 auto 52px; text-align: center; }
+  .setup-head .kicker { margin-bottom: 18px; color: #a64222; }
+  .setup-head > p:not(.kicker) { margin: 18px auto 0; max-width: 44ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.58; color: var(--soft); }
+  .setup-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); }
+  /* Subgrid keeps the code blocks and links of the three cards on the same lines. */
+  .setup-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 14px; align-items: start; min-width: 0; padding: 16px 0 24px; border-top: 2px solid var(--ink); }
+  .setup-card h3 { font-size: clamp(23px, 2vw, 30px); line-height: 1.05; letter-spacing: -.045em; }
+  .setup-card > p:not(.micro) { color: var(--soft); }
+  .setup-card pre { align-self: stretch; margin-top: 4px; padding: 14px 16px; border-radius: .625rem; background: #1f1f1f; color: #f5f4ef; font: 13.5px/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .setup-card a { justify-self: start; }
+  @media (max-width: 860px) {
+    .setup-cards { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

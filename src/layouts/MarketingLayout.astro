@@ -1,6 +1,7 @@
 ---
 import '../styles/review-desk.css';
 import DeskMasthead from '../components/DeskMasthead.astro';
+import raven from '../assets/orange/raven-orange.svg';
 import SiteHead from '../components/SiteHead.astro';
 
 interface Props {
@@ -26,19 +27,24 @@ const {
       <DeskMasthead />
     </header>
     <main id="main"><slot /></main>
-    <footer>
+    <footer class="night-footer">
       <div class="shell final">
-        <div><p class="kicker">Start with your repository</p><h2>Open your own workspace.</h2></div>
+        <div>
+          <h2>Start with a <em>preview.</em></h2>
+          <pre><code>uv tool install mortis-engine
+mortis review --preview</code></pre>
+        </div>
         <div class="closing-links">
-          <a href="/docs/engine/cli/">Install the Engine ↗</a>
-          <a href="/docs/action/setup/">Add the Action ↗</a>
-          <a href="/docs/app/deployment/">Deploy the App ↗</a>
+          <a href="/docs/">Read the docs</a>
+          <a href="/comparison/">Compare tools</a>
         </div>
       </div>
       <nav class="site-links shell" aria-label="Site links">
-        <a href="/docs/">Documentation</a>
-        <a href="/comparison/">Compare tools</a>
-        <a href="https://github.com/code-mortis/mortis-engine">GitHub ↗</a>
+        <img src={raven.src} width="22" height="18" alt="" />
+        <span>Code Mortis</span>
+        <a href="/docs/">Docs</a>
+        <a href="/comparison/">Compare</a>
+        <a href="https://github.com/code-mortis/mortis-engine">GitHub</a>
       </nav>
     </footer>
     <dialog id="capture-dialog" aria-labelledby="capture-title">
