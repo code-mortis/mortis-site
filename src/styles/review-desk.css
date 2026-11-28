@@ -46,7 +46,7 @@
 .primary:active { transform: translateY(1px); }
 .secondary,.under,.guide-links a,.closing-links a { font-size: 14px; font-weight: 600; }
 .under,.guide-links a,.closing-links a { text-decoration: underline !important; text-decoration-thickness: 1px !important; text-underline-offset: 5px; }
-.section,.tour { padding-block: clamp(60px,7.8vw,124px); }
+.section,.tour { padding-block: clamp(60px,7.8vw,96px); }
 .section-head { min-width: 0; }
 .section-head .kicker { margin-bottom: 20px; }
 .section-head>p:not(.kicker) { max-width: 45ch; font-size: clamp(16px,1.25vw,19px); line-height: 1.58; color: var(--soft); margin-top: 19px; }
