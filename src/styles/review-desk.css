@@ -272,3 +272,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .night-footer .site-links { align-items: center; color: var(--soft); }
 .night-footer .site-links a { text-decoration: none; }
 .night-footer .site-links img { display: block; width: 22px; height: auto; }
+/* Inline code in light sections sits on a pale pill, as in the mockup. */
+.review-desk main :is(.agents, .questions) p code,
+.review-desk main .questions dd code { padding: 1px 5px; border-radius: 3px; background: #eaece9; color: var(--ink); font-family: var(--mono); font-size: .92em; }
