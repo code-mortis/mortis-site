@@ -121,6 +121,10 @@ html:has(dialog[open]) { overflow: hidden; }
 /* Review Desk makes the product tour part of the first fold. */
 .review-desk { font-family: "Mortis Inter", Arial, sans-serif; --paper: #f8f9f7; --ink: #202128; --soft: #545662; --line: #d3d5d4; }
 .review-desk .nav-ground { background: var(--paper); border-bottom: 1px solid #dfe0dd; }
+/* Masthead links: muted until hovered; the current page gets an orange underline, as in the night bar option. */
+.review-desk .nav-ground .desk-mast nav a { color: #545662; padding-block: 4px; }
+.review-desk .nav-ground .desk-mast nav a:hover { color: #202128; text-decoration: none; }
+.review-desk .nav-ground .desk-mast nav a[aria-current] { color: #202128; text-decoration: none; box-shadow: inset 0 -2px #ff8456; }
 .review-desk { --mast-height: 72px; }
 .review-desk .mast { min-height: var(--mast-height); }
 .review-desk .compare { padding: 7px 15px; border: 1px solid var(--line); border-radius: 22px; }
