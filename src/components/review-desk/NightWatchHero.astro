@@ -51,6 +51,11 @@ const source = [
       <a class="deploy" href="#setup">Install Mortis</a>
       <a class="sample" href="https://github.com/code-mortis/mortis-engine/pull/21#discussion_r4681869466">Read a real Mortis review on GitHub <span aria-hidden="true">↗</span></a>
     </div>
+    <div class="watch-command code-sample">
+      <span><span class="prompt" aria-hidden="true">$</span> <code>uv tool install mortis-engine</code></span>
+      <button type="button" data-copy aria-label="Copy the install command">Copy</button>
+    </div>
+    <p class="watch-hint">Then run <code>mortis review --preview</code> in any Git repository.</p>
   </div>
 </section>
 
@@ -131,9 +136,42 @@ const source = [
   .watch-links .deploy:active { transform: translateY(1px); }
   .watch-links .sample { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
   .watch-links a:focus-visible { outline: 2px solid #ffc09e; outline-offset: 5px; }
+  .watch-command {
+    max-width: 470px;
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 12px 12px 18px;
+    border: 1px solid #3d3d3a;
+    border-radius: 10px;
+    background: #1f1f1f;
+    color: #f8f3e9;
+    font: 15px/1.5 var(--mono);
+  }
+  .watch-command .prompt { color: #ff8456; }
+  .night-watch .watch-command button {
+    flex: none;
+    min-height: 32px;
+    padding: 6px 12px;
+    border: 1px solid #51514e;
+    border-radius: 6px;
+    background: #262624;
+    color: #f5f4ef;
+    font: 600 13px "Mortis Inter", Arial, sans-serif;
+  }
+  .night-watch .watch-command button:hover { border-color: #bdbdb6; }
+  .watch-command button:focus-visible { outline: 2px solid #ffc09e; outline-offset: 3px; }
+  .night-watch .watch-hint { max-width: none; margin-top: 10px; font: 13px/1.5 var(--mono); color: #8f8e88; }
+  .watch-hint code { color: #c9c8ba; }
   @media (max-width: 860px) {
     .night-watch { grid-template-columns: minmax(0, 1fr); grid-template-areas: "print" "copy"; row-gap: 20px; }
     .print { max-width: 340px; }
+  }
+  @media (max-width: 480px) {
+    .watch-command { gap: 8px; padding: 10px 8px 10px 12px; font-size: 12.5px; white-space: nowrap; }
+    .night-watch .watch-command button { padding-inline: 10px; }
   }
   @media (max-width: 378px) {
     .watch-links { flex-direction: column; align-items: start; gap: 2px; margin-top: 16px; }
