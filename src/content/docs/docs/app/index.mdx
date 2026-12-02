@@ -9,7 +9,7 @@ import DocCapture from '../../../../components/DocCapture.astro';
 import overview from '../../../../../assets/docs/code-mortis-overview.svg';
 import activity from '../../../../../assets/docs/code-mortis-activity.svg';
 
-The [Code Mortis App](https://github.com/code-mortis/code-mortis) v0.1.4 runs Mortis Engine 0.1.9 for AI analysis and its own Trivy integration for dependency, secret, and configuration checks. Reviews, findings, coverage, and model usage are saved on your instance. The AI provider you select receives eligible source and diffs during analysis.
+The [Code Mortis App](https://github.com/code-mortis/code-mortis) v0.1.5 runs Mortis Engine 0.1.9 for AI analysis and its own Trivy integration for dependency, secret, and configuration checks. Reviews, findings, coverage, and model usage are saved on your instance. The AI provider you select receives eligible source and diffs during analysis.
 
 ## In this section
 
@@ -24,6 +24,12 @@ Use the pull request inbox to search across repositories you can access. Open a 
 Select a day in the activity calendar to see its review and scan counts.
 
 <DocCapture image={activity} alt="The repository activity calendar showing five reviews and two security scans on the selected day." />
+
+## Ask about a repository
+
+Open **Repository chat** to ask about a repository's code and saved findings. Each chat is private to you and reads code, findings, and the optional code graph at the commit it recorded. Start a chat from a pull request with **Ask about this PR** to focus on its changes. Answers cite their sources, link to findings, and can include saved documents, charts, and diagrams. Choose the model and reasoning effort for each message. Administrators turn chat on and set its connection, model, and limits in **Repository settings → Chat**.
+
+## Review analytics
 
 Open **Analytics** for a repository to filter reviews, findings, reported token usage, and security results by date, or download the figures as CSV. Administrators manage workspace members in Settings. GitHub installation access and repository permissions also determine which repositories each member can see and change.
 
