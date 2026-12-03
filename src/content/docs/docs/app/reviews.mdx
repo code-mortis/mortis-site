@@ -21,6 +21,8 @@ To review new commits on open, non-draft pull requests, turn on **Automatically 
 
 Use the repository's **Custom rules** page to add project-specific review instructions. Set file paths or globs to limit where a rule applies, or leave both empty to apply it to all files. The **Project context** and **Pull request reviews** sections of repository settings control shared exclusions, review sensitivity, and run limits.
 
+Administrators set shared values for a GitHub organization in **Organization settings**. New repositories copy the organization's AI connection, model, review, scan and chat defaults, and their reviews stay off until an administrator turns them on. **Apply to existing repositories** shows a preview before it changes repositories. Organization path exclusions and project context add to each repository's own values. The organization's **Custom rules** page holds glob-targeted rules. Reviews apply workspace, organization and repository rules in that order. In the **Budget** section, an optional monthly token budget warns administrators in the inbox at 80% and 100%. It never stops work.
+
 ### Follow a finding through the next commit
 
 Open a finding to read its path, lines, evidence, and any proposed replacement. Resolve it, dismiss it with a reason, or reopen it from the drawer. When automatic resolution is enabled, Mortis verifies earlier evidence against the new PR head before resolving a linked GitHub thread. An uncertain result leaves the finding open.

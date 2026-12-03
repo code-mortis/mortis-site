@@ -7,7 +7,7 @@ description: Enable indexing and follow dependencies through the source at a spe
 
 The App image includes Code Graph. In repository settings, turn on **Code graph** and save to start indexing. The sync service runs the graph worker and starts an isolated parser for extraction.
 
-After indexing, open the repository's **Code graph** page to explore file dependencies at the indexed revision. Search for a file, focus its neighborhood, and follow an import to the indexed source. The graph describes imports at that commit.
+After indexing, open the repository's **Code graph** page to explore file dependencies at the indexed revision. Search for a file, focus its neighborhood, and follow an import to the indexed source. The graph describes imports at that commit. Indexing skips the same files as reviews, including organization path exclusions. Saving new organization exclusions indexes the affected repositories again.
 
 Refreshes retry after GitHub rate limits or temporary server errors. If indexing still fails, check **Code graph** in repository settings for the cause and recovery steps.
 
