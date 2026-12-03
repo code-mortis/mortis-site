@@ -44,6 +44,6 @@ Action v0.2.4 also rechecks previously reviewed Python importers when a module-l
 
 When upgrading from v0.2.4 to v0.2.5, keep the same `MORTIS_STATE_KEY`. The first incremental review checks the full PR diff and carries forward open findings from the saved history.
 
-When upgrading from v0.2.5 to the v0.2.6 release candidate, keep the same `MORTIS_STATE_KEY`. Engine 0.1.11 changes its file policy, so the first incremental review checks the full PR diff. Reviews then include files that earlier releases excluded, such as `src/api.key.ts`. Names with a `.pem`, `.key`, `.p12` or `.pfx` part, such as `server.key.bak`, stay excluded.
+When upgrading from v0.2.5 to v0.2.6, keep the same `MORTIS_STATE_KEY`. Engine 0.1.11 changes its file policy, so the first incremental review checks the full PR diff. Reviews then include files that earlier releases excluded, such as `src/api.key.ts`. Names with a `.pem`, `.key`, `.p12` or `.pfx` part, such as `server.key.bak`, stay excluded.
 
 The job summary and PR comment list reviewed and reused files. The PR comment keeps earlier open findings from the saved history. With `auto_resolve = true` under `[review]`, Mortis can resolve a matching inline thread after the Engine verifies the fix at the current PR head.
