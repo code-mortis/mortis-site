@@ -35,7 +35,7 @@ Run `mortis runs` in the same repository to find its run IDs. Substitute an ID f
 
 Resumed reviews and scans use their saved limits, concurrency, and assessment policy. Resumed reviews keep their saved caller scope and line numbering. Older runs keep their batched assessment behavior. A dispatched request with unknown usage keeps its token reservation.
 
-The Engine 0.1.9 candidate starts a new scan with observations from scans and confirmed assessment retries that finished in the same scope before it began. This includes observations from overlapping scans. Resume keeps the original scan history and analysis policy. If Trivy drops a check that the scan already used, the resumed report lists the affected path and withholds the grade.
+Starting with Engine 0.1.9, a new scan starts with observations from scans and confirmed assessment retries that finished in the same scope before it began. This includes observations from overlapping scans. Resume keeps the original scan history and analysis policy. If Trivy drops a check that the scan already used, the resumed report lists the affected path and withholds the grade.
 
 In Engine 0.1.7, each review candidate has its own assessment attempt, even when candidates have identical content. To continue an interrupted retry, run `mortis assess --resume RETRY_RUN_ID` with the retry's own run ID. Mortis reuses its saved response when available.
 

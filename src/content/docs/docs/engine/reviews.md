@@ -19,7 +19,7 @@ Mortis takes a snapshot of your changes, reviews eligible files, and checks cand
 | `mortis review --all` | Every eligible tracked file in the current commit |
 | `mortis review --all --head main` | Every eligible tracked file at the tip of local `main` |
 
-Add `--preview` to any of these scopes to check your selection. Use `--repo PATH` to select another local clone. For optional code graph context, build the parser image with `mortis graph build` (requires Docker), then pass `--graph` to the review. After upgrading to Engine 0.1.6, rerun `mortis graph build` before using graph context. The new image uses Python 3.15, Tree-sitter 0.27 and updated C# and PHP grammars. A review can use available graph facts when graph coverage is incomplete.
+Add `--preview` to any of these scopes to check your selection. Use `--repo PATH` to select another local clone. For optional code graph context, build the parser image with `mortis graph build` (requires Docker), then pass `--graph` to the review. After upgrading to Engine 0.1.10, rerun `mortis graph build` before using graph context. The new image, `mortis-engine-parser:0.1.4`, uses Python 3.15 and Tree-sitter 0.27 and also resolves absolute Python imports of unique local modules. Review context still uses relative-file imports only. A review can use available graph facts when graph coverage is incomplete.
 
 In Engine 0.1.7, the terminal lists paths where optional graph context was dropped to fit a discovery request. The JSON report lists the affected review units in `code_graph.discovery_omissions`. Read `coverage` for the outcome of the source review.
 
