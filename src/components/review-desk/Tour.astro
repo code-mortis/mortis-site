@@ -1,36 +1,75 @@
 ---
 import CaptureFrame from './Capture.astro';
 import { type Capture } from './content';
-// The code graph leads across the top; the other three views sit below it, all visible at once.
-const [graph, ...views] = [
-  ['graph', 'Follow the imports.', 'One index of your repository at a commit. Search a file, see its imports in both directions, and open the source.'],
-  ['activity-light', 'Revisit a day of work.', 'Five reviews and two security scans, linked to the runs that produced them.'],
-  ['pull-overview-light', 'Read a change in groups.', 'Related files gather into changes you inspect together, then you read the diff.'],
-  ['overview-light', 'See where the team left off.', 'Open findings and the latest review and scan results, in one place.'],
-] satisfies [Capture, string, string][];
+// The tour is one card with three steps: the code graph, repository chat and custom rules. A progress bar plays them in turn.
+const graph: Capture = 'graph';
+const rules = [
+  ['Billing periods include their last day', 'src/billing/**', 'Active'],
+  ['Money uses Decimal, never float', 'src/invoices/**', 'Active'],
+  ['Queue each reminder once', 'src/billing/reminders.py', 'Active'],
+  ['Retry webhooks with backoff', 'src/webhooks/*.py', 'Inactive'],
+];
 ---
 <section id="tour" class="tour">
   <div class="shell">
     <header class="section-head"><p class="kicker">Code Mortis App</p><h2>A closer look at <em>the repository.</em></h2><p class="micro">Sample repository / ledger · commit fc902bd</p></header>
     <div class="tour-bento" role="group" aria-label="Explore the repository">
-      <article class="tour-card tour-wide">
-        <div class="tour-text">
-          <p class="graph-label">App · Code graph</p>
-          <h3>{graph[1]}</h3>
-          <p>{graph[2]}</p>
-          <div class="graph-uses">
-            <p class="graph-uses-label">The same graph powers</p>
-            <ul><li>PR reviews</li><li>Repository chat</li><li>MCP agents</li><li>CLI</li></ul>
-          </div>
-          <p class="graph-stat"><span>fc902bd</span>647 files · 1,215 resolved imports</p>
-          <div class="graph-legend"><span class="out">imports</span><span class="in">imported by</span></div>
-          <div class="graph-actions"><a class="graph-primary" href="/docs/app/code-graph/">Open the code graph guide</a><a class="graph-secondary" href="/docs/app/mcp-and-api/#connect-scripts-and-agents">Connect an agent</a></div>
+      <article class="tour-card tour-wide tour-steps" data-tour-steps>
+        <div class="tour-progress" role="tablist" aria-label="Tour steps">
+          <button type="button" role="tab" id="tour-tab-graph" aria-controls="tour-graph" aria-selected="true"><span class="tour-bar"><span></span></span><span><b>01</b> Follow the imports</span></button>
+          <button type="button" role="tab" id="tour-tab-chat" aria-controls="tour-chat" aria-selected="false" tabindex="-1"><span class="tour-bar"><span></span></span><span><b>02</b> Ask about the repository</span></button>
+          <button type="button" role="tab" id="tour-tab-rules" aria-controls="tour-rules" aria-selected="false" tabindex="-1"><span class="tour-bar"><span></span></span><span><b>03</b> Your code, your rules</span></button>
         </div>
-        <CaptureFrame view={graph[0]} />
+        <div class="tour-panel" role="tabpanel" id="tour-graph" aria-labelledby="tour-tab-graph">
+          <div class="tour-text">
+            <p class="graph-label">App · Code graph</p>
+            <h3>Follow the imports.</h3>
+            <p>One index of your repository at a commit. Search a file, see its imports in both directions, and open the source.</p>
+            <div class="graph-uses">
+              <p class="graph-uses-label">The same graph powers</p>
+              <ul><li>PR reviews</li><li>Repository chat</li><li>MCP agents</li><li>CLI</li></ul>
+            </div>
+            <p class="graph-stat"><span>fc902bd</span>647 files · 1,215 resolved imports</p>
+            <div class="graph-legend"><span class="out">imports</span><span class="in">imported by</span></div>
+            <div class="graph-actions"><a class="graph-primary" href="/docs/app/code-graph/">Open the code graph guide</a><a class="graph-secondary" href="/docs/app/mcp-and-api/#connect-scripts-and-agents">Connect an agent</a></div>
+          </div>
+          <CaptureFrame view={graph} />
+        </div>
+        <div class="tour-panel" role="tabpanel" id="tour-chat" aria-labelledby="tour-tab-chat" hidden>
+          <div class="tour-text">
+            <p class="graph-label">App · Repository chat</p>
+            <h3>Ask about the repository.</h3>
+            <p>Private chats read the code and saved findings at one commit. Every answer cites its sources.</p>
+          </div>
+          <div class="tour-screen" role="img" aria-label="Repository chat for ledger at fc902bd: asked why PR #42 changes the reminder check, the answer cites src/billing/reminders.py line 48 and the review of PR #42.">
+            <div class="screen-head"><b>Repository chat</b><span class="screen-chip">ledger</span><code>main · fc902bd</code></div>
+            <p class="screen-ask">Why does PR #42 change the reminder check?</p>
+            <p>Invoices due on the last day of the period got no reminder, because the loop compared due dates with <code>&lt;</code> <span class="screen-cite">1</span>. PR #42 uses <code>&lt;=</code>, and its review flagged the old line <span class="screen-cite">2</span>.</p>
+            <div>
+              <p class="screen-label">Sources (2)</p>
+              <p class="screen-row"><b>src/billing/reminders.py (line 48)</b><code>Code · main · fc902bd</code></p>
+              <p class="screen-row"><b>Reminders skip invoices due on the last day</b><code>Review · PR #42</code></p>
+            </div>
+            <p class="screen-input">Ask about ledger. Type <b>@</b> to add a file or a pull request.</p>
+          </div>
+        </div>
+        <div class="tour-panel" role="tabpanel" id="tour-rules" aria-labelledby="tour-tab-rules" hidden>
+          <div class="tour-text">
+            <p class="graph-label">App · Custom rules</p>
+            <h3>Your code, your rules.</h3>
+            <p>Add review instructions for matching files. Chat can suggest rules, and an administrator adds each one.</p>
+          </div>
+          <div class="tour-screen" role="img" aria-label="Custom rules for ledger: four repository rules with their target paths, three active and one inactive.">
+            <div class="screen-head"><b>Custom rules</b><span class="screen-buttons"><span>Suggest rules</span><span class="solid">Add rule</span></span></div>
+            <p class="screen-muted">Give Mortis instructions for matching files in pull request reviews.</p>
+            <div>
+              <p class="screen-label">Repository rules</p>
+              <p class="screen-rule screen-muted"><span>Rule</span><span>Targets</span><span>Status</span></p>
+              {rules.map(([name, targets, status]) => <p class="screen-rule"><b>{name}</b><code>{targets}</code><span class:list={['screen-chip', { active: status === 'Active' }]}>{status}</span></p>)}
+            </div>
+          </div>
+        </div>
       </article>
-      <div class="tour-row">
-        {views.map(([key, title, body]) => <article class="tour-card"><h3>{title}</h3><p>{body}</p><CaptureFrame view={key} /></article>)}
-      </div>
     </div>
   </div>
 </section>

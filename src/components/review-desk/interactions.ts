@@ -45,3 +45,27 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')
     setTimeout(() => { button.textContent = 'Copy'; }, 1800);
   });
 }
+
+// Repository tour: three tabs with a progress bar. CSS fills the bar; when it ends, the next step opens.
+const tour = document.querySelector<HTMLElement>('[data-tour-steps]');
+if (tour) {
+  const tabs = [...tour.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const show = (index: number, focus = false) => tabs.forEach((tab, i) => {
+    const selected = i === index;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    tab.classList.toggle('done', i < index);
+    document.getElementById(tab.getAttribute('aria-controls')!)!.hidden = !selected;
+    if (selected && focus) tab.focus();
+  });
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => show(i));
+    tab.addEventListener('animationend', () => show((i + 1) % tabs.length));
+    tab.addEventListener('keydown', event => {
+      const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+      if (step) { event.preventDefault(); show((i + step + tabs.length) % tabs.length, true); }
+    });
+  });
+  // The bar plays only while the tour is on screen.
+  new IntersectionObserver(([entry]) => tour.classList.toggle('playing', entry.isIntersecting), { threshold: 0.4 }).observe(tour);
+}
