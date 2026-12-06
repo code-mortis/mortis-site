@@ -14,10 +14,13 @@ const icons = {
   chart: '<path d="M3 20h18M6 16v-5M11 16V6M16 16v-8"/>',
   flow: '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/>',
   rules: '<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6zM9 12l2 2 4-4"/>',
+  scan: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',
 };
 type Icon = keyof typeof icons;
 const graphUses: [Icon, string][] = [['pr', 'PR reviews'], ['chat', 'Repository chat'], ['bot', 'MCP agents'], ['terminal', 'CLI']];
 const chatCreates: [Icon, string][] = [['plan', 'Plans'], ['file', 'Files'], ['chart', 'Charts'], ['flow', 'Flow diagrams'], ['rules', 'Proposed rules']];
+// Chat proposes these actions; each one runs only after the user confirms it.
+const chatActions: [Icon, string][] = [['pr', 'Start review'], ['scan', 'Run scan']];
 const rules = [
   ['Billing periods include their last day', 'src/billing/**', 'Active'],
   ['Money uses Decimal, never float', 'src/invoices/**', 'Active'],
@@ -55,20 +58,24 @@ const rules = [
             <p>Private chats read the code and saved findings at one commit. Every answer cites its sources.</p>
             <div class="graph-uses">
               <p class="graph-uses-label">The chat can create</p>
-              <ul>{chatCreates.map(([icon, label]) => <li><svg class="tag-icon" viewBox="0 0 24 24" aria-hidden="true" set:html={icons[icon]} />{label}</li>)}</ul>
+              <ul>{[...chatCreates, ...chatActions].map(([icon, label]) => <li><svg class="tag-icon" viewBox="0 0 24 24" aria-hidden="true" set:html={icons[icon]} />{label}</li>)}</ul>
             </div>
             <div class="graph-actions"><a class="graph-primary" href="/docs/app/#ask-about-a-repository">Open the chat guide</a></div>
           </div>
-          <div class="tour-screen" role="img" aria-label="Repository chat for ledger at fc902bd: asked why PR #42 changes the reminder check, the answer cites src/billing/reminders.py line 48 and the review of PR #42.">
-            <div class="screen-head"><b>Repository chat</b><span class="screen-chip">ledger</span><code>main · fc902bd</code></div>
-            <p class="screen-ask">Why does PR #42 change the reminder check?</p>
-            <p>Invoices due on the last day of the period got no reminder, because the loop compared due dates with <code>&lt;</code> <span class="screen-cite">1</span>. PR #42 uses <code>&lt;=</code>, and its review flagged the old line <span class="screen-cite">2</span>.</p>
-            <div>
-              <p class="screen-label">Sources (2)</p>
-              <p class="screen-row"><b>src/billing/reminders.py (line 48)</b><code>Code · main · fc902bd</code></p>
-              <p class="screen-row"><b>Reminders skip invoices due on the last day</b><code>Review · PR #42</code></p>
+          <div class="tour-screen tour-chat" role="img" aria-label="Repository chat for ledger at fc902bd: asked how a reminder gets queued, the chat reads src/billing/reminders.py and answers with a flow diagram from the nightly job to queue_reminder, citing line 48.">
+            <div class="agent-chat" aria-hidden="true">
+              <div class="agent-chat-bar"><span>Repository chat · ledger</span><span>main · fc902bd</span></div>
+              <div class="agent-chat-body">
+                <p class="agent-ask">How does a reminder get queued?</p>
+                <p class="agent-tool"><span><span class="dot">●</span> src/billing/reminders.py</span></p>
+                <p class="agent-answer">Each night the job loads open invoices, and <code>reminders.py</code> queues a reminder for each one due in the period.</p>
+                <div class="chat-artifact">
+                  <div class="chat-artifact-head"><span>Flow diagram</span></div>
+                  <p class="chat-diagram"><span class="node">Nightly job</span><span class="arrow">→</span><span class="node">Open invoices</span><span class="arrow">→</span><span class="node">due ≤ period end</span><span class="arrow">→</span><span class="node hit">queue_reminder()</span></p>
+                </div>
+                <p class="agent-source">Code · src/billing/reminders.py (line 48)</p>
+              </div>
             </div>
-            <p class="screen-input">Ask about ledger. Type <b>@</b> to add a file or a pull request.</p>
           </div>
         </div>
         <div class="tour-panel" role="tabpanel" id="tour-rules" aria-labelledby="tour-tab-rules" hidden>
