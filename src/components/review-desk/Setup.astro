@@ -6,23 +6,23 @@ const [engine, ...others] = setups;
   <header class="setup-head"><p class="kicker">Engine / Action / App</p><h2 id="setup-title">Three ways to <em>run Mortis.</em></h2><p>Start at the point where you already review code. Each setup has its own guide.</p></header>
   <div class="setup-cards">
     <article class="setup-card setup-main">
-      <p class="setup-label"><span>{engine.label} · {engine.context}</span><span class="start">Start here</span></p>
+      <p class="setup-label"><span>{engine.label} · {engine.context}</span></p>
       <h3>{engine.title}</h3>
       <p>{engine.body}</p>
-      <dl class="setup-facts">
-        <div><dt>Preview first</dt><dd>See which files Mortis would analyze before it contacts a provider.</dd></div>
-        <div><dt>Local history</dt><dd>The CLI keeps each run on your machine.</dd></div>
-        <div><dt>Python library</dt><dd>Import <code>preview_local</code> to check the scope from a script.</dd></div>
-      </dl>
+      <ol class="agent-steps">
+        <li><span>1</span><span><strong>Preview first</strong> to see the files, before any provider call.</span></li>
+        <li><span>2</span><span><strong>Keep each run</strong> in a local history on your machine.</span></li>
+        <li><span>3</span><span><strong>Import <code>preview_local</code></strong> to check the scope from a script.</span></li>
+      </ol>
       <pre class="setup-command" aria-label={`${engine.label} example`}><code>{engine.code.split('\n').map((line) => <span class="line"><span class="prompt" aria-hidden="true">$ </span>{line}</span>)}</code></pre>
       <div class="setup-actions"><a class="setup-primary" href={engine.href}>{engine.link}</a><a class="setup-secondary" href={engine.extraHref}>{engine.extra}</a></div>
     </article>
     <div class="setup-side">
       {others.map((item) => <article class="setup-card">
-        <p class="micro">{item.label} · {item.context}</p>
+        <p class="setup-label">{item.label} · {item.context}</p>
         <h3>{item.title}</h3>
         <p>{item.body}</p>
-        <pre aria-label={`${item.label} example`}><code>{item.code.startsWith('/mortis') ? <><span class="cmd">/mortis</span>{item.code.slice('/mortis'.length)}</> : item.code}</code></pre>
+        <pre aria-label={`${item.label} example`}><code>{item.code.startsWith('/mortis') ? <><span class="cmd">/mortis</span>{item.code.slice('/mortis'.length)}</> : item.code.split('\n').map((line) => <span class="line"><span class="prompt" aria-hidden="true">$ </span>{line}</span>)}</code></pre>
         <div class="setup-actions"><a class="setup-secondary" href={item.href}>{item.link}</a><a class="under" href={item.extraHref}>{item.extra}</a></div>
       </article>)}
     </div>
@@ -47,17 +47,14 @@ const [engine, ...others] = setups;
   .setup-cards .setup-main h3 { font-size: clamp(30px, 3vw, 44px); line-height: 1.02; letter-spacing: -.05em; }
   .setup-main > p:not(.setup-label) { max-width: 46ch; font-size: 17px; }
   .setup-label { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 600 12px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #ff7545; }
-  .setup-label .start { padding: 3px 10px; border-radius: 28px; background: #ff8456; color: #171916; font: 600 12px/1.5 "Mortis Inter", Arial, sans-serif; letter-spacing: 0; text-transform: none; }
-  .setup-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; }
-  .setup-facts div { padding-top: 13px; border-top: 1px solid var(--line); }
-  .setup-facts dt { font-size: 15px; font-weight: 600; }
-  .setup-facts dd { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--soft); }
-  .setup-facts code { font: 13px var(--mono); color: #ffab8e; }
-  /* As in the mockup: facts follow the text, the command and buttons sit at the bottom. Two classes outrank the global `.mock` margin reset in dev and build. */
-  .setup-main .setup-facts { margin-top: 10px; }
+  /* On the white cards the label uses the rust of the security card. */
+  .setup-side .setup-label { color: #a64222; }
+  /* As in the mockup: the steps follow the text, the command and buttons sit at the bottom. Two classes outrank the global `.mock` margin reset in dev and build. */
+  .setup-main .agent-steps { margin-top: 10px; }
+  .setup-main .agent-steps code { font: 13px var(--mono); color: #ffab8e; }
   .setup-main pre.setup-command { margin-top: auto; }
   .setup-main pre { padding: 18px 20px; border: 1px solid #3b3b38; background: #2a2a28; font-size: 15px; line-height: 1.7; }
-  .setup-main pre .line { display: block; }
+  .setup-card pre .line { display: block; }
   .setup-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
   .setup-actions a { min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; }
   .setup-actions .setup-primary { padding: 0 18px; border-radius: 28px; background: #ff8456; color: #171916; }
@@ -66,7 +63,6 @@ const [engine, ...others] = setups;
   .setup-actions .setup-primary:hover { background: #ffaa80; }
   .setup-actions .setup-secondary:hover { border-color: #797d81; }
   @media (max-width: 740px) {
-    .setup-facts { grid-template-columns: minmax(0, 1fr); }
     /* Keep each command on one line; scroll inside the box rather than break a flag. */
     .setup-main pre { padding: 14px 12px; font-size: 13px; white-space: pre; overflow-wrap: normal; overflow-x: auto; }
   }
