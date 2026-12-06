@@ -37,6 +37,8 @@ Resumed reviews and scans use their saved limits, concurrency, and assessment po
 
 Starting with Engine 0.1.9, a new scan starts with observations from scans and confirmed assessment retries that finished in the same scope before it began. This includes observations from overlapping scans. Resume keeps the original scan history and analysis policy. If Trivy drops a check that the scan already used, the resumed report lists the affected path and withholds the grade.
 
+Since Engine 0.1.12, a resumed review keeps the PR prompt it started with. A review saved by an earlier release resumes with that release's prompt.
+
 In Engine 0.1.7, each review candidate has its own assessment attempt, even when candidates have identical content. To continue an interrupted retry, run `mortis assess --resume RETRY_RUN_ID` with the retry's own run ID. Mortis reuses its saved response when available.
 
 Use `mortis triage` to record a decision about a finding. Supply the ID and current version from `mortis findings`, together with a reason. Review findings accept `dismissed` and `open`. Security findings accept `false_positive`, `accepted_risk`, and `open`. The original report stays available by run ID.

@@ -9,7 +9,7 @@ description: Choose the Git changes to review, inspect finding evidence, or ask 
 mortis review --connection work --progress
 ```
 
-Mortis takes a snapshot of your changes, reviews eligible files, and checks candidates against the pinned source before reporting findings. The output includes a run ID and coverage. With one saved profile, you can omit `--connection`.
+Mortis takes a snapshot of your changes, reviews eligible files, and checks candidates against the pinned source before reporting findings. Since Engine 0.1.12, the review also proposes likely defects on unchanged lines that a changed caller, lock, contract, or control flow makes reachable. Assessment confirms a defect when normal operation can trigger it and the supplied source does not rule it out. The output includes a run ID and coverage. With one saved profile, you can omit `--connection`.
 
 | Command | What it reviews |
 | --- | --- |
