@@ -255,14 +255,11 @@ html:has(dialog[open]) { overflow: hidden; }
 .review-desk .agents .section-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
 @media (max-width: 740px) {
 }
-/* App tour as a bento: the code graph across the top, the other three views below, nothing hidden behind tabs. */
+/* App tour: one dark card with three steps (code graph, repository chat, custom rules) and a progress bar that plays them. */
 .review-desk .tour .section-head > p.micro { max-width: none; margin-top: 18px; font-size: 12px; line-height: 1.5; color: var(--soft); }
 .review-desk .tour-bento { display: flex; flex-direction: column; gap: 20px; }
-.review-desk .tour-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 /* Cards sit on the light page in the same black as the Engine card; no outer panel. */
 .review-desk .tour-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 24px; border-radius: 16px; background: #1f1f1f; color: #f5f4ef; --soft: #bdbdb6; --line: #51514e; }
-/* The three views below the graph use the light framed cards of the Action and App setups. */
-.review-desk .tour-row .tour-card { border: 1px solid #d3d5d4; background: #fff; color: #202128; --soft: #545662; --line: #d3d5d4; }
 .review-desk .tour-card h3 { font-size: 20px; line-height: 1.15; font-weight: 600; letter-spacing: -.03em; }
 .review-desk .tour-card p { color: var(--soft); font-size: 14px; line-height: 1.5; }
 .review-desk .tour-card .capture { max-width: none; margin-top: auto; }
@@ -291,14 +288,53 @@ html:has(dialog[open]) { overflow: hidden; }
 .review-desk :is(.graph-actions, .agent-actions) :is(.graph-primary, .card-primary):hover { background: #ffaa80; }
 .review-desk :is(.graph-actions, .agent-actions) :is(.graph-secondary, .card-secondary) { border: 1px solid #51514e; color: #f5f4ef; }
 .review-desk :is(.graph-actions, .agent-actions) :is(.graph-secondary, .card-secondary):hover { border-color: #797d81; }
-/* Large graph that bleeds past the card edges; the card clips it and the text sits in front. */
-@media (min-width: 741px) {
-  .review-desk .tour-wide { position: relative; overflow: hidden; min-height: clamp(440px, 38vw, 540px); }
-  .review-desk .tour-wide .tour-text { position: relative; z-index: 1; max-width: 420px; }
-  .review-desk .tour-wide .capture { position: absolute; top: 50%; left: 30%; right: -4%; transform: translateY(-50%) scale(1.22); transform-origin: center; }
+/* Progress bar: each step fills in 7s, then the next step opens. It pauses on hover, on focus and off screen. */
+.review-desk .tour-steps { display: block; }
+.review-desk .tour-progress { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.review-desk .tour-progress button { display: flex; flex-direction: column; align-items: stretch; gap: 10px; box-shadow: none; min-height: 44px; padding: 0; border: 0; background: none; color: #afafaf; font: 12px/1.5 var(--mono); text-align: left; cursor: pointer; }
+.review-desk .tour-progress button b { margin-right: 6px; color: #f5f4ef; }
+.review-desk .tour-progress button:is([aria-selected="true"], :hover) { color: #f5f4ef; box-shadow: none; }
+.review-desk .tour-progress button:focus-visible { outline: 2px solid #ff7545; outline-offset: 4px; }
+.review-desk .tour-bar { display: block; height: 4px; overflow: hidden; border-radius: 2px; background: #3a3a38; }
+.review-desk .tour-bar span { display: block; height: 100%; background: #ff7545; transform: scaleX(0); transform-origin: left; }
+.review-desk .tour-progress .done .tour-bar span { transform: scaleX(1); }
+.review-desk .tour-progress [aria-selected="true"] .tour-bar span { animation: tour-fill 7s linear forwards; animation-play-state: paused; }
+.review-desk .tour-steps.playing:not(:hover, :focus-within) [aria-selected="true"] .tour-bar span { animation-play-state: running; }
+@keyframes tour-fill { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .review-desk .tour-progress [aria-selected="true"] .tour-bar span { animation: none; transform: scaleX(1); }
 }
-@media (max-width: 860px) {
-  .review-desk .tour-row { grid-template-columns: minmax(0, 1fr); }
+.review-desk .tour-panel { display: flex; flex-direction: column; gap: 24px; margin-top: 24px; }
+.review-desk .tour-panel[hidden] { display: none; }
+.review-desk .tour-panel .tour-text { flex: none; }
+/* Dark App screens for chat and rules (the App's dark theme). */
+.review-desk .tour-screen { display: flex; flex-direction: column; gap: 13px; padding: 18px; border: 1px solid #505050; border-radius: 10px; background: #262624; color: #f5f4ef; font-size: 14px; line-height: 1.5; }
+.review-desk .tour-screen p { max-width: none; margin: 0; color: inherit; font-size: inherit; }
+.review-desk .tour-screen code { font: 12px/1.5 var(--mono); color: #afafaf; }
+.review-desk .tour-screen p > code { color: inherit; font-size: 13px; }
+.review-desk .screen-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 15px; }
+.review-desk .screen-head .screen-buttons { display: flex; gap: 8px; margin-left: auto; }
+.review-desk .screen-buttons span { padding: 4px 12px; border: 1px solid #505050; border-radius: 8px; font-size: 13px; font-weight: 600; }
+.review-desk .screen-buttons .solid { border-color: #f5f4ef; background: #f5f4ef; color: #1f1f1f; }
+.review-desk .screen-chip { padding: 1px 9px; border-radius: 5px; background: #333331; color: #afafaf; font-size: 13px; font-weight: 600; }
+.review-desk .screen-chip.active { background: #2c3a29; color: #93c487; }
+.review-desk .tour-screen .screen-ask { align-self: flex-end; max-width: 80%; padding: 9px 14px; border-radius: 12px; background: #333331; }
+.review-desk .screen-cite { display: inline-block; padding: 0 6px; border-radius: 10px; background: #4a3129; color: #df8a6e; font-size: 12px; font-weight: 700; }
+.review-desk .tour-screen .screen-label { margin-bottom: 4px; font: 12px/1.5 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: #afafaf; }
+.review-desk .tour-screen .screen-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 8px 0; border-top: 1px solid #3b3b38; }
+.review-desk .tour-screen .screen-rule { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 9px 8px; border-top: 1px solid #3b3b38; }
+.review-desk .tour-screen .screen-rule.screen-muted { padding-block: 4px; border-top: 0; font-size: 12px; }
+.review-desk .tour-screen .screen-muted { color: #afafaf; }
+.review-desk .tour-screen .screen-input { padding: 10px 12px; border: 1px solid #505050; border-radius: 10px; background: #1f1f1f; color: #afafaf; }
+.review-desk .screen-input b { color: #f5f4ef; }
+/* Large graph that bleeds past the card edges; the card clips it and the text sits in front. Screens sit in the same place. */
+@media (min-width: 741px) {
+  .review-desk .tour-wide { position: relative; overflow: hidden; }
+  .review-desk .tour-panel { min-height: clamp(440px, 38vw, 540px); flex-direction: row; align-items: center; margin-top: 0; }
+  .review-desk .tour-wide .tour-text { position: relative; z-index: 1; max-width: 420px; }
+  /* The 16px moves the center below the progress bar, to the middle of the step. */
+  .review-desk .tour-wide .capture { position: absolute; top: calc(50% + 16px); left: 30%; right: -4%; transform: translateY(-50%) scale(1.22); transform-origin: center; }
+  .review-desk .tour-screen { position: absolute; top: calc(50% + 16px); right: clamp(20px, 3vw, 32px); width: 54%; transform: translateY(-50%); }
 }
 @media (max-width: 740px) {
   .review-desk .tour-card .capture { overflow: visible; }
