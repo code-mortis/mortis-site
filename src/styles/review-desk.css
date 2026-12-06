@@ -54,7 +54,7 @@
 .finding,.questions,.setup-section,.security-layout,.agents-layout {
   display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(28px,6vw,98px); align-items: start;
 }
-.tabbar,.tour-tabs { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.tabbar { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .mock [role=tab] { display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; padding: 10px 0; color: var(--soft); }
 .mock [role=tab][aria-selected=true] { color: var(--ink); box-shadow: inset 0 -2px currentColor; }
 .mock [role=tab]:hover { color: var(--ink); }
@@ -85,15 +85,6 @@
 .capture img { display: block; width: 100%; height: auto; aspect-ratio: 960 / 520; object-fit: contain; }
 .review-desk .review-settings-band { background: #1f1f1f; color: #f5f4ef; --ink: #f5f4ef; --soft: #bdbdb6; --line: #51514e; }
 .tour .section-head { margin-bottom: 32px; }
-.tour-tabs { border-bottom: 1px solid var(--line); column-gap: clamp(18px,3.3vw,52px); }
-.tour-tabs button[aria-selected=true] { box-shadow: inset 0 -2px var(--orange) !important; }
-.tour-panel { display: grid; grid-template-columns: minmax(0,.63fr) minmax(0,1.37fr); gap: clamp(22px,5vw,80px); align-items: center; padding-top: clamp(28px,3.3vw,54px); }
-.tour-story .micro { margin-bottom: 13px; }
-.tour-story h3 { max-width: 16ch; }
-.tour-story>p:not(.micro) { color: var(--soft); margin-top: 15px; max-width: 42ch; }
-.tour-story .inline-link { color: var(--orange); padding: 0; margin-top: 16px; text-decoration: underline; text-underline-offset: 4px; }
-.tour-panel .capture { justify-self: end; }
-.tour-panel:has(img[alt^="Code graph"]) .capture { justify-self: center; }
 .scan-panel h3 { font-size: clamp(23px,2.1vw,32px); }
 .scan-panel .capture { margin-top: 26px; }
 .agents { background: #edece5; color: #191919; --ink: #191919; --soft: #575955; --line: #bebeb7; }
@@ -138,7 +129,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .merge-drawing .tracks { stroke: #cecec7; stroke-width: 1.4; }
 .merge-drawing .tracks path:nth-child(2),.merge-drawing .tracks path:nth-child(4) { stroke: #de896a; }
 .merge-drawing .points { fill: #f8f9f7; stroke: #d76541; stroke-width: 2; }
-.review-desk .tour-panel { grid-template-columns: .62fr 1.38fr; }
 .review-desk .security-layout { grid-template-columns: .7fr 1.3fr; align-items: center; }
 .review-desk .security-layout .capture { justify-self: end; }
 .review-desk .agents { background: var(--paper); }
@@ -208,7 +198,6 @@ html:has(dialog[open]) { overflow: hidden; }
 @media(max-width:960px) {
   .mast { gap: 24px; }
   .mast nav { gap: 20px; }
-  .tour-panel { grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr); gap: 24px; }
 }
 @media(max-width:740px) {
   .shell { width: calc(100% - 36px); }
@@ -226,14 +215,10 @@ html:has(dialog[open]) { overflow: hidden; }
   .desk-hero p { max-width: 36ch; margin-top: 17px; }
   .desk-hero .actions { gap: 14px; }
   .merge-drawing { opacity: .45; }
-  .tour-tabs,.tabbar { gap: 0 16px; }
-  .tour-tabs button,.tabbar button { font-size: 13px; }
+  .tabbar { gap: 0 16px; }
+  .tabbar button { font-size: 13px; }
   .review-desk .security-layout { display: block; }
   .review-desk .security .scan-feature { margin-top: 20px; }
-  .tour-panel,.review-desk .tour-panel { grid-template-columns: 1fr; gap: 20px; padding-top: 24px; min-height: 0; }
-  .tour-panel .capture { justify-self: start; }
-  .tour-story h3 { max-width: 24ch; }
-  .tour-story p:not(.micro) { max-width: 48ch; }
   .review-desk .agent-example { padding: 0; }
   .final { flex-direction: column; align-items: start; padding-block: 40px; }
   .site-links { font-size: 12px; }
@@ -274,9 +259,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .review-desk :is(.tour, .security) > .shell { padding: clamp(32px,5vw,72px) clamp(20px,4vw,56px); border-radius: 16px; background: #1f1f1f; color: #f5f4ef; --ink: #f5f4ef; --soft: #bdbdb6; --line: #51514e; }
 .review-desk .tour .section-head { text-align: center; }
 .review-desk :is(.tour, .security) .kicker { color: #ff7545; }
-.review-desk .tour-tabs { flex-wrap: nowrap; width: fit-content; max-width: 100%; margin-inline: auto; gap: 4px; padding: 4px; overflow-x: auto; border: 1px solid var(--line); border-radius: 28px; }
-.review-desk .tour-tabs [role=tab] { flex: none; padding: 10px 18px; border-radius: 28px; }
-.review-desk .tour-tabs [role=tab][aria-selected=true] { background: #f5f4ef; color: #1f1f1f; box-shadow: none !important; }
 /* MCP: centered heading and pill link, then the two agent questions side by side. */
 .review-desk .agents-layout { display: block; }
 .review-desk .agents .section-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -285,7 +267,32 @@ html:has(dialog[open]) { overflow: hidden; }
 .section-head > .pill-link:hover { border-color: #545662; }
 .review-desk .agent-example { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px,4vw,64px); margin-top: 48px; padding: 0; }
 @media (max-width: 740px) {
-  .review-desk .tour-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; border-radius: 22px; }
-  .review-desk .tour-tabs [role=tab] { justify-content: center; padding: 8px 12px; }
   .review-desk .agent-example { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
+}
+/* App tour as a bento: the code graph across the top, the other three views below, nothing hidden behind tabs. */
+.review-desk .tour .section-head > p.micro { max-width: none; margin-top: 18px; font-size: 12px; line-height: 1.5; color: #8f8e88; }
+.review-desk .tour-bento { display: flex; flex-direction: column; gap: 16px; }
+.review-desk .tour-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.review-desk .tour-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 22px; border: 1px solid #3b3b38; border-radius: 14px; background: #262624; }
+.review-desk .tour-card h3 { font-size: 20px; line-height: 1.15; font-weight: 600; letter-spacing: -.03em; }
+.review-desk .tour-card p { color: var(--soft); font-size: 14px; line-height: 1.5; }
+.review-desk .tour-card .capture { max-width: none; margin-top: auto; }
+.review-desk .tour-card .capture img { aspect-ratio: auto; }
+.review-desk .tour-wide { flex-direction: row; flex-wrap: wrap; align-items: center; gap: clamp(20px, 3vw, 40px); padding: clamp(20px, 3vw, 32px); }
+.review-desk .tour-text { flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px; }
+.review-desk .tour-wide h3 { font-size: clamp(25px, 2.4vw, 34px); line-height: 1.05; font-weight: 550; letter-spacing: -.05em; }
+.review-desk .tour-wide p { font-size: 15px; line-height: 1.55; }
+.review-desk .tour-wide .capture { flex: 2.4 1 520px; margin-top: 0; }
+/* Large graph that bleeds past the card edges; the card clips it and the text sits in front. */
+@media (min-width: 741px) {
+  .review-desk .tour-wide { position: relative; overflow: hidden; min-height: clamp(440px, 38vw, 540px); }
+  .review-desk .tour-wide .tour-text { position: relative; z-index: 1; max-width: 340px; }
+  .review-desk .tour-wide .capture { position: absolute; top: 50%; left: 30%; right: -4%; transform: translateY(-50%) scale(1.22); transform-origin: center; }
+}
+@media (max-width: 860px) {
+  .review-desk .tour-row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 740px) {
+  .review-desk .tour-card .capture { overflow: visible; }
+  .review-desk .tour-card .capture-open { width: 100%; }
 }

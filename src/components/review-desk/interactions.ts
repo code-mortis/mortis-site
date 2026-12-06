@@ -1,23 +1,3 @@
-for (const group of document.querySelectorAll<HTMLElement>('[data-switch]')) {
-  const tabs = Array.from(group.querySelectorAll<HTMLButtonElement>('[role=tab]'));
-  function selectTab(active: HTMLButtonElement) {
-    for (const tab of tabs) {
-      const selected = tab === active;
-      tab.setAttribute('aria-selected', String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-      const panel = document.getElementById(tab.getAttribute('aria-controls')!);
-      if (panel) panel.hidden = !selected;
-    }
-  }
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectTab(tab));
-    tab.addEventListener('keydown', event => {
-      const offset = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[event.key as string];
-      const target = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs.at(-1) : offset ? tabs[(index + tabs.length + offset) % tabs.length] : null;
-      if (target) { event.preventDefault(); selectTab(target); target.focus(); }
-    });
-  });
-}
 const modal = document.querySelector<HTMLDialogElement>('#capture-dialog');
 if (modal) {
   const image = modal.querySelector('img')!;

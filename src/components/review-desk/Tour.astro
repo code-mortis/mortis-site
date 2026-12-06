@@ -1,19 +1,25 @@
 ---
 import CaptureFrame from './Capture.astro';
 import { type Capture } from './content';
-const features = [
-  ['graph','Code graph','Follow the imports.','Trace relationships around reminders.py at the indexed commit. Open related source to see which files share this dependency.'],
-  ['activity','Activity','Revisit a day of work.','A single day in Ledger contains five reviews and two security scans. The calendar connects that activity to the runs that produced it.'],
-  ['pull-overview','Pull requests','Read a change in groups.','The pull request overview gathers related files into changes you can inspect together. Start at the grouped change, then read its diff.'],
-  ['overview','Overview','See where the team left off.','The repository overview brings open findings and the latest results from reviews and security scans into one place.'],
-] satisfies [Capture,string,string,string][];
+// The code graph leads across the top; the other three views sit below it, all visible at once.
+const [graph, ...views] = [
+  ['graph', 'Follow the imports.', 'Trace relationships around reminders.py at the indexed commit. Open related source to see which files share this dependency.'],
+  ['activity', 'Revisit a day of work.', 'Five reviews and two security scans, linked to the runs that produced them.'],
+  ['pull-overview', 'Read a change in groups.', 'Related files gather into changes you inspect together, then you read the diff.'],
+  ['overview', 'See where the team left off.', 'Open findings and the latest review and scan results, in one place.'],
+] satisfies [Capture, string, string][];
 ---
 <section id="tour" class="tour">
   <div class="shell">
-    <header class="section-head"><p class="kicker">Code Mortis App</p><h2>A closer look at <em>the repository.</em></h2></header>
-    <div data-switch class="tour-inside">
-      <div role="tablist" class="tour-tabs" aria-label="Explore the repository">{features.map(([key,name],i) => <button role="tab" id={`tour-tab-${key}`} aria-controls={`tour-${key}`} aria-selected={i === 0} tabindex={i ? -1 : 0}>{name}</button>)}</div>
-      {features.map(([key,,title,body],i) => <div role="tabpanel" id={`tour-${key}`} aria-labelledby={`tour-tab-${key}`} hidden={i !== 0} class="tour-panel"><div class="tour-story"><p class="micro">Sample repository / ledger</p><h3>{title}</h3><p>{body}</p></div><CaptureFrame view={key}/></div>)}
+    <header class="section-head"><p class="kicker">Code Mortis App</p><h2>A closer look at <em>the repository.</em></h2><p class="micro">Sample repository / ledger · commit fc902bd</p></header>
+    <div class="tour-bento" role="group" aria-label="Explore the repository">
+      <article class="tour-card tour-wide">
+        <div class="tour-text"><h3>{graph[1]}</h3><p>{graph[2]}</p></div>
+        <CaptureFrame view={graph[0]} />
+      </article>
+      <div class="tour-row">
+        {views.map(([key, title, body]) => <article class="tour-card"><h3>{title}</h3><p>{body}</p><CaptureFrame view={key} /></article>)}
+      </div>
     </div>
   </div>
 </section>
