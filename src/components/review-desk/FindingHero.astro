@@ -96,5 +96,12 @@ import raven from '../../assets/orange/raven-orange.svg';
     .pill-long { display: none; }
     .pr-comment { margin: 8px 12px 16px; }
     .pr-head, .pr-diff > div { padding-inline: 14px; }
+    /* The card uses the full width; code lines keep scrolling sideways, without a visible scrollbar. */
+    .hero-stage { padding-inline: 0; }
+    .pr-diff { font-size: 12.5px; }
+    .pr-diff, .pr-body .add { scrollbar-width: none; }
+    .pr-diff::-webkit-scrollbar, .pr-body .add::-webkit-scrollbar { display: none; }
+    .hero-actions { flex-direction: column; width: 100%; max-width: 320px; }
+    .hero-actions a { justify-content: center; }
   }
 </style>

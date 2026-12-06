@@ -57,7 +57,9 @@
 .compare-page .trial-checks h3 { font-size: 22px; line-height: 1.1; letter-spacing: -.04em; }
 .trial-checks p { font-size: 14px; line-height: 1.55; color: var(--soft); }
 .trial-checks p code { padding: 1px 5px; border-radius: 3px; background: #eaece9; font: .92em var(--mono); }
-.trial-checks pre { align-self: stretch; padding: 12px 14px; border-radius: 10px; background: #1f1f1f; color: #f5f4ef; font: 13px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.trial-checks pre { align-self: stretch; padding: 12px 14px; border-radius: 10px; background: #1f1f1f; color: #f5f4ef; font: 13px/1.6 var(--mono); white-space: pre-wrap; }
+/* A flag and its value stay together; lines break only between them. */
+.trial-checks pre .nb { white-space: nowrap; }
 .trial-checks .prompt { color: #ff8456; user-select: none; }
 .trial-checks a { justify-self: start; }
 .comparison-method { max-width: 80ch; margin: 48px auto 0; text-align: center; }
@@ -69,6 +71,8 @@
   .evidence-card .capture { justify-self: start; }
 }
 @media (max-width: 740px) {
+  /* Phones show text only: the finding image is hidden. */
+  .compare-page .evidence-card .capture { display: none; }
   .workflow-table, .workflow-table tbody, .workflow-table tr, .workflow-table :is(th, td) { display: block; }
   .workflow-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .workflow-table tbody tr { padding-block: 16px 20px; border-top: 1px solid var(--line); }

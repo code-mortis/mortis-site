@@ -358,7 +358,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .review-desk .tour-wide .capture { transform: translate(-4%, -50%) scale(1.45); }
 }
 @media (max-width: 740px) {
-  .review-desk .tour-card .capture { overflow: visible; }
+  /* Phones show text only: the illustrations below the hero are hidden. */
+  .review-desk :is(.tour-wide .capture, .tour-screen, .scan-screen, .agent-terminal) { display: none; }
   .review-desk .tour-card .capture-open { width: 100%; }
 }
 /* MCP: one dark card like the graph card, setup steps on the left and an illustrative agent chat on the right. */
