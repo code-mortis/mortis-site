@@ -1,16 +1,31 @@
 ---
 import { setups } from './content';
+const [engine, ...others] = setups;
 ---
 <section class="setup section shell" id="setup" aria-labelledby="setup-title">
   <header class="setup-head"><p class="kicker">Engine / Action / App</p><h2 id="setup-title">Three ways to <em>run Mortis.</em></h2><p>Start at the point where you already review code. Each setup has its own guide.</p></header>
   <div class="setup-cards">
-    {setups.map((item) => <article class="setup-card">
-      <p class="micro">{item.label} · {item.context}</p>
-      <h3>{item.title}</h3>
-      <p>{item.body}</p>
-      <pre aria-label={`${item.label} example`}><code>{item.code.startsWith('/mortis') ? <><span class="cmd">/mortis</span>{item.code.slice('/mortis'.length)}</> : item.code}</code></pre>
-      <div class="guide-links"><a href={item.href}>{item.link}</a>{item.extra && <a href={item.extraHref}>{item.extra}</a>}</div>
-    </article>)}
+    <article class="setup-card setup-main">
+      <p class="setup-label"><span>{engine.label} · {engine.context}</span><span class="start">Start here</span></p>
+      <h3>{engine.title}</h3>
+      <p>{engine.body}</p>
+      <dl class="setup-facts">
+        <div><dt>Preview first</dt><dd>See which files Mortis would analyze before it contacts a provider.</dd></div>
+        <div><dt>Local history</dt><dd>The CLI keeps each run on your machine.</dd></div>
+        <div><dt>Python library</dt><dd>Import <code>preview_local</code> to check the scope from a script.</dd></div>
+      </dl>
+      <pre class="setup-command" aria-label={`${engine.label} example`}><code>{engine.code.split('\n').map((line) => <span class="line"><span class="prompt" aria-hidden="true">$ </span>{line}</span>)}</code></pre>
+      <div class="setup-actions"><a class="setup-primary" href={engine.href}>{engine.link}</a><a class="setup-secondary" href={engine.extraHref}>{engine.extra}</a></div>
+    </article>
+    <div class="setup-side">
+      {others.map((item) => <article class="setup-card">
+        <p class="micro">{item.label} · {item.context}</p>
+        <h3>{item.title}</h3>
+        <p>{item.body}</p>
+        <pre aria-label={`${item.label} example`}><code>{item.code.startsWith('/mortis') ? <><span class="cmd">/mortis</span>{item.code.slice('/mortis'.length)}</> : item.code}</code></pre>
+        <div class="setup-actions"><a class="setup-secondary" href={item.href}>{item.link}</a><a class="under" href={item.extraHref}>{item.extra}</a></div>
+      </article>)}
+    </div>
   </div>
 </section>
 
@@ -18,15 +33,41 @@ import { setups } from './content';
   .setup-head { max-width: 720px; margin: 0 auto 52px; text-align: center; }
   .setup-head .kicker { margin-bottom: 18px; color: #a64222; }
   .setup-head > p:not(.kicker) { margin: 18px auto 0; max-width: 44ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.58; color: var(--soft); }
-  .setup-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); }
-  /* Subgrid keeps the code blocks and links of the three cards on the same lines. */
-  .setup-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 14px; align-items: start; min-width: 0; padding: 16px 0 24px; border-top: 2px solid var(--ink); }
-  .setup-card h3 { font-size: clamp(23px, 2vw, 30px); line-height: 1.05; letter-spacing: -.045em; }
-  .setup-card > p:not(.micro) { color: var(--soft); }
-  .setup-card pre { align-self: stretch; margin-top: 4px; padding: 14px 16px; border-radius: .625rem; background: #1f1f1f; color: #f5f4ef; font: 13.5px/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
-  .setup-card .cmd { color: #ff8456; }
-  .setup-card .guide-links { margin-top: 0; gap: 8px 22px; }
-  @media (max-width: 860px) {
-    .setup-cards { grid-template-columns: minmax(0, 1fr); }
+  /* Bento: the Engine card leads on the left, Action and App stack on the right. */
+  .setup-cards { display: flex; flex-wrap: wrap; align-items: stretch; gap: 20px; }
+  .setup-side { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .setup-card { flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+  /* .setup-cards prefixes outrank the global `.mock h3` size, which loads in a different order in dev. */
+  .setup-cards .setup-card h3 { font-size: clamp(22px, 1.8vw, 28px); line-height: 1.05; letter-spacing: -.045em; }
+  .setup-card > p:not(.micro, .setup-label) { color: var(--soft); font-size: 15px; line-height: 1.55; }
+  .setup-card pre { padding: 12px 14px; border-radius: 10px; background: #1f1f1f; color: #f5f4ef; font: 13px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .setup-card .cmd, .setup-card .prompt { color: #ff8456; }
+  .setup-card .prompt { user-select: none; }
+  .setup-main { flex: 1.25 1 480px; gap: 18px; padding: clamp(28px, 3.5vw, 48px); border: 0; background: #1f1f1f; color: #f5f4ef; --soft: #bdbdb6; --line: #51514e; }
+  .setup-cards .setup-main h3 { font-size: clamp(30px, 3vw, 44px); line-height: 1.02; letter-spacing: -.05em; }
+  .setup-main > p:not(.setup-label) { max-width: 46ch; font-size: 17px; }
+  .setup-label { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 600 12px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #ff7545; }
+  .setup-label .start { padding: 3px 10px; border-radius: 28px; background: #ff8456; color: #171916; font: 600 12px/1.5 "Mortis Inter", Arial, sans-serif; letter-spacing: 0; text-transform: none; }
+  .setup-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; }
+  .setup-facts div { padding-top: 13px; border-top: 1px solid var(--line); }
+  .setup-facts dt { font-size: 15px; font-weight: 600; }
+  .setup-facts dd { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--soft); }
+  .setup-facts code { font: 13px var(--mono); color: #ffab8e; }
+  /* As in the mockup: facts follow the text, the command and buttons sit at the bottom. Two classes outrank the global `.mock` margin reset in dev and build. */
+  .setup-main .setup-facts { margin-top: 4px; }
+  .setup-main pre.setup-command { margin-top: auto; }
+  .setup-main pre { padding: 18px 20px; border: 1px solid #3b3b38; background: #2a2a28; font-size: 15px; line-height: 1.7; }
+  .setup-main pre .line { display: block; }
+  .setup-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+  .setup-actions a { min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; }
+  .setup-actions .setup-primary { padding: 0 18px; border-radius: 28px; background: #ff8456; color: #171916; }
+  .setup-actions .setup-secondary { padding: 0 18px; border: 1px solid #cdd0cd; border-radius: 28px; }
+  .setup-main .setup-actions .setup-secondary { border-color: #51514e; }
+  .setup-actions .setup-primary:hover { background: #ffaa80; }
+  .setup-actions .setup-secondary:hover { border-color: #797d81; }
+  @media (max-width: 740px) {
+    .setup-facts { grid-template-columns: minmax(0, 1fr); }
+    /* Keep each command on one line; scroll inside the box rather than break a flag. */
+    .setup-main pre { padding: 14px 12px; font-size: 13px; white-space: pre; overflow-wrap: normal; overflow-x: auto; }
   }
 </style>
