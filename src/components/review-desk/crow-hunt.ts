@@ -77,7 +77,7 @@ export function startCrowHunt(svg: SVGSVGElement, card: HTMLElement) {
   const bugLayer = part('bugs'), crumbLayer = part('crumbs');
 
   let w = 0, h = 0, S = 1, P = 0, top = 0, side = 0, arc = 0;
-  const r = 10;
+  const r = 16; // the card's corner radius
   const bugs: Bug[] = [];
   let crumbs: Crumb[] = [];
   let nom = 0, nomX = 0, nomY = 0;
