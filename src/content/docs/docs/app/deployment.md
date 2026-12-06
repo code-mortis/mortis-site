@@ -7,7 +7,7 @@ description: Start the Docker Compose stack, install your GitHub App, and connec
 
 You need Docker Compose, Python 3.12 or newer to generate the environment file, a GitHub account that can register a GitHub App, and a public HTTPS hostname that GitHub can reach.
 
-Download `compose.yaml` and `manage.py` from the [v0.1.7 GitHub Release](https://github.com/code-mortis/code-mortis/releases/tag/v0.1.7) and save them in one directory. The Compose file pulls `codemortis/code-mortis:0.1.7` from Docker Hub for Linux `amd64` and `arm64`.
+Download `compose.yaml` and `manage.py` from the [v0.1.8 GitHub Release](https://github.com/code-mortis/code-mortis/releases/tag/v0.1.8) and save them in one directory. The Compose file pulls `codemortis/code-mortis:0.1.8` from Docker Hub for Linux `amd64` and `arm64`.
 
 ```sh
 python3 manage.py init-env --owner YOUR_GITHUB_LOGIN --url https://reviews.example.com
