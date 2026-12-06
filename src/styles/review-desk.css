@@ -275,6 +275,8 @@ html:has(dialog[open]) { overflow: hidden; }
 .review-desk .tour-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 /* Cards sit on the light page in the same black as the Engine card; no outer panel. */
 .review-desk .tour-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 24px; border-radius: 16px; background: #1f1f1f; color: #f5f4ef; --soft: #bdbdb6; --line: #51514e; }
+/* The three views below the graph use the light framed cards of the Action and App setups. */
+.review-desk .tour-row .tour-card { border: 1px solid #d3d5d4; background: #fff; color: #202128; --soft: #545662; --line: #d3d5d4; }
 .review-desk .tour-card h3 { font-size: 20px; line-height: 1.15; font-weight: 600; letter-spacing: -.03em; }
 .review-desk .tour-card p { color: var(--soft); font-size: 14px; line-height: 1.5; }
 .review-desk .tour-card .capture { max-width: none; margin-top: auto; }

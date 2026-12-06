@@ -4,9 +4,9 @@ import { type Capture } from './content';
 // The code graph leads across the top; the other three views sit below it, all visible at once.
 const [graph, ...views] = [
   ['graph', 'Follow the imports.', 'One index of your repository at a commit. Search a file, see its imports in both directions, and open the source.'],
-  ['activity', 'Revisit a day of work.', 'Five reviews and two security scans, linked to the runs that produced them.'],
-  ['pull-overview', 'Read a change in groups.', 'Related files gather into changes you inspect together, then you read the diff.'],
-  ['overview', 'See where the team left off.', 'Open findings and the latest review and scan results, in one place.'],
+  ['activity-light', 'Revisit a day of work.', 'Five reviews and two security scans, linked to the runs that produced them.'],
+  ['pull-overview-light', 'Read a change in groups.', 'Related files gather into changes you inspect together, then you read the diff.'],
+  ['overview-light', 'See where the team left off.', 'Open findings and the latest review and scan results, in one place.'],
 ] satisfies [Capture, string, string][];
 ---
 <section id="tour" class="tour">
