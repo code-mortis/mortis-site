@@ -16,7 +16,7 @@ import raven from '../../assets/orange/raven-orange.svg';
 
   <div class="shell">
     <div class="hero-stage">
-      <img class="perched" src={raven.src} alt="" width="96" height="80" />
+      <svg class="crow-hunt" aria-hidden="true" data-crow-hunt></svg>
       <div class="pr" role="img" aria-label="Sample pull request: Mortis comments on lines 48 to 49 of reminders.py with a high severity bug and a suggested fix.">
         <div class="pr-head">
           <span class="pr-title">Fix reminder window for monthly billing <span>#42</span></span>
@@ -46,6 +46,13 @@ import raven from '../../assets/orange/raven-orange.svg';
   </div>
 </section>
 
+<script>
+  import { startCrowHunt } from './crow-hunt';
+  const svg = document.querySelector<SVGSVGElement>('[data-crow-hunt]');
+  const card = svg?.parentElement?.querySelector<HTMLElement>('.pr');
+  if (svg && card) startCrowHunt(svg, card);
+</script>
+
 <style>
   /* Light, centered hero: the promise first, then a pull request where Mortis points to the line. */
   .finding-hero { padding-top: clamp(48px, 6vw, 88px); font-family: "Mortis Inter", Arial, sans-serif; color: #202128; }
@@ -65,7 +72,8 @@ import raven from '../../assets/orange/raven-orange.svg';
   .hero-intro > .hero-note { font: 12px/1.5 var(--mono); color: #545662; }
 
   .hero-stage { position: relative; margin-top: clamp(56px, 6vw, 88px); padding: clamp(16px, 4vw, 48px) clamp(12px, 6vw, 96px) 0; border: 1px solid #d3d5d4; border-radius: 16px; background: #f1f2ef; }
-  .perched { position: absolute; top: -52px; right: clamp(24px, 9vw, 140px); width: 96px; height: auto; }
+  /* The animated crow and ladybugs draw on top of the pull request; crow-hunt.ts sizes this to the card. */
+  .crow-hunt { position: absolute; overflow: visible; pointer-events: none; z-index: 1; }
   .pr { overflow: hidden; border: 1px solid #d3d5d4; border-bottom: 0; border-radius: 10px 10px 0 0; background: #fff; }
   .pr-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; padding: 18px 24px; border-bottom: 1px solid #d3d5d4; }
   .pr-title { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
@@ -87,6 +95,5 @@ import raven from '../../assets/orange/raven-orange.svg';
     .pill-long { display: none; }
     .pr-comment { margin: 8px 12px 16px; }
     .pr-head, .pr-diff > div { padding-inline: 14px; }
-    .perched { width: 72px; top: -40px; }
   }
 </style>

@@ -28,7 +28,7 @@ The blog is not available. Its navigation links and article placeholder were rem
 
 ## Brand Commitments
 
-Code Mortis is an English-language website built around the orange crow logo. The Review Desk homepage opens with a light, centered hero: "Every finding points to the line." A sample pull request shows Mortis pointing to the exact line, with the orange raven perched on its frame. The setup guides and the repository tour with native App captures follow.
+Code Mortis is an English-language website built around the orange crow logo. The Review Desk homepage opens with a light, centered hero: "Every finding points to the line." A sample pull request shows Mortis pointing to the exact line, with an animated orange crow on its frame that eats the ladybugs crawling around the card. The setup guides and the repository tour with native App captures follow.
 
 The user requests simple, focused changes and rejects overengineering. Preserve the established typography, open rows, and shared navigation when extending existing pages.
 
