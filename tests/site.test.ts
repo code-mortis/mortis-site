@@ -54,7 +54,7 @@ test("main navigation opens the standalone comparison", () => {
 
 test("the public homepage opens Review Desk with its repository tour and setup guides", () => {
   const page = read("dist/index.html");
-  assert.match(page, /<h1\b[^>]*>Every finding <em\b[^>]*>points to the line\.<\/em><\/h1>/);
+  assert.match(page, /<h1\b[^>]*>Bugs, meet <em\b[^>]*>the crow\.<\/em><\/h1>/);
   assert.ok(page.includes('aria-label="Explore the repository"'));
   assert.ok(page.includes('id="capture-dialog"'));
   assert.ok(page.includes("uv tool install mortis-engine"));
