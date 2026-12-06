@@ -324,6 +324,20 @@ html:has(dialog[open]) { overflow: hidden; }
 .review-desk .tour-screen .screen-muted { color: #afafaf; }
 .review-desk .tour-screen .screen-input { padding: 10px 12px; border: 1px solid #505050; border-radius: 10px; background: #1f1f1f; color: #afafaf; }
 .review-desk .screen-input b { color: #f5f4ef; }
+/* The chat step reuses the MCP chat design, with a flow diagram artifact in the answer. */
+.review-desk .tour-screen.tour-chat { display: block; padding: 0; border: 0; background: none; }
+.review-desk .tour-chat .agent-chat-body { gap: 10px; padding: 14px 18px; }
+.review-desk .tour-chat .agent-ask { padding: 9px 13px; font-size: 14px; }
+.review-desk .tour-chat .agent-answer { font-size: 14px; line-height: 1.55; }
+.review-desk .tour-chat .agent-answer code { font: 13px var(--mono); color: #ffab8e; }
+.review-desk .chat-artifact { margin-block: 6px; overflow: hidden; border: 1px solid #3b3b38; border-radius: 10px; background: #1f1f1f; }
+.review-desk .chat-artifact-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid #3b3b38; font-size: 12px; color: #8f8e88; }
+.review-desk .chat-artifact-head b { margin-right: 8px; color: #f5f4ef; font-size: 13px; font-weight: 600; }
+/* The diagram is HTML, so its text keeps one size and the boxes wrap on narrow screens. */
+.review-desk .tour-screen .chat-diagram { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; font-size: 13px; font-weight: 500; }
+.review-desk .chat-diagram .node { padding: 6px 12px; border: 1px solid #51514e; border-radius: 6px; background: #2a2a28; color: #e8e6df; white-space: nowrap; }
+.review-desk .chat-diagram .hit { border-color: #df8a6e; color: #df8a6e; }
+.review-desk .chat-diagram .arrow { color: #8f8e88; }
 /* Large graph that bleeds past the card edges; the card clips it and the text sits in front. Screens sit in the same place. */
 @media (min-width: 741px) {
   .review-desk .tour-wide { position: relative; overflow: hidden; }
