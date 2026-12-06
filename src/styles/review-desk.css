@@ -309,21 +309,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .review-desk .tour-screen p { max-width: none; margin: 0; color: inherit; font-size: inherit; }
 .review-desk .tour-screen code { font: 12px/1.5 var(--mono); color: #afafaf; }
 .review-desk .tour-screen p > code { color: inherit; font-size: 13px; }
-.review-desk .screen-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 15px; }
-.review-desk .screen-head .screen-buttons { display: flex; gap: 8px; margin-left: auto; }
-.review-desk .screen-buttons span { padding: 4px 12px; border: 1px solid #505050; border-radius: 8px; font-size: 13px; font-weight: 600; }
-.review-desk .screen-buttons .solid { border-color: #f5f4ef; background: #f5f4ef; color: #1f1f1f; }
-.review-desk .screen-chip { padding: 1px 9px; border-radius: 5px; background: #333331; color: #afafaf; font-size: 13px; font-weight: 600; }
-.review-desk .screen-chip.active { background: #2c3a29; color: #93c487; }
-.review-desk .tour-screen .screen-ask { align-self: flex-end; max-width: 80%; padding: 9px 14px; border-radius: 12px; background: #333331; }
-.review-desk .screen-cite { display: inline-block; padding: 0 6px; border-radius: 10px; background: #4a3129; color: #df8a6e; font-size: 12px; font-weight: 700; }
-.review-desk .tour-screen .screen-label { margin-bottom: 4px; font: 12px/1.5 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: #afafaf; }
-.review-desk .tour-screen .screen-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 8px 0; border-top: 1px solid #3b3b38; }
-.review-desk .tour-screen .screen-rule { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 9px 8px; border-top: 1px solid #3b3b38; }
-.review-desk .tour-screen .screen-rule.screen-muted { padding-block: 4px; border-top: 0; font-size: 12px; }
-.review-desk .tour-screen .screen-muted { color: #afafaf; }
-.review-desk .tour-screen .screen-input { padding: 10px 12px; border: 1px solid #505050; border-radius: 10px; background: #1f1f1f; color: #afafaf; }
-.review-desk .screen-input b { color: #f5f4ef; }
 /* The chat step reuses the MCP chat design, with a flow diagram artifact in the answer. */
 .review-desk .tour-screen.tour-chat { display: block; padding: 0; border: 0; background: none; }
 .review-desk .tour-chat .agent-chat-body { gap: 10px; padding: 14px 18px; }
@@ -338,6 +323,13 @@ html:has(dialog[open]) { overflow: hidden; }
 .review-desk .chat-diagram .node { padding: 6px 12px; border: 1px solid #51514e; border-radius: 6px; background: #2a2a28; color: #e8e6df; white-space: nowrap; }
 .review-desk .chat-diagram .hit { border-color: #df8a6e; color: #df8a6e; }
 .review-desk .chat-diagram .arrow { color: #8f8e88; }
+/* Rules step: three rules, one per level, in the order reviews apply them. */
+.review-desk .rule-row { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #3b3b38; border-radius: 10px; background: #1f1f1f; font-size: 14px; }
+.review-desk .rule-row.hit { border-color: #df8a6e; }
+.review-desk .rule-level { font: 12px/1.5 var(--mono); color: #8f8e88; }
+.review-desk .rule-row code { padding: 2px 8px; border-radius: 5px; background: #2a2a28; font: 12px/1.5 var(--mono); color: #bdbdb6; }
+.review-desk .rule-row.hit code { color: #df8a6e; }
+.review-desk .tour-chat .rule-order { font: 12px/1.5 var(--mono); color: #8f8e88; }
 /* Large graph that bleeds past the card edges; the card clips it and the text sits in front. Screens sit in the same place. */
 @media (min-width: 741px) {
   .review-desk .tour-wide { position: relative; overflow: hidden; }

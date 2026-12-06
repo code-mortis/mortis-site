@@ -15,17 +15,22 @@ const icons = {
   flow: '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/>',
   rules: '<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6zM9 12l2 2 4-4"/>',
   scan: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',
+  layers: '<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',
+  org: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
 };
 type Icon = keyof typeof icons;
 const graphUses: [Icon, string][] = [['pr', 'PR reviews'], ['chat', 'Repository chat'], ['bot', 'MCP agents'], ['terminal', 'CLI']];
 const chatCreates: [Icon, string][] = [['plan', 'Plans'], ['file', 'Files'], ['chart', 'Charts'], ['flow', 'Flow diagrams'], ['rules', 'Proposed rules']];
 // Chat proposes these actions; each one runs only after the user confirms it.
 const chatActions: [Icon, string][] = [['pr', 'Start review'], ['scan', 'Run scan']];
+// Where rules can live; reviews apply them in this order.
+const ruleLevels: [Icon, string][] = [['layers', 'Workspace'], ['org', 'Organization'], ['folder', 'Repository'], ['terminal', 'mortis.toml']];
 const rules = [
-  ['Billing periods include their last day', 'src/billing/**', 'Active'],
-  ['Money uses Decimal, never float', 'src/invoices/**', 'Active'],
-  ['Queue each reminder once', 'src/billing/reminders.py', 'Active'],
-  ['Retry webhooks with backoff', 'src/webhooks/*.py', 'Inactive'],
+  ['Workspace', 'Money uses Decimal, never float', 'All files'],
+  ['Organization', 'Never log secrets or tokens', '**/*.py'],
+  ['Repository', 'Billing periods include their last day', 'src/billing/**'],
+  ['Repository', 'Queue each reminder once', 'src/billing/reminders.py'],
 ];
 ---
 <section id="tour" class="tour">
@@ -82,15 +87,20 @@ const rules = [
           <div class="tour-text">
             <p class="graph-label">App · Custom rules</p>
             <h3>Your code, your rules.</h3>
-            <p>Add review instructions for matching files. Chat can suggest rules, and an administrator adds each one.</p>
+            <p>Give reviews your team's instructions for matching files, or let the chat suggest them. An administrator confirms each rule.</p>
+            <div class="graph-uses">
+              <p class="graph-uses-label">Set rules in</p>
+              <ul>{ruleLevels.map(([icon, label]) => <li><svg class="tag-icon" viewBox="0 0 24 24" aria-hidden="true" set:html={icons[icon]} />{label}</li>)}</ul>
+            </div>
+            <div class="graph-actions"><a class="graph-primary" href="/docs/app/reviews/">Open the rules guide</a></div>
           </div>
-          <div class="tour-screen" role="img" aria-label="Custom rules for ledger: four repository rules with their target paths, three active and one inactive.">
-            <div class="screen-head"><b>Custom rules</b><span class="screen-buttons"><span>Suggest rules</span><span class="solid">Add rule</span></span></div>
-            <p class="screen-muted">Give Mortis instructions for matching files in pull request reviews.</p>
-            <div>
-              <p class="screen-label">Repository rules</p>
-              <p class="screen-rule screen-muted"><span>Rule</span><span>Targets</span><span>Status</span></p>
-              {rules.map(([name, targets, status]) => <p class="screen-rule"><b>{name}</b><code>{targets}</code><span class:list={['screen-chip', { active: status === 'Active' }]}>{status}</span></p>)}
+          <div class="tour-screen tour-chat" role="img" aria-label="Custom rules for ledger: a workspace rule for all files, an organization rule for Python files and two repository rules for src/billing, applied in that order.">
+            <div class="agent-chat" aria-hidden="true">
+              <div class="agent-chat-bar"><span>Custom rules · ledger</span><span>Active</span></div>
+              <div class="agent-chat-body">
+                {rules.map(([level, name, target], i) => <div class:list={['rule-row', { hit: i === 2 }]}><span class="rule-level">{level}</span><b>{name}</b><code>{target}</code></div>)}
+                <p class="rule-order">Reviews apply workspace, organization, then repository rules.</p>
+              </div>
             </div>
           </div>
         </div>
