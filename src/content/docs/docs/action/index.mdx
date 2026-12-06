@@ -5,9 +5,9 @@ description: Publish review feedback in GitHub and run branch comparisons in CI 
 
 import DocDirectory from '../../../../components/DocDirectory.astro';
 
-[Mortis Review and Scan](https://github.com/marketplace/actions/mortis-review-and-scan) runs Mortis Engine in GitHub Actions. Use it for automatic PR reviews, manual review commands, branch comparisons, or [security scans](/docs/action/ci/#compare-branches-or-scan-a-revision). [Mortis Action v0.2.6](https://github.com/code-mortis/mortis-action/releases/tag/v0.2.6) installs Mortis Engine 0.1.11 on a Linux runner and Trivy 0.76.2 for scans. Reviews and scans redact GitHub App installation tokens from diffs and findings. Scans check dependency coverage for each supported manifest. The Engine sends eligible source and diffs to your configured AI provider.
+[Mortis Review and Scan](https://github.com/marketplace/actions/mortis-review-and-scan) runs Mortis Engine in GitHub Actions. Use it for automatic PR reviews, manual review commands, branch comparisons, or [security scans](/docs/action/ci/#compare-branches-or-scan-a-revision). [Mortis Action v0.2.7](https://github.com/code-mortis/mortis-action/releases/tag/v0.2.7) installs Mortis Engine 0.1.12 on a Linux runner and Trivy 0.76.2 for scans. Reviews and scans redact GitHub App installation tokens from diffs and findings. Scans check dependency coverage for each supported manifest. The Engine sends eligible source and diffs to your configured AI provider.
 
-Since v0.2.6, reviews and scans include files that earlier releases excluded, such as `src/api.key.ts` and `.github/actions/code-review/action.yml`. [Engine 0.1.11](https://pypi.org/project/mortis-engine/0.1.11/) · [Incremental reviews](/docs/action/pull-requests/#enable-incremental-pr-reviews)
+Since v0.2.6, reviews and scans include files that earlier releases excluded, such as `src/api.key.ts` and `.github/actions/code-review/action.yml`. Since v0.2.7, reviews also report likely defects on unchanged lines that the PR makes reachable, and `review_sensitivity = "low_noise"` re-checks each confirmed finding. [Engine 0.1.12](https://pypi.org/project/mortis-engine/0.1.12/) · [Incremental reviews](/docs/action/pull-requests/#enable-incremental-pr-reviews)
 
 ## In this section
 

@@ -13,7 +13,7 @@ steps:
     with:
       fetch-depth: 0
       persist-credentials: false
-  - uses: code-mortis/mortis-action@b366ba92fe72420aa6bb486f64d666a9d64d2f9d # v0.2.6
+  - uses: code-mortis/mortis-action@4daa608f69bf1ee054dd42d5be959452123206a4 # v0.2.7
     id: mortis
     with:
       base: origin/main
@@ -24,13 +24,13 @@ steps:
       MORTIS_API_KEY: ${{ secrets.MORTIS_API_KEY }}
 ```
 
-To scan the commit that triggered the workflow, use the same steps with `command: scan` in place of `base` and `head`. To select another checked-out revision, set `ref`. Action v0.2.6 installs checksum-verified Trivy 0.76.2 on Linux X64 and ARM64 runners.
+To scan the commit that triggered the workflow, use the same steps with `command: scan` in place of `base` and `head`. To select another checked-out revision, set `ref`. Action v0.2.7 installs checksum-verified Trivy 0.76.2 on Linux X64 and ARM64 runners.
 
 ### Scan mode in v0.2.0
 
 **The scan cannot complete with this release.** Action v0.2.0 installs Trivy 0.76.0 on its runner. Engine 0.1.5 checks for exactly 0.76.2 before running the scanner. The mismatch affects `command: scan`, including scheduled and manually dispatched scan jobs. PR reviews and branch comparisons do not invoke Trivy. [Action installer at v0.2.0](https://github.com/code-mortis/mortis-action/blob/v0.2.0/mortis_action/trivy.py) · [Engine scanner at v0.1.5](https://github.com/code-mortis/mortis-engine/blob/v0.1.5/src/mortis_engine/security_scans/scanner.py)
 
-To restore scans, pin the v0.2.6 commit in the example above. You can also [scan a commit with the Engine](/docs/engine/scans/#scan-a-committed-revision) or [scan the default branch from the App](/docs/app/security/#scan-a-repository).
+To restore scans, pin the v0.2.7 commit in the example above. You can also [scan a commit with the Engine](/docs/engine/scans/#scan-a-committed-revision) or [scan the default branch from the App](/docs/app/security/#scan-a-repository).
 
 ## Read reports
 

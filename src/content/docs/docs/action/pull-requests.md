@@ -46,4 +46,6 @@ When upgrading from v0.2.4 to v0.2.5, keep the same `MORTIS_STATE_KEY`. The firs
 
 When upgrading from v0.2.5 to v0.2.6, keep the same `MORTIS_STATE_KEY`. Engine 0.1.11 changes its file policy, so the first incremental review checks the full PR diff. Reviews then include files that earlier releases excluded, such as `src/api.key.ts`. Names with a `.pem`, `.key`, `.p12` or `.pfx` part, such as `server.key.bak`, stay excluded.
 
+When upgrading from v0.2.6 to v0.2.7, keep the same `MORTIS_STATE_KEY`. Engine 0.1.12 changes its review prompt, so the first incremental review checks the full PR diff and carries forward open findings from the saved history. Reviews also report likely defects on unchanged lines that the PR makes reachable. With `review_sensitivity = "low_noise"`, each confirmed finding gets a second assessment that tries to refute it.
+
 The job summary and PR comment list reviewed and reused files. The PR comment keeps earlier open findings from the saved history. With `auto_resolve = true` under `[review]`, Mortis can resolve a matching inline thread after the Engine verifies the fix at the current PR head.

@@ -7,7 +7,7 @@ description: Configure the GitHub events, permissions, and provider credentials 
 
 1. Under **Settings → Secrets and variables → Actions**, add a repository secret named `MORTIS_API_KEY` with your provider API key.
 2. Add a repository variable named `MORTIS_MODEL` with a model ID supported by your provider, or set `model` under `[review]` in the target branch's `mortis.toml`. The committed model takes precedence.
-3. Save this workflow as `.github/workflows/mortis-review.yml` on the default branch. Set `provider` to your [Mortis Engine provider preset](https://pypi.org/project/mortis-engine/0.1.11/#connect-with-environment-variables). Use `protocol` and `base-url` if your connection needs overrides.
+3. Save this workflow as `.github/workflows/mortis-review.yml` on the default branch. Set `provider` to your [Mortis Engine provider preset](https://pypi.org/project/mortis-engine/0.1.12/#connect-with-environment-variables). Use `protocol` and `base-url` if your connection needs overrides.
 
 ```yaml
 name: Mortis PR review
@@ -39,7 +39,7 @@ jobs:
       group: mortis-review-${{ github.event.pull_request.number || github.event.issue.number }}
       queue: max
     steps:
-      - uses: code-mortis/mortis-action@b366ba92fe72420aa6bb486f64d666a9d64d2f9d # v0.2.6
+      - uses: code-mortis/mortis-action@4daa608f69bf1ee054dd42d5be959452123206a4 # v0.2.7
         id: mortis
         with:
           provider: openai
