@@ -24,13 +24,15 @@ const { chapter } = Astro.props;
       </ol>
       <div class="agent-actions"><a class="card-primary" href="/docs/app/mcp-and-api/#connect-scripts-and-agents">Connect your agent</a><a class="card-secondary" href="/docs/app/mcp-and-api/#ask-your-agent-about-saved-evidence">See the tool groups</a></div>
     </div>
-    <div class="agent-chat" role="img" aria-label="Sample agent chat: asked what to verify on the invoice report, the agent calls security_get_finding and explains the cacheable response in src/web/reports.py.">
+    <div class="agent-chat" role="img" aria-label="Sample agent chat: asked what to verify on the invoice report, the agent calls security_get_finding and explains the cacheable response in src/web/reports.py. Asked to fix it, the agent starts editing src/web/reports.py.">
       <div class="agent-chat-bar" aria-hidden="true"><span>Coding agent · ledger</span></div>
       <div class="agent-chat-body" aria-hidden="true">
         <p class="agent-ask">What should I verify on the invoice report?</p>
         <p class="agent-tool"><span><span class="dot">●</span> security_get_finding <span class="meta">ledger · src/web/reports.py</span></span><span class="meta">scope security:read · saved scan evidence</span></p>
         <p class="agent-answer">The saved scan identifies a response that intermediaries can cache. Check the headers on an authenticated invoice report after the fix and confirm they include <code>private, no-store</code>.</p>
         <p class="agent-source">Saved scan evidence · src/web/reports.py</p>
+        <p class="agent-ask">Fix it.</p>
+        <p class="agent-tool"><span><span class="dot">●</span> Editing src/web/reports.py</span></p>
       </div>
     </div>
   </article>
