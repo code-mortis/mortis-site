@@ -1,6 +1,5 @@
 ---
 import Capture from './Capture.astro';
-import { agents } from './content';
 interface Props { chapter: 'security' | 'agents' | 'questions' }
 const { chapter } = Astro.props;
 ---
@@ -8,9 +7,31 @@ const { chapter } = Astro.props;
   <div class="shell security-layout"><header class="section-head"><p class="kicker">Repository security</p><h2>Read the scan <em>at its commit.</em></h2><p>Mortis scans a pinned commit. Trivy checks dependencies, exposed secrets and infrastructure configuration. Semantic analysis examines the code.</p></header>
   <Capture view="scan-report" /></div>
 </section>}
-{chapter === 'agents' && <section id="agents" class="section agents"><div class="shell agents-layout"><header class="section-head"><p class="kicker">Model Context Protocol</p><h2>Take the finding <em>to your agent.</em></h2><p>Use the App’s <code>/mcp</code> URL to connect your coding agent, then choose which repositories and tools it can read.</p><a class="pill-link" href="/docs/app/mcp-and-api/#connect-scripts-and-agents">Connect your agent ↗</a></header>
-  <div class="agent-example">{agents.slice(0, 2).map((item) => <div class="conversation"><p class="micro"><span class="scope">{item.scope}</span> · {item.source}</p><blockquote>“{item.q}”</blockquote><p>{item.a}</p></div>)}</div></div>
-</section>}
+{chapter === 'agents' && <section id="agents" class="section agents"><div class="shell">
+  <header class="section-head"><p class="kicker">Model Context Protocol</p><h2>Take the finding <em>to your agent.</em></h2></header>
+  <article class="agent-card">
+    <div class="agent-text">
+      <p class="agent-label">App · MCP server</p>
+      <h3>Ask about saved evidence.</h3>
+      <p>Your coding agent reads the same findings, scans and indexed code as your team, only for the repositories you choose.</p>
+      <ol class="agent-steps">
+        <li><span>1</span><span><strong>Turn on MCP</strong> and choose the tool groups your agent needs.</span></li>
+        <li><span>2</span><span><strong>Add one URL</strong> to your client: <code>https://your-host/mcp</code></span></li>
+        <li><span>3</span><span><strong>Sign in with OAuth</strong> and pick repositories for each group.</span></li>
+      </ol>
+      <div class="agent-actions"><a class="card-primary" href="/docs/app/mcp-and-api/#connect-scripts-and-agents">Connect your agent</a><a class="card-secondary" href="/docs/app/mcp-and-api/#ask-your-agent-about-saved-evidence">See the tool groups</a></div>
+    </div>
+    <div class="agent-chat" role="img" aria-label="Sample agent chat: asked why PR #42 skips an invoice reminder, the agent calls reviews_get_finding and cites reminders.py lines 48 to 49.">
+      <div class="agent-chat-bar" aria-hidden="true"><span>Coding agent · ledger</span></div>
+      <div class="agent-chat-body" aria-hidden="true">
+        <p class="agent-ask">Why would PR #42 skip an invoice reminder?</p>
+        <p class="agent-tool"><span><span class="dot">●</span> reviews_get_finding <span class="meta">ledger · PR #42</span></span><span class="meta">scope reviews:read · evidence saved</span></p>
+        <p class="agent-answer">The saved finding points to <code>reminders.py</code>, lines 48–49. A due date equal to the period end fails the strict comparison. Test an invoice due on the last day before changing the condition.</p>
+        <p class="agent-source">Review evidence · PR #42</p>
+      </div>
+    </div>
+  </article>
+</div></section>}
 {chapter === 'questions' && <section class="section shell questions"><header class="section-head"><p class="kicker">Getting started</p><h2>Before your <em>first run.</em></h2></header><dl>
   <div><dt>Do I need to deploy the App to use the Action?</dt><dd>The Action runs Mortis Engine on your GitHub Actions runner. The App is a separate option for a shared workspace.</dd></div>
   <div><dt>Where do my results live?</dt><dd>The CLI keeps a local run history. The Action publishes to the pull request. A self-hosted App keeps records on your instance.</dd></div>
@@ -18,10 +39,6 @@ const { chapter } = Astro.props;
   <div><dt>Does the code graph need extra setup?</dt><dd>Turn on Code graph in repository settings, grant Code read access and wait for the index to be ready.</dd></div></dl></section>}
 
 <style>
-  .conversation { border-top: 1px solid var(--line); padding: 16px 0 24px; }
-  .conversation .scope { color: #a64222; }
-  .conversation blockquote { margin: 10px 0 0; }
-  .conversation > p:not(.micro) { margin: 10px 0 0; }
   :global(.review-desk) .questions { display: block; }
   .questions .section-head { margin-bottom: 36px; }
   .questions dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 64px); }
