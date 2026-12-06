@@ -133,4 +133,20 @@ print(current["findings"])
 
 Call `list_assessments(".", run_id=report["run_id"])` from `mortis_engine.operations` to inspect candidate IDs, retry eligibility, and reasons a retry may be blocked. For an eligible candidate, call `retry_assessment` with `run_id`, `candidate_id`, the matching `connection`, and its `get_credentials` callback. It uses the saved evidence and records a separate result. The original report, coverage, and grade remain available.
 
-To record a human decision, use `triage` with the finding ID, current version, state, and reason. Read back the decision with `list_findings(..., include_history=True)`. These lookups and decisions use local history. [CLI examples for saved runs](/docs/engine/saved-runs/#revisit-a-saved-run) · [Mortis Engine source](https://github.com/code-mortis/mortis-engine/tree/main/src/mortis_engine)
+To record a human decision, use `triage` with the finding ID, current version, state, and reason. Read back the decision with `list_findings(..., include_history=True)`. These lookups and decisions use local history.
+
+## Share the assessment rules with your own job runner
+
+Since Engine 0.1.13, an application that runs its own review jobs, budgets, and storage can import `mortis_engine.review.assessment_policy` for the assessment rules. The Code Mortis app uses it. The module has no I/O and sends no requests.
+
+```python
+from mortis_engine.review import assessment_policy as ap
+
+version = ap.ASSESSMENT_POLICY  # Save it with the run; pass the saved value on resume.
+instructions = ap.instructions(options, context, snapshot, version=version)
+suffix = ap.refutation(options, result, version=version)  # Ask once more with this suffix when it is not None.
+```
+
+`mortis-assessment/v2` is the current policy. `mortis-assessment/v1` keeps the evidence bar from before Engine 0.1.12 and never refutes. `ap.check` rejects an unknown saved policy. The module also exports `review_rule`, `output_schema`, `validate_response`, `validate_result`, and `exact_repeat`.
+
+[CLI examples for saved runs](/docs/engine/saved-runs/#revisit-a-saved-run) · [Mortis Engine source](https://github.com/code-mortis/mortis-engine/tree/main/src/mortis_engine)
