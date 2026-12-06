@@ -3,7 +3,7 @@ import CaptureFrame from './Capture.astro';
 import { type Capture } from './content';
 // The code graph leads across the top; the other three views sit below it, all visible at once.
 const [graph, ...views] = [
-  ['graph', 'Follow the imports.', 'Trace relationships around reminders.py at the indexed commit. Open related source to see which files share this dependency.'],
+  ['graph', 'Follow the imports.', 'One index of your repository at a commit. Search a file, see its imports in both directions, and open the source.'],
   ['activity', 'Revisit a day of work.', 'Five reviews and two security scans, linked to the runs that produced them.'],
   ['pull-overview', 'Read a change in groups.', 'Related files gather into changes you inspect together, then you read the diff.'],
   ['overview', 'See where the team left off.', 'Open findings and the latest review and scan results, in one place.'],
@@ -14,7 +14,18 @@ const [graph, ...views] = [
     <header class="section-head"><p class="kicker">Code Mortis App</p><h2>A closer look at <em>the repository.</em></h2><p class="micro">Sample repository / ledger · commit fc902bd</p></header>
     <div class="tour-bento" role="group" aria-label="Explore the repository">
       <article class="tour-card tour-wide">
-        <div class="tour-text"><h3>{graph[1]}</h3><p>{graph[2]}</p></div>
+        <div class="tour-text">
+          <p class="graph-label">App · Code graph</p>
+          <h3>{graph[1]}</h3>
+          <p>{graph[2]}</p>
+          <div class="graph-uses">
+            <p class="graph-uses-label">The same graph powers</p>
+            <ul><li>PR reviews</li><li>Repository chat</li><li>MCP agents</li><li>CLI</li></ul>
+          </div>
+          <p class="graph-stat"><span>fc902bd</span>647 files · 1,215 resolved imports</p>
+          <div class="graph-legend"><span class="out">imports</span><span class="in">imported by</span></div>
+          <div class="graph-actions"><a class="graph-primary" href="/docs/app/code-graph/">Open the code graph guide</a><a class="graph-secondary" href="/docs/app/mcp-and-api/#connect-scripts-and-agents">Connect an agent</a></div>
+        </div>
         <CaptureFrame view={graph[0]} />
       </article>
       <div class="tour-row">
