@@ -18,7 +18,7 @@ description: Give your coding agent access to saved evidence or query the worksp
 | Security | `security:read` | Saved scans, findings, observations, remediation, and coverage. |
 | Code | `code:read` | Indexed source, definitions, and relationships at a matching revision. Code tools are read-only and require a ready index. |
 
-Grant write or run permissions separately when your agent needs to triage findings or start work. Security issue publication requires the `security:issues` scope and browser approval of the draft. You can select optional Management scopes on the same OAuth consent screen. The `instance:manage` scope applies to the whole instance and requires an administrator role. Review or revoke a grant under **MCP access**.
+Grant write or run permissions separately when your agent needs to triage findings or start work. Security issue publication requires the `security:issues` scope and browser approval of the draft. You can select optional Management scopes, `instance:manage` and `connections:manage`, on the same OAuth consent screen. The `instance:manage` scope applies to the whole instance. It and `reviews:manage` require an administrator role. Removing a member, uninstalling or removing a GitHub installation, and deleting an AI connection also need your approval in the browser. Review or revoke a grant under **MCP access**.
 
 When upgrading from separate MCP endpoints, remove the old entries from your client. Have an administrator enable MCP again, then authorize the single server URL.
 

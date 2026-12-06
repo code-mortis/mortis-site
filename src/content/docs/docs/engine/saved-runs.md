@@ -9,7 +9,7 @@ description: Export a report, verify a fix at a later revision, or resume work f
 mortis review --staged --progress --format json --output reports/review.md
 ```
 
-This writes the versioned review JSON to stdout, sends progress to stderr, and saves a Markdown copy from the same run. Repeat `--output` with a fresh `.json` or `.md` filename to save additional copies. Mortis creates missing parent directories and rejects existing destinations. Ignore the reports directory in Git if you keep exports inside the repository.
+This writes the versioned review JSON to stdout, sends progress to stderr, and saves a Markdown copy from the same run. Repeat `--output` with a fresh `.json`, `.md`, or `.markdown` filename to save additional copies. `mortis scan` accepts the same `--output` option. Mortis creates missing parent directories and rejects existing destinations. Ignore the reports directory in Git if you keep exports inside the repository.
 
 | Review exit code | Meaning for automation |
 | --- | --- |
@@ -39,7 +39,7 @@ Starting with Engine 0.1.9, a new scan starts with observations from scans and c
 
 Since Engine 0.1.12, a resumed review keeps the PR prompt it started with. A review saved by an earlier release resumes with that release's prompt. Since Engine 0.1.13, a resumed review or retried assessment also keeps its assessment policy. A run saved by Engine 0.1.12 keeps the 0.1.12 rules, and an earlier run keeps the earlier evidence bar.
 
-In Engine 0.1.7, each review candidate has its own assessment attempt, even when candidates have identical content. To continue an interrupted retry, run `mortis assess --resume RETRY_RUN_ID` with the retry's own run ID. Mortis reuses its saved response when available.
+Each review candidate has its own assessment attempt, even when candidates have identical content. To continue an interrupted retry, run `mortis assess --resume RETRY_RUN_ID` with the retry's own run ID. Mortis reuses its saved response when available.
 
 Use `mortis triage` to record a decision about a finding. Supply the ID and current version from `mortis findings`, together with a reason. Review findings accept `dismissed` and `open`. Security findings accept `false_positive`, `accepted_risk`, and `open`. The original report stays available by run ID.
 

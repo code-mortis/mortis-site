@@ -92,7 +92,9 @@ A review returns a `mortis.review/v1` dictionary. Keep the `run_id` for follow-u
 
 When present, `report["affected_callers"]` gives the outcome of each [caller range](/docs/engine/reviews/#review-callers-of-deleted-or-renamed-files) separately from file coverage. Check it alongside `status` and `errors` before using the report as a gate.
 
-For graph-enabled reviews in Engine 0.1.7, `report.get("code_graph", {}).get("discovery_omissions", [])` gives the `path`, `reason`, and `unit_keys` for optional graph context omitted from discovery. Older reports may omit this field.
+For graph-enabled reviews, `report.get("code_graph", {}).get("discovery_omissions", [])` gives the `path`, `reason`, and `unit_keys` for optional graph context omitted from discovery. Reports saved before Engine 0.1.7 may omit this field.
+
+To run the graph extractor in your own isolated process, install the `graph` extra (`mortis-engine[graph]`) for the pinned Tree-sitter grammars. Since Engine 0.1.10, import `enrich` from `mortis_engine.code_graph.enrichment`, not from `mortis_engine.code_graph`.
 
 Review functions are synchronous. In an application with a running asyncio event loop, await the call through `asyncio.to_thread`. Reviews retain their snapshots and results under `$XDG_STATE_HOME/mortis` (default `~/.local/state/mortis`). This history can contain reviewed source.
 

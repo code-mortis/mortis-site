@@ -24,19 +24,17 @@ steps:
       MORTIS_API_KEY: ${{ secrets.MORTIS_API_KEY }}
 ```
 
-To scan the commit that triggered the workflow, use the same steps with `command: scan` in place of `base` and `head`. To select another checked-out revision, set `ref`. Action v0.2.8 installs checksum-verified Trivy 0.76.2 on Linux X64 and ARM64 runners.
+To scan the commit that triggered the workflow, use the same steps with `command: scan` in place of `base` and `head`. To select another checked-out revision, set `ref`. Scans read `mortis.toml` from the scanned commit. Action v0.2.8 installs checksum-verified Trivy 0.76.2 on Linux X64 and ARM64 runners.
 
-### Scan mode in v0.2.0
-
-**The scan cannot complete with this release.** Action v0.2.0 installs Trivy 0.76.0 on its runner. Engine 0.1.5 checks for exactly 0.76.2 before running the scanner. The mismatch affects `command: scan`, including scheduled and manually dispatched scan jobs. PR reviews and branch comparisons do not invoke Trivy. [Action installer at v0.2.0](https://github.com/code-mortis/mortis-action/blob/v0.2.0/mortis_action/trivy.py) · [Engine scanner at v0.1.5](https://github.com/code-mortis/mortis-engine/blob/v0.1.5/src/mortis_engine/security_scans/scanner.py)
-
-To restore scans, pin the v0.2.8 commit in the example above. You can also [scan a commit with the Engine](/docs/engine/scans/#scan-a-committed-revision) or [scan the default branch from the App](/docs/app/security/#scan-a-repository).
+<span id="scan-mode-in-v020"></span>Scans fail with Action v0.2.0 because it installs Trivy 0.76.0 and the Engine requires 0.76.2; v0.2.1 and later fix this.
 
 ## Read reports
 
-The GitHub Actions job summary shows the result and coverage. The action exposes `status` (`completed`, `partial`, `failed`, or `skipped`), `run-id`, `report-json`, and `report-markdown`. Report paths are local to the runner. Upload them as artifacts from a later step in the same job if you need to keep them. Reports can contain source evidence.
+The GitHub Actions job summary shows the result and coverage. The action exposes `status` (`completed`, `partial`, `failed`, or `skipped`), `run-id`, `report-json`, and `report-markdown`. Report paths are local to the runner. Upload them as artifacts from a later step in the same job if you need to keep them. The bundled review workflow in the action repository does this for seven days when the `MORTIS_UPLOAD_REPORTS` repository variable is `true`. Reports can contain source evidence.
 
-Scan summaries in v0.2.3 include severity counts. Set `retain-scan-findings: true` to keep a sanitized index of finding titles and locations for seven days. For PR reviews, `policy-result` reports the severity decision separately from `status`. An enforced check can block a completed review.
+Scan summaries in v0.2.3 include severity counts. Set `retain-scan-findings: true` to keep a sanitized index of finding titles and locations for seven days. For PR reviews, `policy-result` reports the severity decision (`advisory`, `passed`, `blocked`, or `unevaluated`) separately from `status`. An enforced check can block a completed review.
+
+Published PR reviews also expose delivery counts. `inline-posted` counts new inline comments, `inline-existing` counts findings that already have an inline comment, and `summary-only` counts findings without an eligible inline location. `inline-failed` counts failed inline deliveries, and `inline-routed` counts findings that `inline-min-severity` sent to the summary.
 
 Since v0.2.5, each supported dependency manifest needs inventory from the same directory and package ecosystem. If inventory is missing, the scan returns a partial report with available findings and no grade. Read `problems` in the JSON report for the affected path. [Engine scan coverage](/docs/engine/scans/#scan-a-committed-revision)
 
