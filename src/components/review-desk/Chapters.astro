@@ -31,17 +31,17 @@ const { chapter } = Astro.props;
       </ol>
       <div class="agent-actions"><a class="card-primary" href="/docs/app/mcp-and-api/#connect-scripts-and-agents">Connect your agent</a><a class="card-secondary" href="/docs/app/mcp-and-api/#ask-your-agent-about-saved-evidence">See the tool groups</a></div>
     </div>
-    <div class="agent-terminal" role="img" aria-label="Sample coding agent session in a terminal: asked what to verify on the invoice report, the agent calls security_get_finding and explains the cacheable response in src/web/reports.py. Asked to fix it, the agent starts editing src/web/reports.py.">
-      <div class="agent-terminal-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>~/ledger · coding agent</span></div>
+    <div class="agent-terminal" role="img" aria-label="Sample Claude Code session: asked what to verify on the invoice report, Claude Code calls the Code Mortis security_get_finding tool and explains the cacheable response in src/web/reports.py. Asked to fix it, it starts updating src/web/reports.py.">
+      <div class="agent-terminal-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>Claude Code · ~/ledger</span></div>
       <div class="agent-terminal-body" aria-hidden="true">
-        <p class="t-prompt"><span>›</span> What should I verify on the invoice report?</p>
-        <div class="t-tool">
-          <p><span class="dot">●</span> security_get_finding(ledger, src/web/reports.py)</p>
-          <p class="t-meta">└ scope security:read · saved scan evidence</p>
+        <p class="t-prompt"><span>&gt;</span> What should I verify on the invoice report?</p>
+        <div>
+          <p class="t-tool"><span class="dot">⏺</span> <b>codemortis - security_get_finding</b> (MCP)(repository: "ledger", path: "src/web/reports.py")</p>
+          <p class="t-meta">⎿  scope security:read · saved scan evidence</p>
         </div>
-        <p class="t-answer">The saved scan identifies a response that intermediaries can cache. Check the headers on an authenticated invoice report after the fix and confirm they include <code>private, no-store</code>.</p>
-        <p class="t-prompt"><span>›</span> Fix it.</p>
-        <p class="t-tool"><span class="dot">●</span> Editing src/web/reports.py</p>
+        <p class="t-answer"><span class="dot">⏺</span> The saved scan identifies a response that intermediaries can cache. Check the headers on an authenticated invoice report after the fix and confirm they include <code>private, no-store</code>.</p>
+        <p class="t-prompt"><span>&gt;</span> Fix it.</p>
+        <p class="t-tool"><span class="dot">⏺</span> <b>Update</b>(src/web/reports.py)</p>
       </div>
     </div>
   </article>
