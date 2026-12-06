@@ -1,6 +1,6 @@
 ---
 name: Code Mortis
-description: Review Desk opens with the charcoal Night Watch hero and a dark product tour. The homepage, comparison, and documentation share a light masthead and Inter typography.
+description: Review Desk opens with a light, centered finding hero and a dark product tour. The homepage, comparison, and documentation share a light masthead and Inter typography.
 colors:
   paper: "#191b18"
   type: "#f3efe3"
@@ -74,7 +74,7 @@ components:
 
 ## Overview
 
-Review Desk is the homepage reference. Night Watch fills the viewport below the masthead. Lines from the sample invoice review form the orange raven on charcoal. The headline pairs Inter with an italic Georgia accent. The hero lives in `src/components/review-desk/NightWatchHero.astro`. The repository tour follows with native App captures.
+Review Desk is the homepage reference. The finding hero sits on light paper below the masthead. A centered headline ends in rust emphasis ("Every finding *points to the line.*"), followed by pill buttons and a sample pull request where Mortis comments on the reminders.py line. One orange raven perches on the pull request frame. The hero lives in `src/components/review-desk/FindingHero.astro`. The setup guides and a four-tab repository tour with App captures follow. The tour and the security section are dark rounded panels (16px corners) on the light page, not full-width bands. Section headings are centered, and tabs and secondary links are pills, as in the hero. The charcoal Night Watch hero with the raven typeset from source code was retired in December 2026.
 
 The comparison page shares the Review Desk masthead and footer. Its light hero uses circuit artwork, and its dark comparison table cites the sources for each workflow.
 
