@@ -43,6 +43,7 @@ const HINGE = { x: 30, y: -54 };
 const LEAN = 50 * Math.PI / 180;
 // How far ahead of the feet the beak tip (51, -50) lands at the deepest peck, leaning around the hip (0, -14).
 const REACH = 51 * Math.cos(LEAN) + 36 * Math.sin(LEAN);
+const CROUCH = 0.1, LAND = 0.24; // seconds
 
 type Bug = { el: SVGGElement; s: number; dir: number; speed: number; phase: number; alive: boolean; eatenT: number; respawn: number };
 type Crumb = { x: number; y: number; vx: number; vy: number; life: number; r: number; fill: string };
@@ -80,7 +81,8 @@ export function startCrowHunt(svg: SVGSVGElement, card: HTMLElement) {
   const bugs: Bug[] = [];
   let crumbs: Crumb[] = [];
   let nom = 0, nomX = 0, nomY = 0;
-  const bird = { x: 0, face: -1, mode: 'idle', peckT: 0, phase: 0, walkAmp: 0, idleT: 1.5, wander: 0, blinkT: 2.5, blink: 0, target: null as Bug | null };
+  const bird = { x: 0, y: 0, face: -1, mode: 'idle', peckT: 0, phase: 0, walkAmp: 0, idleT: 1.5, wander: 0, blinkT: 2.5, blink: 0, target: null as Bug | null, flap: 0, landT: 0,
+    fly: { t: 0, dur: 1, x0: 0, to: 0, h: 0, bug: null as Bug | null } };
 
   const mod = (s: number) => ((s % P) + P) % P;
   const randomSide = () => top + 20 + Math.random() * (P - top - 40);
@@ -144,6 +146,23 @@ export function startCrowHunt(svg: SVGSVGElement, card: HTMLElement) {
         nom = 0.9; nomX = bird.x + bird.face * reach * 0.5; nomY = -77 * S;
       }
       if (bird.peckT > 0.62) { bird.mode = 'idle'; bird.idleT = 0.6 + Math.random(); bird.wander = bird.x; }
+    } else if (bird.mode === 'fly') {
+      // Crouch, then fly in an arc to the far ladybug, steering to where it is now.
+      const fl = bird.fly, b = fl.bug;
+      fl.t += dt;
+      if (b && b.alive && b.eatenT === 0 && mod(b.s) <= top) {
+        const bx = r + mod(b.s), dirTo = bx >= fl.x0 ? 1 : -1;
+        fl.to = Math.max(minX, Math.min(maxX, bx - dirTo * reach));
+      }
+      const p = Math.min(1, Math.max(0, fl.t) / fl.dur), e = p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2;
+      if (Math.abs(fl.to - bird.x) > 1) bird.face = fl.to >= bird.x ? 1 : -1;
+      bird.x = fl.x0 + (fl.to - fl.x0) * e;
+      bird.y = -fl.h * 4 * p * (1 - p);
+      bird.flap += dt * 30;
+      if (p >= 1) { bird.mode = 'land'; bird.y = 0; bird.landT = LAND; }
+    } else if (bird.mode === 'land') {
+      bird.landT -= dt;
+      if (bird.landT <= 0) bird.mode = 'idle';
     } else {
       let best: { b: Bug; bx: number } | null = null, bestD = Infinity;
       for (const b of bugs) {
@@ -158,7 +177,10 @@ export function startCrowHunt(svg: SVGSVGElement, card: HTMLElement) {
         const stand = Math.max(minX, Math.min(maxX, best.bx - dirTo * reach));
         const dx = stand - bird.x;
         bird.face = dirTo;
-        if (Math.abs(dx) < 3) {
+        if (Math.abs(dx) > 200 * S) {
+          bird.mode = 'fly';
+          bird.fly = { t: -CROUCH, dur: 0.45 + Math.abs(dx) / 800, x0: bird.x, to: stand, h: Math.min(60, 25 + Math.abs(dx) * 0.08) * S, bug: best.b };
+        } else if (Math.abs(dx) < 3) {
           if (Math.abs((best.bx - bird.x) * dirTo - reach) < 16) { bird.mode = 'peck'; bird.peckT = 0; bird.target = best.b; }
           else bird.mode = 'idle';
         } else {
@@ -191,14 +213,27 @@ export function startCrowHunt(svg: SVGSVGElement, card: HTMLElement) {
       lean = Math.sin(Math.min(1, bird.peckT / 0.62) * Math.PI) * 50;
       jawDeg = (bird.peckT < 0.24 ? bird.peckT / 0.24 : Math.max(0, 1 - (bird.peckT - 0.24) / 0.25)) * 28;
     }
-    const squash = 1 + 0.045 * Math.sin(bird.phase * 2) * amp;
+    // Every flight pose blends in after take-off and out before touchdown, so nothing jumps on landing.
+    const fl = bird.fly, flying = bird.mode === 'fly';
+    const p = flying ? Math.min(1, Math.max(0, fl.t) / fl.dur) : 0;
+    const flapAmt = flying ? Math.max(0, Math.min(1, p / 0.12, (1 - p) / 0.25)) : 0;
+    const tuck = flying ? Math.max(0, Math.min(1, p / 0.1, (1 - p) / 0.3)) : 0;
+    if (flying) lean = Math.sin(Math.PI * p) * 14;
+    // A dip that starts and ends at zero: a crouch before take-off and a soft settle after touchdown.
+    let dip = 0;
+    if (flying && fl.t < 0) dip = Math.sin(Math.PI * (fl.t + CROUCH) / CROUCH) * 0.07;
+    if (bird.mode === 'land') dip = Math.sin(Math.PI * (1 - bird.landT / LAND)) * 0.09;
+    const squash = 1 + 0.045 * Math.sin(bird.phase * 2) * amp - dip;
     const liftL = Math.max(0, sw) * 4 * amp, liftR = Math.max(0, -sw) * 4 * amp;
-    const footL = crowFoot(-4, -4 + sw * 8 * amp, liftL), footR = crowFoot(4, 4 - sw * 8 * amp, liftR);
-    crow.setAttribute('transform', `translate(${f(bird.x)} 0) scale(${bird.face * S} ${S})`);
+    const ease = (from: number, to: number) => from + (to - from) * tuck;
+    // In flight the feet tuck up with curled toes.
+    const footL = crowFoot(-4, ease(-4 + sw * 8 * amp, -2), ease(liftL, 5));
+    const footR = crowFoot(4, ease(4 - sw * 8 * amp, 2), ease(liftR, 5));
+    crow.setAttribute('transform', `translate(${f(bird.x)} ${f(bird.y)}) scale(${bird.face * S} ${S})`);
     body.setAttribute('transform', `translate(0 ${f(bob)}) scale(${f(2 - squash)} ${f(squash)}) rotate(${f(lean)} 0 -14)`);
     legL.setAttribute('d', footL.leg); toesL.setAttribute('d', footL.toes);
     legR.setAttribute('d', footR.leg); toesR.setAttribute('d', footR.toes);
-    wing.setAttribute('transform', `rotate(${f(-10 + Math.sin(bird.phase * 2) * 5 * amp)} -6 -30)`);
+    wing.setAttribute('transform', `rotate(${f(-10 + Math.sin(bird.phase * 2) * 5 * amp + flapAmt * (0.5 + 0.5 * Math.sin(bird.flap)) * 80)} 2 -34)`);
     eye.setAttribute('transform', `translate(20 -59) scale(1 ${bird.blink > 0 ? 0.1 : 1}) translate(-20 59)`);
     jaw.setAttribute('transform', `rotate(${f(jawDeg)} ${HINGE.x} ${HINGE.y})`);
 
