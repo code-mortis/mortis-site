@@ -47,8 +47,10 @@ const { chapter } = Astro.props;
 {chapter === 'questions' && <section class="section shell questions"><header class="section-head"><p class="kicker">Getting started</p><h2>Before your <em>first run.</em></h2></header><dl>
   <div><dt>Do I need to deploy the App to use the Action?</dt><dd>The Action runs Mortis Engine on your GitHub Actions runner. The App is a separate option for a shared workspace.</dd></div>
   <div><dt>Where do my results live?</dt><dd>The CLI keeps a local run history. The Action publishes to the pull request. A self-hosted App keeps records on your instance.</dd></div>
-  <div><dt>Can my coding agent use Mortis locally?</dt><dd>Run <code>mortis agent install</code> for CLI guidance in supported coding agents.</dd></div>
-  <div><dt>Does the code graph need extra setup?</dt><dd>Turn on Code graph in repository settings, grant Code read access and wait for the index to be ready.</dd></div></dl></section>}
+  <div><dt>Which models can I use?</dt><dd>An OpenAI-compatible API, Anthropic or Amazon Bedrock, with your own key.</dd></div>
+  <div><dt>What leaves my machine?</dt><dd>A preview calls no provider. A review sends eligible source and diffs only to the provider you select.</dd></div>
+  <div><dt>Is Mortis open source?</dt><dd>Yes. The Engine, the Action and the App are licensed under Apache 2.0.</dd></div>
+  <div><dt>Can my coding agent use Mortis locally?</dt><dd>Run <code>mortis agent install</code> for CLI guidance in supported coding agents.</dd></div></dl></section>}
 
 <style>
   :global(.review-desk) .questions { display: block; }
