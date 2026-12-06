@@ -1,80 +1,79 @@
+/* Comparison page in the homepage style: light page, centered headings, white framed cards and one dark card. */
 .compare-page .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.compare-page .kicker { color: #a64222; }
 
-/* Hero: the Night Watch ground, the headline beside an index of the compared tools. */
-.compare-hero { background: #171916; color: #f8f3e9; padding-block: clamp(48px, 6vw, 96px); }
-.compare-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
-.compare-hero .hero-kicker { margin-bottom: 22px; font: 600 12px/1.5 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: #ff8456; }
-.compare-hero h1 { font: 520 clamp(48px, 6vw, 92px)/1 "Mortis Inter", Arial, sans-serif; letter-spacing: -.055em; text-wrap: balance; }
-.compare-hero h1 em { font: italic 400 1.07em/.95 Georgia, serif; color: #fac5a7; }
-.compare-hero h1 + p { max-width: 44ch; margin-top: 26px; font-size: clamp(16px, 1.35vw, 20px); line-height: 1.55; color: #c9c8ba; }
-.compare-hero .hero-note { max-width: 52ch; margin-top: 18px; font: 13px/1.6 var(--mono); color: #8f8e88; }
-.tool-index { min-width: 0; border-top: 1px solid #3d3d3a; }
-.tool-index a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid #3d3d3a; font-size: clamp(17px, 1.45vw, 21px); font-weight: 550; letter-spacing: -.02em; }
-.tool-index .arrow { font: 13px var(--mono); color: #8f8e88; }
-.tool-index a:hover, .tool-index a[aria-current] { color: #fac5a7; }
-.tool-index a[aria-current] .arrow { color: #ff8456; }
+/* Hero: centered like the homepage hero, with one row of tool pills. */
+.compare-hero { padding-block: clamp(48px, 6vw, 88px) clamp(36px, 4vw, 56px); }
+.compare-intro { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+.compare-page .compare-hero h1 { max-width: 15ch; font-size: clamp(48px, 6.4vw, 96px); line-height: .95; font-weight: 570; letter-spacing: -.065em; text-wrap: balance; }
+.compare-page .compare-hero h1 em { font: inherit; color: #a64222; }
+.compare-intro > p:not(.kicker, .hero-note) { max-width: 48ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: #545662; text-wrap: pretty; }
+.compare-intro .hero-note { font: 12px/1.5 var(--mono); color: #545662; }
+.tool-picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; scroll-margin-top: 12px; }
+.tool-picker a { min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid #cdd0cd; border-radius: 28px; font-size: 14px; font-weight: 600; color: #35373e; }
+.tool-picker a:hover { border-color: #545662; }
+.tool-picker a[aria-current] { border-color: #26272d; background: #26272d; color: #fff; }
 
-/* Comparison: open rows on the light ground; Mortis in darker text, the other tool in grey. */
-.comparison-band { padding-block: clamp(60px, 7.8vw, 96px); }
-.comparison-band > .shell > .kicker { margin-bottom: 18px; color: #a64222; }
-.tool-picker { display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 3vw, 40px); border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
-.tool-picker a { padding: 12px 0; font-size: 14px; font-weight: 600; color: var(--soft); }
-.tool-picker a:hover, .tool-picker a[aria-current] { color: var(--ink); }
-.tool-picker a[aria-current] { box-shadow: inset 0 -2px #ff7545; }
-.tool-profile { scroll-margin-top: 16px; }
-.profile-lead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; padding-block: clamp(28px, 3.3vw, 48px) 20px; }
-.compare-page .profile-lead h2 { font-size: clamp(36px, 4vw, 64px); line-height: 1.02; font-weight: 550; letter-spacing: -.052em; }
-.profile-lead p { max-width: 52ch; color: var(--soft); }
+/* Each tool sits in a white framed card, like the security card on the homepage. */
+.comparison-band { padding-bottom: clamp(60px, 7.8vw, 96px); }
+.tool-profile { scroll-margin-top: 16px; padding: clamp(24px, 3.2vw, 44px); border: 1px solid #d3d5d4; border-radius: 16px; background: #fff; --line: #e3e5e2; }
+.profile-lead { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.profile-label { font: 600 12px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #a64222; }
+.compare-page .profile-lead h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.02; font-weight: 550; letter-spacing: -.05em; }
+.profile-lead > p:last-child { max-width: 60ch; font-size: 16px; line-height: 1.55; color: var(--soft); }
 .workflow-table { width: 100%; border-collapse: collapse; text-align: left; table-layout: fixed; }
-.workflow-table :is(th, td) { vertical-align: top; padding: 20px clamp(18px, 3vw, 40px) 24px 0; border-top: 1px solid var(--line); }
+.workflow-table :is(th, td) { vertical-align: top; padding: 18px clamp(18px, 3vw, 40px) 20px 0; border-top: 1px solid var(--line); }
 .workflow-table tr > :last-child { padding-right: 0; }
-.workflow-table tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
-.workflow-table thead th { padding-block: 0 8px; border-top: 0; font: 600 12px/1.5 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: #8a8c88; }
+.workflow-table thead th { padding-block: 0 8px; border-top: 0; font: 600 12px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #8a8c88; }
 .workflow-table thead th:nth-child(2) { color: #a64222; }
 .workflow-table thead th:first-child { width: 22%; }
-.workflow-table tbody th { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
-.workflow-table td p { max-width: 55ch; line-height: 1.56; }
+.workflow-table tbody th { font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+.workflow-table td p { max-width: 55ch; font-size: 15px; line-height: 1.55; }
 .workflow-table td.mortis p { color: #35373e; }
 .workflow-table td.other p { color: var(--soft); }
-.fact-source { display: inline-block; margin-top: 10px; font: 13px/1.5 var(--mono); text-decoration: underline !important; text-underline-offset: 4px; color: var(--soft); }
+.fact-source { display: inline-block; margin-top: 8px; font: 12px/1.5 var(--mono); text-decoration: underline !important; text-underline-offset: 4px; color: var(--soft); }
 .workflow-table td.mortis .fact-source { color: #a64222; }
 .cell-brand { display: none; }
 
-/* Evidence: the same Reviews card as the homepage tour, on a dark band. */
-.evidence-band { background: #1f1f1f; color: #f5f4ef; --ink: #f5f4ef; --soft: #bdbdb6; --line: #51514e; padding-block: clamp(60px, 7.8vw, 96px); }
-.evidence-story { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 6vw, 98px); align-items: center; }
-.evidence-band .kicker { color: #ff7545; }
-.review-desk main .evidence-band h2 em { color: #ff7545; }
-.evidence-band .section-head > a { display: inline-block; margin-top: 22px; }
-.evidence-story .capture { justify-self: end; }
+/* Centered section headings, as on the homepage. */
+.compare-page .section-head.centered { display: flex; flex-direction: column; align-items: center; margin-bottom: 44px; text-align: center; }
+.compare-page .section-head.centered > p:not(.kicker) { margin-inline: auto; }
 
-/* Trial: three real steps side by side; subgrid keeps the commands and links aligned. */
-.evaluator { padding-block: clamp(60px, 7.8vw, 96px); }
-.evaluator .section-head { max-width: 760px; margin-bottom: 44px; }
-.evaluator .kicker { color: #a64222; }
-.trial-checks { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); }
-.trial-checks li { counter-increment: step; display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 12px; align-items: start; min-width: 0; padding: 16px 0 24px; border-top: 2px solid var(--ink); }
-.trial-checks li::before { content: counter(step); font: italic 400 28px/1 Georgia, serif; color: #a64222; }
-.compare-page .trial-checks h3 { font-size: 24px; line-height: 1.1; letter-spacing: -.04em; }
-.trial-checks p { color: var(--soft); }
+/* Evidence: one dark rounded card, like the tour and MCP cards. */
+.evidence-band { padding-bottom: clamp(60px, 7.8vw, 96px); }
+.evidence-card { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(28px, 4vw, 56px); padding: clamp(28px, 3.5vw, 48px); border-radius: 16px; background: #1f1f1f; color: #f5f4ef; --soft: #bdbdb6; --line: #51514e; }
+.evidence-text { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.evidence-label { font: 600 12px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #ff7545; }
+.evidence-text > p:not(.evidence-label) { max-width: 44ch; font-size: 17px; line-height: 1.55; color: var(--soft); }
+.evidence-link { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 18px; border: 1px solid #51514e; border-radius: 28px; font-size: 14px; font-weight: 600; color: #f5f4ef; }
+.evidence-link:hover { border-color: #797d81; }
+.evidence-card .capture { justify-self: end; }
+
+/* Trial: three white cards; subgrid keeps the commands and links aligned. */
+.evaluator { padding-bottom: clamp(60px, 7.8vw, 96px); }
+.trial-checks { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.trial-checks li { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 12px; align-items: start; min-width: 0; padding: 24px; border: 1px solid #d3d5d4; border-radius: 16px; background: #fff; }
+.trial-num { font: 600 12px/1.5 var(--mono); letter-spacing: .06em; color: #a64222; }
+.compare-page .trial-checks h3 { font-size: 22px; line-height: 1.1; letter-spacing: -.04em; }
+.trial-checks p { font-size: 14px; line-height: 1.55; color: var(--soft); }
 .trial-checks p code { padding: 1px 5px; border-radius: 3px; background: #eaece9; font: .92em var(--mono); }
-.trial-checks pre { align-self: stretch; padding: 14px 16px; border-radius: .625rem; background: #1f1f1f; color: #f5f4ef; font: 13px/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.trial-checks pre { align-self: stretch; padding: 12px 14px; border-radius: 10px; background: #1f1f1f; color: #f5f4ef; font: 13px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.trial-checks .prompt { color: #ff8456; user-select: none; }
 .trial-checks a { justify-self: start; }
-.comparison-method { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); }
-.comparison-method p + p { margin-top: 8px; max-width: 80ch; font-size: 14px; color: var(--soft); }
+.comparison-method { max-width: 80ch; margin: 48px auto 0; text-align: center; }
+.comparison-method p + p { margin-top: 8px; font-size: 14px; color: var(--soft); }
 
 @media (max-width: 860px) {
-  .compare-hero-grid, .evidence-story, .trial-checks { grid-template-columns: minmax(0, 1fr); }
-  .evidence-story .capture { justify-self: start; }
+  .evidence-card, .trial-checks { grid-template-columns: minmax(0, 1fr); }
+  .trial-checks li { grid-row: auto; grid-template-rows: none; }
+  .evidence-card .capture { justify-self: start; }
 }
 @media (max-width: 740px) {
-  .tool-picker { gap: 0 18px; }
   .workflow-table, .workflow-table tbody, .workflow-table tr, .workflow-table :is(th, td) { display: block; }
   .workflow-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .workflow-table tbody tr { padding-block: 16px 20px; border-top: 1px solid var(--line); }
-  .workflow-table tbody tr:last-child { border-bottom: 1px solid var(--line); }
-  .workflow-table tbody :is(th, td), .workflow-table tbody tr:last-child > * { padding: 0; border: 0; }
+  .workflow-table tbody :is(th, td) { padding: 0; border: 0; }
   .workflow-table td { margin-top: 14px; }
-  .workflow-table .cell-brand { display: block; margin-bottom: 5px; font: 600 12px var(--mono); letter-spacing: .09em; text-transform: uppercase; color: #8a8c88; }
+  .workflow-table .cell-brand { display: block; margin-bottom: 5px; font: 600 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #8a8c88; }
   .workflow-table td.mortis .cell-brand { color: #a64222; }
 }

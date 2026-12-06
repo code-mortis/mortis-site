@@ -13,28 +13,23 @@ const checked = new Intl.DateTimeFormat('en-US', {
 <MarketingLayout title={`${frontmatter.title} | Code Mortis`} description={frontmatter.description}>
   <article class="compare-page">
     <header class="compare-hero">
-      <div class="shell compare-hero-grid">
-        <div>
-          <p class="hero-kicker">Compare · Sources checked <time datetime={frontmatter.checked}>{checked}</time></p>
-          <h1>Compare code <em>review tools.</em></h1>
-          <p>Pick a tool to see how it compares with Mortis, from the first local diff to the next commit that touches a finding.</p>
-          <p class="hero-note">Documented workflows with dated sources. Not benchmark results.</p>
-        </div>
-        <nav class="tool-index" aria-label="Tools compared with Code Mortis">
-          {comparisons.map(tool => <a href={`#${tool.id}`}><span>{tool.name}</span><span class="arrow" aria-hidden="true">↓</span></a>)}
+      <div class="shell compare-intro">
+        <p class="kicker">Compare · Sources checked <time datetime={frontmatter.checked}>{checked}</time></p>
+        <h1>Compare code <em>review tools.</em></h1>
+        <p>Pick a tool to see how it compares with Mortis, from the first local diff to the next commit that touches a finding.</p>
+        <p class="hero-note">Documented workflows with dated sources. Not benchmark results.</p>
+        <nav id="compare-tools" aria-label="Tools compared with Code Mortis" class="tool-picker">
+          {comparisons.map(tool => <a href={`#${tool.id}`}>{tool.short}</a>)}
         </nav>
       </div>
     </header>
 
-    <section class="comparison-band" aria-labelledby="compare-heading">
+    <section class="comparison-band" aria-label="Code Mortis compared with each tool">
       <div class="shell">
-        <p class="kicker" id="compare-heading">Code Mortis compared with</p>
-        <nav id="compare-tools" aria-labelledby="compare-heading" class="tool-picker">
-          {comparisons.map(tool => <a href={`#${tool.id}`}>{tool.short}</a>)}
-        </nav>
         {comparisons.map(tool => (
           <section class="tool-profile" id={tool.id} aria-labelledby={`${tool.id}-title`}>
             <header class="profile-lead">
+              <p class="profile-label">Code Mortis compared with</p>
               <h2 id={`${tool.id}-title`}>{tool.name}</h2>
               <p>{tool.focus}</p>
             </header>
@@ -64,28 +59,33 @@ const checked = new Intl.DateTimeFormat('en-US', {
     </section>
 
     <section id="inside-a-mortis-review" class="evidence-band">
-      <div class="shell evidence-story">
-        <header class="section-head">
+      <div class="shell">
+        <header class="section-head centered">
           <p class="kicker">Inside a Mortis review</p>
           <h2>What counts as <em>a&nbsp;fix?</em></h2>
-          <p>In the sample Ledger review, the reminder loop skips invoices due on the last day of the billing period. Open the saved evidence to see the original line and the proposed correction.</p>
-          <a class="under" href="/docs/engine/python/#scan-a-commit-or-follow-up-on-a-review">How the Engine verifies a later revision ↗</a>
         </header>
-        <Capture view="review-finding" />
+        <article class="evidence-card">
+          <div class="evidence-text">
+            <p class="evidence-label">Engine · Saved review</p>
+            <p>In the sample Ledger review, the reminder loop skips invoices due on the last day of the billing period. Open the saved evidence to see the original line and the proposed correction.</p>
+            <a class="evidence-link" href="/docs/engine/python/#scan-a-commit-or-follow-up-on-a-review">How the Engine verifies a later revision <span aria-hidden="true">↗</span></a>
+          </div>
+          <Capture view="review-finding" />
+        </article>
       </div>
     </section>
 
     <section class="evaluator" id="try-mortis-on-your-branch" aria-labelledby="trial-title">
       <div class="shell">
-        <header class="section-head">
+        <header class="section-head centered">
           <p class="kicker">Try it on your own repository</p>
           <h2 id="trial-title">Run the <em>same change.</em></h2>
           <p>Choose a pull request with a known bug. Keep its base commit, the head that introduced the bug, and the later fix so each reviewer sees the same change.</p>
         </header>
         <ol class="trial-checks">
-          <li><h3>Preview the scope</h3><p>In a local clone, run the preview with the two review commits. Check which files qualify and which were excluded.</p><pre><code>mortis review --base BASE_SHA --head PR_SHA --preview</code></pre><a class="under" href="/docs/engine/cli/#install-and-preview">CLI preview ↗</a></li>
-          <li><h3>Read findings with coverage</h3><p>With a provider configured, run the same command without <code>--preview</code> and save the run ID. Check what it caught, covered and skipped.</p><pre><code>mortis review --base BASE_SHA --head PR_SHA</code></pre><a class="under" href="/docs/engine/python/#interpret-the-result">Python result fields ↗</a></li>
-          <li><h3>Verify against the fix</h3><p>Use the saved run ID and the fix commit. Read the verdict beside the original evidence.</p><pre><code>mortis verify --run RUN_ID --ref FIX_SHA</code></pre><a class="under" href="/docs/engine/saved-runs/#revisit-a-saved-run">Saved-run verification ↗</a></li>
+          <li><span class="trial-num">01</span><h3>Preview the scope</h3><p>In a local clone, run the preview with the two review commits. Check which files qualify and which were excluded.</p><pre><code><span class="prompt" aria-hidden="true">$ </span>mortis review --base BASE_SHA --head PR_SHA --preview</code></pre><a class="under" href="/docs/engine/cli/#install-and-preview">CLI preview ↗</a></li>
+          <li><span class="trial-num">02</span><h3>Read findings with coverage</h3><p>With a provider configured, run the same command without <code>--preview</code> and save the run ID. Check what it caught, covered and skipped.</p><pre><code><span class="prompt" aria-hidden="true">$ </span>mortis review --base BASE_SHA --head PR_SHA</code></pre><a class="under" href="/docs/engine/python/#interpret-the-result">Python result fields ↗</a></li>
+          <li><span class="trial-num">03</span><h3>Verify against the fix</h3><p>Use the saved run ID and the fix commit. Read the verdict beside the original evidence.</p><pre><code><span class="prompt" aria-hidden="true">$ </span>mortis verify --run RUN_ID --ref FIX_SHA</code></pre><a class="under" href="/docs/engine/saved-runs/#revisit-a-saved-run">Saved-run verification ↗</a></li>
         </ol>
         <aside class="comparison-method" aria-label="Comparison sources and scope">
           <p class="micro">Reviewed <time datetime={frontmatter.checked}>{checked}</time> · Mortis Engine {frontmatter.engine}</p>
@@ -100,7 +100,7 @@ const checked = new Intl.DateTimeFormat('en-US', {
   const picker = document.querySelector<HTMLElement>('.tool-picker');
   if (picker) {
     const links = Array.from(picker.querySelectorAll('a'));
-    const marked = [...links, ...document.querySelectorAll<HTMLAnchorElement>('.tool-index a')];
+    const marked = links;
     const profiles = Array.from(document.querySelectorAll<HTMLElement>('.tool-profile'));
     function selectTool(id: string) {
       for (const profile of profiles) profile.hidden = profile.id !== id;
