@@ -5,7 +5,7 @@ description: Scan a committed revision and read the grade alongside coverage, fi
 
 ## Scan a committed revision
 
-Install Trivy 0.76.2 on `PATH` before running a security scan. Mortis uses Trivy to check dependencies, configuration and secrets, and the selected model to analyze source and assess findings.
+Install Trivy 0.76.2 on `PATH` before running a security scan. Mortis uses Trivy to check dependencies, configuration and secrets, and the selected model to analyze source and assess findings. Trivy refreshes its advisory database before the checks, and this request does not include repository source. For a supported npm CVE without a known fixed version, verification can look up the CVE ID in GitHub's public advisory database.
 
 ```sh
 mortis scan --ref HEAD --connection work --progress

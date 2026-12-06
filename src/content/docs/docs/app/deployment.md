@@ -15,7 +15,7 @@ docker compose pull
 docker compose up -d --wait
 ```
 
-Point your HTTPS reverse proxy at `127.0.0.1:8080` on the Compose host. Use the exact browser origin in `--url` so GitHub sign-in, installation callbacks, and webhooks reach the instance. Keep the generated `.env` private and preserve `CM_ENCRYPTION_KEY` with your PostgreSQL backups so saved credentials can be decrypted after a restore. For a Git-based Coolify deployment, follow the [Coolify instructions in the app README](https://github.com/code-mortis/code-mortis#deploy-with-coolify).
+Point your HTTPS reverse proxy at `127.0.0.1:8080` on the Compose host. The proxy must not buffer or time out long-lived streaming responses, because chat answers stream to the browser. Have the proxy send `X-Forwarded-Proto`, and set `FORWARDED_ALLOW_IPS` in `.env` to the IPs or networks the proxy connects from. Without this, the API treats requests as HTTP and rejects personal API tokens. Use the exact browser origin in `--url` so GitHub sign-in, installation callbacks, and webhooks reach the instance. Keep the generated `.env` private and preserve `CM_ENCRYPTION_KEY` with your PostgreSQL backups so saved credentials can be decrypted after a restore. For a Git-based Coolify deployment, follow the [Coolify instructions in the app README](https://github.com/code-mortis/code-mortis#deploy-with-coolify).
 
 ### Upgrade an existing deployment
 
@@ -23,7 +23,7 @@ If you use MCP on v0.1.2 or earlier, let any work authorized by an existing MCP 
 
 Back up PostgreSQL and `CM_ENCRYPTION_KEY`. Replace `compose.yaml` and `manage.py` in the existing project directory and keep its `.env` and volumes. Run `docker compose pull` followed by `docker compose up -d --wait --remove-orphans`. The migration service applies database upgrades at startup. The `--remove-orphans` flag removes the retired graph containers from older source deployments.
 
-Upgrading from v0.1.6 adds no migrations and no environment variables. Drain review, chat and code graph work first. Reviews started before the upgrade keep their assessment rules, and the first incremental review analyzes all eligible files.
+Upgrading from v0.1.6 adds no migrations and no environment variables. Drain review, chat and code graph work first. v0.1.8 and v0.1.9 fix reviews, scans, and chat on Claude connections. Reviews started before the upgrade keep their assessment rules, and the first incremental review analyzes all eligible files.
 
 Upgrading from v0.1.5 adds the organization settings, custom rules and budget tables, and does not change existing repository settings. Drain review, chat and code graph work first. The file policy changes in this release, so a review that resumes after the upgrade stops and keeps its saved results, saved repository chats are hidden but kept in the database, and every repository with Code Graph enabled indexes again.
 
@@ -60,5 +60,5 @@ Open `http://localhost:5173` for the same setup flow, using the bootstrap token 
 
 1. Open the instance, enter `CM_BOOTSTRAP_TOKEN` from the generated environment file, and choose **Register GitHub App**. Finish registration on GitHub, then use **Continue with GitHub** to sign in.
 2. In **Settings → GitHub**, choose **Install on GitHub** and select the repositories the app can access. Connect the installation so Code Mortis can sync them.
-3. In **Settings → AI connections**, choose **Add connection** and configure a shared connection for OpenAI-compatible APIs, Anthropic, or Amazon Bedrock. Use **Test connection** to verify that the instance can use the provider.
+3. In **Settings → AI connections**, choose **Add connection** and configure a shared connection for OpenAI-compatible APIs, Anthropic, or Amazon Bedrock. Use **Test connection** to verify that the instance can use the provider. Use App v0.1.9 or later with Claude connections (Anthropic or Bedrock): v0.1.8 added support for reviews, scans, and chat, and v0.1.9 fixed chat answers that failed as malformed. By default, provider URLs must use HTTPS and a public address. For a trusted provider on a private network or plain HTTP, set `CM_ALLOW_PRIVATE_ENDPOINTS=true` in `.env`, or list its hostname in `CM_TRUSTED_ENDPOINT_HOSTS`, then recreate the stack.
 4. Open a repository. Under **Repository settings → AI defaults**, select the shared connection. Under **Pull request reviews**, turn on **Enable pull request reviews** and save.

@@ -12,13 +12,15 @@ uv tool install mortis-engine
 mortis --version
 ```
 
+To upgrade later, run `uv tool upgrade mortis-engine`.
+
 From a local Git repository with at least one commit, preview the next review. Add a change first if the working tree is clean.
 
 ```sh
 mortis review --preview
 ```
 
-The preview lists selected files, exclusions and their reasons, and planned batches. It runs locally without a provider connection or a saved run. Add `--format json` to inspect the plan from a script. For staged, working-tree, or branch scopes, the preview can also list [affected caller ranges](/docs/engine/reviews/#review-callers-of-deleted-or-renamed-files).
+The preview lists selected files, exclusions and their reasons, and planned batches. It runs locally without a provider connection or a saved run. Add `--format json` to inspect the plan from a script. Add `--prompt-token-ceiling N` (4096–2000000) to size batches for a connection's input limit without reading the saved connection. For staged, working-tree, or branch scopes, the preview can also list [affected caller ranges](/docs/engine/reviews/#review-callers-of-deleted-or-renamed-files).
 
 ## Connect a provider
 
@@ -39,7 +41,14 @@ Keep the key available in the environment for later runs. Profiles live in `$XDG
 
 Mortis uses [Bedrock Converse](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html) for Bedrock connections. Select a model or inference profile that supports the tool and structured-output features your workflow uses. See the [connection options](https://github.com/code-mortis/mortis-engine#connect-with-environment-variables) for ambient AWS credentials and API keys.
 
-Public endpoints require HTTPS unless you explicitly trust the hostname with `CM_TRUSTED_ENDPOINT_HOSTS`. With `CM_ALLOW_PRIVATE_ENDPOINTS=true`, HTTP is allowed only when every resolved address is private or loopback. Inference in Engine 0.1.7 reports DNS lookup failures separately from endpoint policy rejections. A temporary DNS failure can be retried. A request that stops during DNS resolution releases its token reservation.
+Public endpoints require HTTPS unless you explicitly trust the hostname with `CM_TRUSTED_ENDPOINT_HOSTS`. With `CM_ALLOW_PRIVATE_ENDPOINTS=true`, HTTP is allowed only when every resolved address is private or loopback. Inference reports DNS lookup failures separately from endpoint policy rejections. A temporary DNS failure can be retried. A request that stops during DNS resolution releases its token reservation.
+
+For a custom endpoint, pass `--provider custom` with `--protocol` (`openai`, `openai-responses`, `anthropic`, or `anthropic-bedrock`) and `--base-url`. Other `mortis connect` flags:
+
+- `--headers-env '{"X-Token":"TOKEN"}'` reads extra header values from environment variables. `'{}'` clears them.
+- `--ambient-auth` uses ambient AWS credentials with Bedrock.
+- `--advanced` edits the protocol, endpoint, provider options, and extra headers interactively.
+- `--options JSON` replaces the saved provider options. Keys: `timeout_sec` (5–900), `prompt_token_ceiling` (4,096–2,000,000), `retry_codes` (provider 4xx codes to retry), `extra_body`, `auth_header`, `aws_region`, and `aws_profile`.
 
 Custom `extra_body` options cannot replace engine-managed inputs, output formats or authentication. Configure supported nested properties individually. See the [provider options](https://github.com/code-mortis/mortis-engine#connect-with-environment-variables) for details.
 

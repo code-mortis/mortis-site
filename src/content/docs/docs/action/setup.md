@@ -63,4 +63,6 @@ For manual reviews under the default policy, remove the `pull_request_target` tr
 
 ### Automatic review settings
 
-Same-repository PRs are reviewed automatically. Set `automatic = false` under `[review]` to rely on manual reviews. The action skips drafts and automatic reviews of Dependabot PRs. A maintainer can request a review of a ready Dependabot PR with `/mortis review`. For other bots, `include_bot_prs = true` allows bot-authored PRs. To opt into automatic fork reviews, add `review-forks: "true"` under the action's `with` block. Fork activity can then trigger provider calls.
+Same-repository PRs are reviewed automatically. Set `automatic = false` under `[review]` to rely on manual reviews. The action skips drafts and automatic reviews of Dependabot PRs. A maintainer can request a review of a ready Dependabot PR with `/mortis review`. For other bots, `include_bot_prs = true` allows bot-authored PRs. To opt into automatic fork reviews, add `review-forks: "true"` under the action's `with` block. The bundled workflow in the action repository reads this value from the `MORTIS_REVIEW_FORKS` repository variable. Fork activity can then trigger provider calls.
+
+The `provider` input defaults to `openai`. Existing `pull_request` workflows can still review same-repository PRs from a full checkout. They skip fork, draft and Dependabot PRs.
