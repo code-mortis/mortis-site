@@ -230,7 +230,6 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 /* Accent the last words of each section heading, as in the hero. */
 .review-desk main h2 em { color: #a64222; }
-.review-desk main .security h2 em { color: #ff7545; }
 /* Homepage type sizes from the approved mockup. */
 .review-desk main h2 { font-size: clamp(36px,4vw,64px); }
 .review-desk main #setup h2 { font-size: clamp(39px,4.6vw,72px); }
@@ -250,9 +249,10 @@ html:has(dialog[open]) { overflow: hidden; }
 .review-desk main .questions dd code { padding: 1px 5px; border-radius: 3px; background: #eaece9; color: var(--ink); font-family: var(--mono); font-size: .92em; }
 /* Light page with dark rounded islands that repeat the hero's pull request frame. */
 .review-desk :is(.tour, .security) { padding-block: 0; }
-.review-desk .security > .shell { padding: clamp(32px,5vw,72px) clamp(20px,4vw,56px); border-radius: 16px; background: #1f1f1f; color: #f5f4ef; --ink: #f5f4ef; --soft: #bdbdb6; --line: #51514e; }
+/* Security is a light framed card, like the three view cards, so it does not follow the dark MCP card with more dark. */
+.review-desk .security > .shell { padding: clamp(32px,5vw,72px) clamp(20px,4vw,56px); border: 1px solid #d3d5d4; border-radius: 16px; background: #fff; }
 .review-desk .tour .section-head { text-align: center; }
-.review-desk .security .kicker { color: #ff7545; }
+.review-desk .security .kicker { color: #a64222; }
 /* MCP: centered heading and pill link, then the two agent questions side by side. */
 .review-desk .agents .section-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
 @media (max-width: 740px) {

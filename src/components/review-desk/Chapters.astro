@@ -5,7 +5,7 @@ const { chapter } = Astro.props;
 ---
 {chapter === 'security' && <section id="security" class="section security">
   <div class="shell security-layout"><header class="section-head"><p class="kicker">Repository security</p><h2>Read the scan <em>at its commit.</em></h2><p>Mortis scans a pinned commit. Trivy checks dependencies, exposed secrets and infrastructure configuration. Semantic analysis examines the code.</p></header>
-  <Capture view="scan-report" /></div>
+  <Capture view="scan-report-light" /></div>
 </section>}
 {chapter === 'agents' && <section id="agents" class="section agents"><div class="shell">
   <header class="section-head"><p class="kicker">Model Context Protocol</p><h2>Take the finding <em>to your agent.</em></h2></header>
