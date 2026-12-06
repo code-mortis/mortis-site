@@ -121,7 +121,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .desk-content { position: relative; max-width: 790px; margin: 0 auto; }
 .desk-hero h1 { font-size: clamp(66px,6.5vw,106px); line-height: .91; letter-spacing: -.07em; font-weight: 570; }
 .desk-hero h1 em,
-.review-desk :is(#agents, #finding, #setup, .questions) .section-head > .kicker { color: #a64222; }
+.review-desk :is(#agents, #finding, #setup, #tour, .questions) .section-head > .kicker { color: #a64222; }
 .desk-hero p { color: #50535d; max-width: 48ch; margin: 23px auto 0; font-size: clamp(16px,1.3vw,20px); }
 .desk-hero .actions { justify-content: center; margin-top: 22px; }
 .desk-hero .primary { border-radius: 28px; color: #fff !important; background: #26272d; }
@@ -235,7 +235,7 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 /* Accent the last words of each section heading, as in the hero. */
 .review-desk main h2 em { color: #a64222; }
-.review-desk main :is(.tour, .security) h2 em { color: #ff7545; }
+.review-desk main .security h2 em { color: #ff7545; }
 /* Homepage type sizes from the approved mockup. */
 .review-desk main h2 { font-size: clamp(36px,4vw,64px); }
 .review-desk main #setup h2 { font-size: clamp(39px,4.6vw,72px); }
@@ -256,9 +256,9 @@ html:has(dialog[open]) { overflow: hidden; }
 .review-desk main .questions dd code { padding: 1px 5px; border-radius: 3px; background: #eaece9; color: var(--ink); font-family: var(--mono); font-size: .92em; }
 /* Light page with dark rounded islands that repeat the hero's pull request frame. */
 .review-desk :is(.tour, .security) { padding-block: 0; }
-.review-desk :is(.tour, .security) > .shell { padding: clamp(32px,5vw,72px) clamp(20px,4vw,56px); border-radius: 16px; background: #1f1f1f; color: #f5f4ef; --ink: #f5f4ef; --soft: #bdbdb6; --line: #51514e; }
+.review-desk .security > .shell { padding: clamp(32px,5vw,72px) clamp(20px,4vw,56px); border-radius: 16px; background: #1f1f1f; color: #f5f4ef; --ink: #f5f4ef; --soft: #bdbdb6; --line: #51514e; }
 .review-desk .tour .section-head { text-align: center; }
-.review-desk :is(.tour, .security) .kicker { color: #ff7545; }
+.review-desk .security .kicker { color: #ff7545; }
 /* MCP: centered heading and pill link, then the two agent questions side by side. */
 .review-desk .agents-layout { display: block; }
 .review-desk .agents .section-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -270,10 +270,11 @@ html:has(dialog[open]) { overflow: hidden; }
   .review-desk .agent-example { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
 }
 /* App tour as a bento: the code graph across the top, the other three views below, nothing hidden behind tabs. */
-.review-desk .tour .section-head > p.micro { max-width: none; margin-top: 18px; font-size: 12px; line-height: 1.5; color: #8f8e88; }
-.review-desk .tour-bento { display: flex; flex-direction: column; gap: 16px; }
-.review-desk .tour-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.review-desk .tour-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 22px; border: 1px solid #3b3b38; border-radius: 14px; background: #262624; }
+.review-desk .tour .section-head > p.micro { max-width: none; margin-top: 18px; font-size: 12px; line-height: 1.5; color: var(--soft); }
+.review-desk .tour-bento { display: flex; flex-direction: column; gap: 20px; }
+.review-desk .tour-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+/* Cards sit on the light page in the same black as the Engine card; no outer panel. */
+.review-desk .tour-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 24px; border-radius: 16px; background: #1f1f1f; color: #f5f4ef; --soft: #bdbdb6; --line: #51514e; }
 .review-desk .tour-card h3 { font-size: 20px; line-height: 1.15; font-weight: 600; letter-spacing: -.03em; }
 .review-desk .tour-card p { color: var(--soft); font-size: 14px; line-height: 1.5; }
 .review-desk .tour-card .capture { max-width: none; margin-top: auto; }
