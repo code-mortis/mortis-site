@@ -36,14 +36,14 @@ const [engine, ...others] = setups;
   /* Bento: the Engine card leads on the left, Action and App stack on the right. */
   .setup-cards { display: flex; flex-wrap: wrap; align-items: stretch; gap: 20px; }
   .setup-side { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
-  .setup-card { flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+  .setup-card { flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
   /* .setup-cards prefixes outrank the global `.mock h3` size, which loads in a different order in dev. */
   .setup-cards .setup-card h3 { font-size: clamp(22px, 1.8vw, 28px); line-height: 1.05; letter-spacing: -.045em; }
-  .setup-card > p:not(.micro, .setup-label) { color: var(--soft); font-size: 15px; line-height: 1.55; }
+  .setup-card > p:not(.micro, .setup-label) { color: var(--soft); font-size: 14px; line-height: 1.5; }
   .setup-card pre { padding: 12px 14px; border-radius: 10px; background: #1f1f1f; color: #f5f4ef; font: 13px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
   .setup-card .cmd, .setup-card .prompt { color: #ff8456; }
   .setup-card .prompt { user-select: none; }
-  .setup-main { flex: 1.25 1 480px; gap: 18px; padding: clamp(28px, 3.5vw, 48px); border: 0; background: #1f1f1f; color: #f5f4ef; --soft: #bdbdb6; --line: #51514e; }
+  .setup-main { flex: 1.25 1 480px; gap: 22px; padding: clamp(28px, 3.5vw, 48px); border: 0; background: #1f1f1f; color: #f5f4ef; --soft: #bdbdb6; --line: #51514e; }
   .setup-cards .setup-main h3 { font-size: clamp(30px, 3vw, 44px); line-height: 1.02; letter-spacing: -.05em; }
   .setup-main > p:not(.setup-label) { max-width: 46ch; font-size: 17px; }
   .setup-label { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 600 12px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #ff7545; }
@@ -54,7 +54,7 @@ const [engine, ...others] = setups;
   .setup-facts dd { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--soft); }
   .setup-facts code { font: 13px var(--mono); color: #ffab8e; }
   /* As in the mockup: facts follow the text, the command and buttons sit at the bottom. Two classes outrank the global `.mock` margin reset in dev and build. */
-  .setup-main .setup-facts { margin-top: 4px; }
+  .setup-main .setup-facts { margin-top: 10px; }
   .setup-main pre.setup-command { margin-top: auto; }
   .setup-main pre { padding: 18px 20px; border: 1px solid #3b3b38; background: #2a2a28; font-size: 15px; line-height: 1.7; }
   .setup-main pre .line { display: block; }

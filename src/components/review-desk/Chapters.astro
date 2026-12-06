@@ -4,8 +4,11 @@ interface Props { chapter: 'security' | 'agents' | 'questions' }
 const { chapter } = Astro.props;
 ---
 {chapter === 'security' && <section id="security" class="section security">
-  <div class="shell security-layout"><header class="section-head"><p class="kicker">Repository security</p><h2>Read the scan <em>at its commit.</em></h2><p>Mortis scans a pinned commit. Trivy checks dependencies, exposed secrets and infrastructure configuration. Semantic analysis examines the code.</p></header>
-  <Capture view="scan-report-light" /></div>
+  <div class="shell"><header class="section-head"><p class="kicker">Repository security</p><h2>Read the scan <em>at its commit.</em></h2></header>
+  <article class="security-card">
+    <div class="security-text"><p class="security-label">App · Security scan</p><h3>Check the coverage, then the grade.</h3><p>Mortis scans a pinned commit. Trivy checks dependencies, exposed secrets and infrastructure configuration. Semantic analysis examines the code.</p></div>
+    <Capture view="scan-report-light" />
+  </article></div>
 </section>}
 {chapter === 'agents' && <section id="agents" class="section agents"><div class="shell">
   <header class="section-head"><p class="kicker">Model Context Protocol</p><h2>Take the finding <em>to your agent.</em></h2></header>
@@ -21,13 +24,13 @@ const { chapter } = Astro.props;
       </ol>
       <div class="agent-actions"><a class="card-primary" href="/docs/app/mcp-and-api/#connect-scripts-and-agents">Connect your agent</a><a class="card-secondary" href="/docs/app/mcp-and-api/#ask-your-agent-about-saved-evidence">See the tool groups</a></div>
     </div>
-    <div class="agent-chat" role="img" aria-label="Sample agent chat: asked why PR #42 skips an invoice reminder, the agent calls reviews_get_finding and cites reminders.py lines 48 to 49.">
+    <div class="agent-chat" role="img" aria-label="Sample agent chat: asked what to verify on the invoice report, the agent calls security_get_finding and explains the cacheable response in src/web/reports.py.">
       <div class="agent-chat-bar" aria-hidden="true"><span>Coding agent · ledger</span></div>
       <div class="agent-chat-body" aria-hidden="true">
-        <p class="agent-ask">Why would PR #42 skip an invoice reminder?</p>
-        <p class="agent-tool"><span><span class="dot">●</span> reviews_get_finding <span class="meta">ledger · PR #42</span></span><span class="meta">scope reviews:read · evidence saved</span></p>
-        <p class="agent-answer">The saved finding points to <code>reminders.py</code>, lines 48–49. A due date equal to the period end fails the strict comparison. Test an invoice due on the last day before changing the condition.</p>
-        <p class="agent-source">Review evidence · PR #42</p>
+        <p class="agent-ask">What should I verify on the invoice report?</p>
+        <p class="agent-tool"><span><span class="dot">●</span> security_get_finding <span class="meta">ledger · src/web/reports.py</span></span><span class="meta">scope security:read · saved scan evidence</span></p>
+        <p class="agent-answer">The saved scan identifies a response that intermediaries can cache. Check the headers on an authenticated invoice report after the fix and confirm they include <code>private, no-store</code>.</p>
+        <p class="agent-source">Saved scan evidence · src/web/reports.py</p>
       </div>
     </div>
   </article>

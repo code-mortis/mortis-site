@@ -15,11 +15,11 @@ typography:
     fontWeight: 520
     lineHeight: 1.02
   display-accent:
-    fontFamily: "Georgia, serif"
-    fontSize: "1.07em"
-    fontStyle: italic
-    fontWeight: 400
-    lineHeight: 0.95
+    fontFamily: "'Mortis Inter', Arial, sans-serif"
+    fontSize: "1em"
+    fontStyle: normal
+    fontWeight: 550
+    lineHeight: 1.02
   headline:
     fontFamily: "'Mortis Inter', Arial, sans-serif"
     fontSize: "clamp(39px, 4.6vw, 77px)"
@@ -74,7 +74,7 @@ components:
 
 ## Overview
 
-Review Desk is the homepage reference. The finding hero sits on light paper below the masthead. A centered headline ends in rust emphasis ("Every finding *points to the line.*"), followed by pill buttons and a sample pull request where Mortis comments on the reminders.py line. One orange raven perches on the pull request frame. The hero lives in `src/components/review-desk/FindingHero.astro`. The setup guides follow as a bento: Engine is a large dark card with a "Start here" badge and three facts, and the Action and App cards are white framed cards stacked on the right. The repository tour comes next as a bento with no tabs: a wide card with the code graph (the App's round layout on about 650 sample files, an outer ring of unconnected files, and reminders.py shown hovered with the App's orange and blue arrows and tooltip) and three white framed cards below for Activity, Pull requests and Overview. Those three use light-theme versions of the App captures (`code-mortis-*-light.svg`, the App's "Code Mortis" light palette); the dark originals stay for the comparison page and docs. The tour has no outer panel: its cards sit on the light page in the same black as the Engine card (#1f1f1f, 16px corners, no border, 20px gaps). The MCP section is one dark card in the same style: setup steps and pill buttons on the left, a sample agent chat (a `reviews_get_finding` call citing reminders.py) on the right. The security section is a white framed card (16px corners, #d3d5d4 border) with a light-theme scan report (`code-mortis-scan-report-light.svg`; the raven logo keeps #ff7545), so the page alternates dark and light. Section headings are centered, and tabs and secondary links are pills, as in the hero. The charcoal Night Watch hero with the raven typeset from source code was retired in December 2026.
+Review Desk is the homepage reference. The finding hero sits on light paper below the masthead. A centered headline ends in rust emphasis ("Every finding *points to the line.*"), followed by pill buttons and a sample pull request where Mortis comments on the reminders.py line. One orange raven perches on the pull request frame. The hero lives in `src/components/review-desk/FindingHero.astro`. The setup guides follow as a bento: Engine is a large dark card with a "Start here" badge and three facts, and the Action and App cards are white framed cards stacked on the right. The repository tour comes next as a bento with no tabs: a wide card with the code graph (the App's round layout on about 650 sample files, an outer ring of unconnected files, and reminders.py shown hovered with the App's orange and blue arrows and tooltip) and three white framed cards below for Activity, Pull requests and Overview. Those three use light-theme versions of the App captures (`code-mortis-*-light.svg`, the App's "Code Mortis" light palette); the dark originals stay for the comparison page and docs. The tour has no outer panel: its cards sit on the light page in the same black as the Engine card (#1f1f1f, 16px corners, no border, 20px gaps). The MCP section is one dark card that mirrors the graph card: a sample agent chat (a `security_get_finding` call on src/web/reports.py) on the left, setup steps and pill buttons on the right. The security section has its heading centered above a white framed card (16px corners, #d3d5d4 border) with a label, a title and a light-theme scan report (`code-mortis-scan-report-light.svg`; the raven logo keeps #ff7545), so the page alternates dark and light. The FAQ heading is centered too. The footer uses the card black (#1f1f1f), an orange accent and pill buttons. Section headings are centered, and tabs and secondary links are pills, as in the hero. The charcoal Night Watch hero with the raven typeset from source code was retired in December 2026.
 
 The comparison page shares the Review Desk masthead and footer. Its light hero uses circuit artwork, and its dark comparison table cites the sources for each workflow.
 
@@ -90,7 +90,7 @@ Signal marks primary actions, italic heading emphasis, commands, active navigati
 
 ## Typography
 
-Inter, self-hosted as "Mortis Inter" from `src/assets/fonts/`, supplies headings, body text, navigation and controls. Headings are tight: weights 520–570, line height about 1, and letter spacing near -0.05em. The Night Watch headline sets its final words in italic Georgia with a pale orange color. That is the only production use of Georgia. Kickers, captions and commands use the system monospace stack. Kickers are uppercase with 0.09em letter spacing.
+Inter, self-hosted as "Mortis Inter" from `src/assets/fonts/`, supplies headings, body text, navigation and controls. Headings are tight: weights 520–570, line height about 1, and letter spacing near -0.05em. Headline accents use the same Inter: rust (#a64222) on light grounds and signal orange (#ff7545) on dark ones, including the footer's "Start with a *preview.*" Georgia is no longer used in production. Kickers, captions and commands use the system monospace stack. Kickers are uppercase with 0.09em letter spacing.
 
 Section descriptions scale from 16px to 19px with a line height of 1.58 and a maximum width of 45ch.
 
