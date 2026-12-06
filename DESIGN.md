@@ -76,7 +76,7 @@ components:
 
 Review Desk is the homepage reference. The finding hero sits on light paper below the masthead. A centered headline ends in rust emphasis ("Bugs, meet *the crow.*"), followed by pill buttons and a sample pull request where Mortis comments on the reminders.py line. An orange cartoon crow walks on the top border of the pull request and eats the ladybugs that crawl around the card (`crow-hunt.ts`; one static frame with reduced motion). The hero lives in `src/components/review-desk/FindingHero.astro`. The setup guides follow as a bento: Engine is a large dark card with three numbered steps in the MCP style, and the Action and App cards are white framed cards stacked on the right. The repository tour comes next as one dark card (#1f1f1f, 16px corners) with three steps and a progress bar: the code graph (the App's round layout on about 650 sample files, an outer ring of unconnected files, and reminders.py highlighted with the App's orange and blue lines), repository chat and custom rules. Chat and rules are dark App screens drawn in HTML. Each step fills its orange bar in 7 seconds and then opens the next one; the bar pauses on hover, on focus and off screen, and does not play with reduced motion. The security section has its heading centered above a white framed card (16px corners, #d3d5d4 border) with a label, a title and a light-theme scan report drawn in HTML at real text size (the App's light palette), and comes before MCP, so the page alternates dark and light (tour, security, MCP, FAQ, footer). The MCP section is one dark card that mirrors the graph card: a sample Claude Code session (name only, no logo; a `security_get_finding` call on src/web/reports.py, then an edit) on the left, so it does not look like the App chat in the tour, setup steps and pill buttons on the right. The FAQ heading is centered too. The footer uses the card black (#1f1f1f), an orange accent and pill buttons. Section headings are centered, and tabs and secondary links are pills, as in the hero. The charcoal Night Watch hero with the raven typeset from source code was retired in December 2026.
 
-The comparison page shares the Review Desk masthead and footer. Its light hero uses circuit artwork, and its dark comparison table cites the sources for each workflow.
+The comparison page shares the Review Desk masthead and footer and follows the homepage style: a light, centered hero with a row of tool pills (the active tool is a dark filled pill), each tool's workflow table in a white framed card with its sources, one dark rounded card for the saved-review evidence, and three white trial cards with mono step numbers and dark command boxes.
 
 The Night Guide tokens and guidance below the Review Desk notes describe the historical Night Guide design. Warm charcoal and cream text frame large serif headings with orange italic emphasis.
 
@@ -100,7 +100,7 @@ The Typography notes in the frontmatter describe Review Desk. The Georgia and Ma
 
 The shared page container is min(1240px, 100% - clamp(36px, 9vw, 140px)), centered horizontally.
 
-The opener uses a 1.04fr / 1fr grid with a 4% gap. The landing pairs its headline with the crow. Compare pairs its headline with an index of comparison anchors.
+The opener uses a 1.04fr / 1fr grid with a 4% gap. The landing pairs its headline with the crow. Compare centers its headline above the tool pills.
 
 Feature sections use a left heading and right stack of ruled rows, with 1fr / 1.4fr columns and a 6% gap. Section padding is clamp(45px, 5.3vw, 82px). Installation bands use a left heading and description beside a right command block.
 
@@ -122,7 +122,7 @@ The primary install action uses an orange fill and dark text, then cream on hove
 
 Feature lists use a top rule with 16px top and 24px bottom padding. Workflow steps use orange italic serif numerals because they describe a sequence.
 
-Compare shows all four tools in anchored sections using the feature-row pattern. Source links remain visible alongside the claims they support.
+Compare shows one tool at a time in a white card, chosen from the pills. Source links remain visible alongside the claims they support.
 
 Installation commands use a one-pixel orange left rule and plain cream monospace text. Docs retain their own syntax highlighting.
 
