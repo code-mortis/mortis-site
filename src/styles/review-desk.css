@@ -51,7 +51,7 @@
 .section-head .kicker { margin-bottom: 20px; }
 .section-head>p:not(.kicker) { max-width: 45ch; font-size: clamp(16px,1.25vw,19px); line-height: 1.58; color: var(--soft); margin-top: 19px; }
 .section-head>a { display: inline-block; margin-top: 22px; }
-.finding,.controls,.questions,.setup-section,.security-layout,.agents-layout {
+.finding,.questions,.setup-section,.security-layout,.agents-layout {
   display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(28px,6vw,98px); align-items: start;
 }
 .tabbar,.tour-tabs { display: flex; flex-wrap: wrap; gap: 0 20px; }
@@ -83,7 +83,7 @@
 .capture picture { display: block; }
 /* One shape for every illustration, so switching tabs never changes the section height. */
 .capture img { display: block; width: 100%; height: auto; aspect-ratio: 960 / 520; object-fit: contain; }
-.tour,.security,.review-desk .review-settings-band { background: #1f1f1f; color: #f5f4ef; --ink: #f5f4ef; --soft: #bdbdb6; --line: #51514e; }
+.review-desk .review-settings-band { background: #1f1f1f; color: #f5f4ef; --ink: #f5f4ef; --soft: #bdbdb6; --line: #51514e; }
 .tour .section-head { margin-bottom: 32px; }
 .tour-tabs { border-bottom: 1px solid var(--line); column-gap: clamp(18px,3.3vw,52px); }
 .tour-tabs button[aria-selected=true] { box-shadow: inset 0 -2px var(--orange) !important; }
@@ -99,10 +99,8 @@
 .agents { background: #edece5; color: #191919; --ink: #191919; --soft: #575955; --line: #bebeb7; }
 .conversation blockquote { margin: 20px 0; font: 500 clamp(24px,2.3vw,36px)/1.22 "Helvetica Neue",Arial,sans-serif; letter-spacing: -.04em; }
 .conversation small { color: var(--soft); font: 12px var(--mono); }
-.controls dl>div,.questions details { border-top: 1px solid var(--line); padding: 13px 0; }
-.controls dt { font-weight: 600; font-size: 21px; }
-.controls dd,.questions details p { margin: 7px 0; color: var(--soft); }
-.controls dd a { text-decoration: underline; }
+.questions details { border-top: 1px solid var(--line); padding: 13px 0; }
+.questions details p { margin: 7px 0; color: var(--soft); }
 .questions details { padding: 0 0 4px; }
 .questions details p { padding-bottom: 12px; }
 .final { display: flex; align-items: end; justify-content: space-between; gap: 30px; padding-block: 66px; border-top: 1px solid var(--line); }
@@ -202,8 +200,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .review-desk .setup-content .code-top button:hover { border-color: var(--panel-muted); color: #ffab8e; }
 .review-desk .setup-content .code-sample pre { padding: 16px; font: .85rem/1.65 var(--mono); }
 .review-desk .review-settings-band { border-block: 1px solid var(--line); }
-.review-desk .controls { display: block; }
-.review-desk .controls dl { margin-top: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: clamp(24px,4vw,64px); row-gap: 0; }
 
 @media(min-width:900px) and (prefers-reduced-motion:no-preference) {
   [data-enter] { animation: enter-copy .45s ease-out backwards; }
@@ -212,7 +208,6 @@ html:has(dialog[open]) { overflow: hidden; }
 @media(max-width:960px) {
   .mast { gap: 24px; }
   .mast nav { gap: 20px; }
-  .review-desk .controls dl { grid-template-columns: 1fr 1fr; }
   .tour-panel { grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr); gap: 24px; }
 }
 @media(max-width:740px) {
@@ -225,7 +220,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .compare { font-size: 12px; }
   .section,.tour { padding-block: 50px; }
   .section-head .kicker { margin-bottom: 13px; }
-  .finding,.controls,.questions,.setup-section,.security-layout,.agents-layout,.review-desk .agents-layout { grid-template-columns: 1fr; gap: 25px; }
+  .finding,.questions,.setup-section,.security-layout,.agents-layout,.review-desk .agents-layout { grid-template-columns: 1fr; gap: 25px; }
   .desk-hero { padding: 43px 17px 32px; }
   .desk-hero h1 { font-size: clamp(53px,10.3vw,75px); }
   .desk-hero p { max-width: 36ch; margin-top: 17px; }
@@ -240,7 +235,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .tour-story h3 { max-width: 24ch; }
   .tour-story p:not(.micro) { max-width: 48ch; }
   .review-desk .agent-example { padding: 0; }
-  .review-desk .controls dl { grid-template-columns: 1fr; }
   .final { flex-direction: column; align-items: start; padding-block: 40px; }
   .site-links { font-size: 12px; }
   .modal-image img { max-width: none; width: min(var(--native-width),850px); }
@@ -257,15 +251,11 @@ html:has(dialog[open]) { overflow: hidden; }
 /* Accent the last words of each section heading, as in the hero. */
 .review-desk main h2 em { color: #a64222; }
 .review-desk main :is(.tour, .security) h2 em { color: #ff7545; }
-/* Security and the review settings read as one dark band. */
-.review-desk .security { padding-bottom: 0; }
-.review-desk .controls-band { padding-top: clamp(56px,6vw,96px); }
 /* Homepage type sizes from the approved mockup. */
 .review-desk main h2 { font-size: clamp(36px,4vw,64px); }
 .review-desk main #setup h2 { font-size: clamp(39px,4.6vw,72px); }
 .review-desk main #setup .setup-head { max-width: 900px; }
 .review-desk main .conversation blockquote { font-size: clamp(22px,2vw,30px); line-height: 1.22; letter-spacing: -.04em; }
-.review-desk main .controls dt { font-size: 20px; }
 /* Shared footer: the night ground of the hero, with the first command to run. */
 .night-footer { background: #171916; color: #f8f3e9; --ink: #f8f3e9; --soft: #c9c8ba; --line: #3d3d3a; }
 .night-footer .final { border-top: 0; padding-block: 64px 48px; }
@@ -279,3 +269,23 @@ html:has(dialog[open]) { overflow: hidden; }
 /* Inline code in light sections sits on a pale pill, as in the mockup. */
 .review-desk main :is(.agents, .questions) p code,
 .review-desk main .questions dd code { padding: 1px 5px; border-radius: 3px; background: #eaece9; color: var(--ink); font-family: var(--mono); font-size: .92em; }
+/* Light page with dark rounded islands that repeat the hero's pull request frame. */
+.review-desk :is(.tour, .security) { padding-block: 0; }
+.review-desk :is(.tour, .security) > .shell { padding: clamp(32px,5vw,72px) clamp(20px,4vw,56px); border-radius: 16px; background: #1f1f1f; color: #f5f4ef; --ink: #f5f4ef; --soft: #bdbdb6; --line: #51514e; }
+.review-desk .tour .section-head { text-align: center; }
+.review-desk :is(.tour, .security) .kicker { color: #ff7545; }
+.review-desk .tour-tabs { flex-wrap: nowrap; width: fit-content; max-width: 100%; margin-inline: auto; gap: 4px; padding: 4px; overflow-x: auto; border: 1px solid var(--line); border-radius: 28px; }
+.review-desk .tour-tabs [role=tab] { flex: none; padding: 10px 18px; border-radius: 28px; }
+.review-desk .tour-tabs [role=tab][aria-selected=true] { background: #f5f4ef; color: #1f1f1f; box-shadow: none !important; }
+/* MCP: centered heading and pill link, then the two agent questions side by side. */
+.review-desk .agents-layout { display: block; }
+.review-desk .agents .section-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.review-desk .agents .section-head > p:not(.kicker) { max-width: 48ch; }
+.section-head > .pill-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 1px solid #cdd0cd; border-radius: 28px; font-size: 15px; font-weight: 600; }
+.section-head > .pill-link:hover { border-color: #545662; }
+.review-desk .agent-example { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px,4vw,64px); margin-top: 48px; padding: 0; }
+@media (max-width: 740px) {
+  .review-desk .tour-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; border-radius: 22px; }
+  .review-desk .tour-tabs [role=tab] { justify-content: center; padding: 8px 12px; }
+  .review-desk .agent-example { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
+}

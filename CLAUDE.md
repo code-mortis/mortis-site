@@ -34,7 +34,7 @@ bun run test       # bun test (tests/site.test.ts)
 
 - Product claims (CLI flags, versions, Python API names, Action inputs) must match the sibling repos under `../` (`mortis-engine`, plus the Action and App). Check them there before you change the docs. The tests pin some strings that come from the built pages, for example `Mortis Engine 0.1.5` on the comparison page, `mortis review --preview`, `preview_local`, `uv tool install mortis-engine`, and `Trivy 0.76.0 ... 0.76.2` in `action/ci`. If you change one of these, update `tests/site.test.ts` too.
 - The tests also pin homepage anchors (`#tour`, `#setup`, `#agents`, `#inside-the-engine`, `#example-finding`, `#install`), the raven logo markup next to the "Code Mortis" text, and the comparison tool ids. Keep these when you restructure.
-- `PRODUCT.md` and `DESIGN.md` describe the brand and design system: the charcoal "Night Watch" hero, the orange `#ff7545` signal color, and Inter typography. `.impeccable/` holds config for the impeccable design skill. The owner wants simple, focused changes without overengineering. Keep the existing typography, open rows and shared navigation.
+- `PRODUCT.md` and `DESIGN.md` describe the brand and design system: the light, centered finding hero, the orange `#ff7545` signal color, and Inter typography. `.impeccable/` holds config for the impeccable design skill. The owner wants simple, focused changes without overengineering. Keep the existing typography, open rows and shared navigation.
 - The site has no blog. Do not add blog links or placeholders back.
 - Comparison content uses dated source links and must not be presented as benchmark results.
 - Commit messages use Conventional Commits with scopes, for example `docs(action): ...` or `feat(review-desk): ...`.

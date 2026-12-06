@@ -1,22 +1,16 @@
 ---
 import Capture from './Capture.astro';
 import { agents } from './content';
-interface Props { chapter: 'security' | 'agents' | 'controls' | 'questions' }
+interface Props { chapter: 'security' | 'agents' | 'questions' }
 const { chapter } = Astro.props;
 ---
 {chapter === 'security' && <section id="security" class="section security">
   <div class="shell security-layout"><header class="section-head"><p class="kicker">Repository security</p><h2>Read the scan <em>at its commit.</em></h2><p>Mortis scans a pinned commit. Trivy checks dependencies, exposed secrets and infrastructure configuration. Semantic analysis examines the code.</p></header>
   <Capture view="scan-report" /></div>
 </section>}
-{chapter === 'agents' && <section id="agents" class="section agents"><div class="shell agents-layout"><header class="section-head"><p class="kicker">Model Context Protocol</p><h2>Take the finding <em>to your agent.</em></h2><p>Use the App’s <code>/mcp</code> URL to connect your coding agent, then choose which repositories and tools it can read.</p><a class="under" href="/docs/app/mcp-and-api/#connect-scripts-and-agents">Connect your agent ↗</a></header>
+{chapter === 'agents' && <section id="agents" class="section agents"><div class="shell agents-layout"><header class="section-head"><p class="kicker">Model Context Protocol</p><h2>Take the finding <em>to your agent.</em></h2><p>Use the App’s <code>/mcp</code> URL to connect your coding agent, then choose which repositories and tools it can read.</p><a class="pill-link" href="/docs/app/mcp-and-api/#connect-scripts-and-agents">Connect your agent ↗</a></header>
   <div class="agent-example">{agents.slice(0, 2).map((item) => <div class="conversation"><p class="micro"><span class="scope">{item.scope}</span> · {item.source}</p><blockquote>“{item.q}”</blockquote><p>{item.a}</p></div>)}</div></div>
 </section>}
-{chapter === 'controls' && <section class="section controls-band" id="controls"><div class="shell controls"><p class="kicker">Your review settings</p><dl>
-  <div><dt>Choose the model</dt><dd>Configure an OpenAI-compatible API, Anthropic or Amazon Bedrock in the App. Eligible source and diffs go to the provider you select.</dd></div>
-  <div><dt>Keep project rules close</dt><dd>Target repository rules to files or path patterns. Check a saved run’s coverage to see what was analyzed, reused or skipped.</dd></div>
-  <div><dt>Verify the next commit</dt><dd>A finding stays in the record if it disappears from a later review. Verify the original evidence against a new revision before resolving it.</dd></div>
-  <div><dt>Use the Engine in Python</dt><dd>Import <code>preview_local</code> to inspect the scope from a script. Use versioned JSON results in your own tools. <a href="/docs/engine/python/">Python reference ↗</a></dd></div>
-  </dl></div></section>}
 {chapter === 'questions' && <section class="section shell questions"><header class="section-head"><p class="kicker">Getting started</p><h2>Before your <em>first run.</em></h2></header><dl>
   <div><dt>Do I need to deploy the App to use the Action?</dt><dd>The Action runs Mortis Engine on your GitHub Actions runner. The App is a separate option for a shared workspace.</dd></div>
   <div><dt>Where do my results live?</dt><dd>The CLI keeps a local run history. The Action publishes to the pull request. A self-hosted App keeps records on your instance.</dd></div>
@@ -25,13 +19,9 @@ const { chapter } = Astro.props;
 
 <style>
   .conversation { border-top: 1px solid var(--line); padding: 16px 0 24px; }
-  .conversation:last-child { border-bottom: 1px solid var(--line); }
   .conversation .scope { color: #a64222; }
   .conversation blockquote { margin: 10px 0 0; }
   .conversation > p:not(.micro) { margin: 10px 0 0; }
-  /* Security and settings share one dark band. */
-  .controls-band { background: #1f1f1f; color: #f5f4ef; --ink: #f5f4ef; --soft: #bdbdb6; --line: #51514e; }
-  .controls-band .kicker { margin-bottom: 18px; color: #ff7545; }
   :global(.review-desk) .questions { display: block; }
   .questions .section-head { margin-bottom: 36px; }
   .questions dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 64px); }

@@ -4,7 +4,7 @@ import raven from '../../assets/orange/raven-orange.svg';
 
 <section class="finding-hero" aria-labelledby="finding-hero-title">
   <div class="shell hero-intro">
-    <a class="hero-pill" href="#agents"><span class="pill-new">New</span> Ask your agent about a saved finding over MCP <span aria-hidden="true">→</span></a>
+    <a class="hero-pill" href="#agents"><span class="pill-new">New</span> Ask your agent<span class="pill-long"> about a saved finding</span> over MCP <span aria-hidden="true">→</span></a>
     <h1 id="finding-hero-title">Every finding <em>points to the line.</em></h1>
     <p>Mortis reviews your change with the model you choose. Each finding shows the file, the line and the evidence, so you can check it fast.</p>
     <div class="hero-actions">
@@ -84,6 +84,7 @@ import raven from '../../assets/orange/raven-orange.svg';
   .pr-body .pr-finding { font-size: 15px; font-weight: 600; color: #202128; }
   .pr-body .add { overflow-x: auto; padding: 6px 12px; border-radius: 6px; background: #e5f0e1; color: #202128; font: 13px/1.6 var(--mono); white-space: pre; }
   @media (max-width: 740px) {
+    .pill-long { display: none; }
     .pr-comment { margin: 8px 12px 16px; }
     .pr-head, .pr-diff > div { padding-inline: 14px; }
     .perched { width: 72px; top: -40px; }
