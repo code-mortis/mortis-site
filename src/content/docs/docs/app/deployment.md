@@ -7,7 +7,7 @@ description: Start the Docker Compose stack, install your GitHub App, and connec
 
 You need Docker Compose, Python 3.12 or newer to generate the environment file, a GitHub account that can register a GitHub App, and a public HTTPS hostname that GitHub can reach.
 
-Download `compose.yaml` and `manage.py` from the [v0.1.6 GitHub Release](https://github.com/code-mortis/code-mortis/releases/tag/v0.1.6) and save them in one directory. The Compose file pulls `codemortis/code-mortis:0.1.6` from Docker Hub for Linux `amd64` and `arm64`.
+Download `compose.yaml` and `manage.py` from the [v0.1.7 GitHub Release](https://github.com/code-mortis/code-mortis/releases/tag/v0.1.7) and save them in one directory. The Compose file pulls `codemortis/code-mortis:0.1.7` from Docker Hub for Linux `amd64` and `arm64`.
 
 ```sh
 python3 manage.py init-env --owner YOUR_GITHUB_LOGIN --url https://reviews.example.com
@@ -22,6 +22,8 @@ Point your HTTPS reverse proxy at `127.0.0.1:8080` on the Compose host. Use the 
 If you use MCP on v0.1.2 or earlier, let any work authorized by an existing MCP grant finish before upgrading if you want to keep its results. The migration disables MCP, revokes grants for the legacy endpoints, and cancels unfinished work authorized by those grants.
 
 Back up PostgreSQL and `CM_ENCRYPTION_KEY`. Replace `compose.yaml` and `manage.py` in the existing project directory and keep its `.env` and volumes. Run `docker compose pull` followed by `docker compose up -d --wait --remove-orphans`. The migration service applies database upgrades at startup. The `--remove-orphans` flag removes the retired graph containers from older source deployments.
+
+Upgrading from v0.1.6 adds no migrations and no environment variables. Drain review, chat and code graph work first. Reviews started before the upgrade keep their assessment rules, and the first incremental review analyzes all eligible files.
 
 Upgrading from v0.1.5 adds the organization settings, custom rules and budget tables, and does not change existing repository settings. Drain review, chat and code graph work first. The file policy changes in this release, so a review that resumes after the upgrade stops and keeps its saved results, saved repository chats are hidden but kept in the database, and every repository with Code Graph enabled indexes again.
 

@@ -13,13 +13,15 @@ Open a pull request and choose **Run review**. Use **Findings** to inspect evide
 
 <DocCapture image={review} alt="Pull request 42 showing its completed review, two open findings, and the affected source paths." />
 
-Code Mortis posts inline comments through your GitHub App and reports run status in a GitHub check. Open the run to see GitHub publication and check status in its header. The review stage card shows duration, reused and failed file counts, and token usage. Open **Coverage** for the affected paths.
+Code Mortis posts inline comments through your GitHub App and reports run status in a GitHub check. Open the run to see GitHub publication and check status in its header. The pull request header shows the latest review as a stage card with duration, reused and failed file counts, and token usage. A review stays running, at **Publishing to GitHub**, until its comments are sent. GitHub comments and summaries end with a "Reviewed by Code Mortis" line. On later pushes, the PR summary keeps its earlier text when it still describes the complete change. Open **Coverage** for the affected paths.
 
 Code Mortis retries syncing saved PR summaries after temporary GitHub server errors. If those retries fail, open the review stage details and choose **Retry GitHub sync**.
 
 To review new commits on open, non-draft pull requests, turn on **Automatically review new commits** in repository settings. Fork pull requests require a manual start. Enable **Incremental automatic reviews** to reuse validated coverage for unchanged files when a compatible earlier review exists. The Coverage tab links to that review when it reuses coverage. Manual reviews and reviews using code graph context analyze all eligible files within the configured limits. After upgrading to App v0.1.4, the first automatic incremental review rechecks eligible files within the configured limits to establish a new baseline.
 
-Use the repository's **Custom rules** page to add project-specific review instructions. Set file paths or globs to limit where a rule applies, or leave both empty to apply it to all files. The **Project context** and **Pull request reviews** sections of repository settings control shared exclusions, review sensitivity, and run limits.
+Use the repository's **Custom rules** page to add project-specific review instructions. Choose **Suggest rules** to have repository chat propose new rules or edits; administrators confirm each change before it is saved. Set file paths or globs to limit where a rule applies, or leave both empty to apply it to all files. The **Project context** and **Pull request reviews** sections of repository settings control shared exclusions, review sensitivity, and run limits.
+
+Since App v0.1.7, reviews use the review and assessment rules of Mortis Engine 0.1.13. A review also reports likely defects on unchanged lines that a changed caller, lock, contract, or control flow makes reachable. Assessment confirms a defect when normal operation can trigger it and the supplied source does not rule it out. With **Low noise** sensitivity, each confirmed candidate gets a second assessment that tries to refute it, so assessment uses more tokens. Reviews started before the upgrade keep their earlier rules, also when you retry an assessment.
 
 Administrators set shared values for a GitHub organization in **Organization settings**. New repositories copy the organization's AI connection, model, review, scan and chat defaults, and their reviews stay off until an administrator turns them on. **Apply to existing repositories** shows a preview before it changes repositories. Organization path exclusions and project context add to each repository's own values. The organization's **Custom rules** page holds glob-targeted rules. Reviews apply workspace, organization and repository rules in that order. In the **Budget** section, an optional monthly token budget warns administrators in the inbox at 80% and 100%. It never stops work.
 
@@ -28,5 +30,7 @@ Administrators set shared values for a GitHub organization in **Organization set
 Open a finding to read its path, lines, evidence, and any proposed replacement. Resolve it, dismiss it with a reason, or reopen it from the drawer. When automatic resolution is enabled, Mortis verifies earlier evidence against the new PR head before resolving a linked GitHub thread. An uncertain result leaves the finding open.
 
 <DocCapture image={reviewFinding} alt="Review finding drawer with the affected file, suggested change, and resolution actions." />
+
+While files are still analyzed, the run lists candidates as **Found · awaiting assessment**. Its **Resolved** tab lists verified fixes with their GitHub state, such as **Fixed · resolving on GitHub**.
 
 If a review stops, open **Run history** and select the run. Depending on its state and your access, you can resume a blocked review, retry one failed assessment, or retry GitHub publication. If only publication failed, retry that step to publish the saved findings.

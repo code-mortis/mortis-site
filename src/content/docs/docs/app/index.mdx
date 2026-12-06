@@ -9,7 +9,7 @@ import DocCapture from '../../../../components/DocCapture.astro';
 import overview from '../../../../../assets/docs/code-mortis-overview.svg';
 import activity from '../../../../../assets/docs/code-mortis-activity.svg';
 
-The [Code Mortis App](https://github.com/code-mortis/code-mortis) v0.1.6 runs Mortis Engine 0.1.11 for AI analysis and its own Trivy integration for dependency, secret, and configuration checks. Reviews, findings, coverage, and model usage are saved on your instance. The AI provider you select receives eligible source and diffs during analysis.
+The [Code Mortis App](https://github.com/code-mortis/code-mortis) v0.1.7 runs Mortis Engine 0.1.13 for AI analysis and its own Trivy integration for dependency, secret, and configuration checks. Reviews, findings, coverage, and model usage are saved on your instance. The AI provider you select receives eligible source and diffs during analysis.
 
 ## In this section
 
@@ -17,7 +17,7 @@ The [Code Mortis App](https://github.com/code-mortis/code-mortis) v0.1.6 runs Mo
 
 ## Find work in the workspace
 
-Use the pull request inbox to search across repositories you can access. Open a repository’s **Overview** for its latest review, security snapshot, and activity calendar. The activity inbox lets you follow queued and running jobs while you work elsewhere.
+Use the pull request inbox to search across repositories you can access. Its status strip shows pull requests that need a review, work that is running now, and repositories that need security attention. The **Repositories** page is a board with open pull requests, 30-day review and finding totals, and security grades. Open a repository’s **Overview** for its latest review, security snapshot, and activity calendar. The activity inbox lets you follow queued and running jobs while you work elsewhere.
 
 <DocCapture image={overview} alt="The Ledger repository overview showing two open review findings, three open security findings, and the latest scan grade." />
 
@@ -27,7 +27,7 @@ Select a day in the activity calendar to see its review and scan counts.
 
 ## Ask about a repository
 
-Open **Repository chat** to ask about a repository's code and saved findings. Each chat is private to you and reads code, findings, and the optional code graph at the commit it recorded. Start a chat from a pull request with **Ask about this PR** to focus on its changes. Answers cite their sources, link to findings, and can include saved documents, charts, and diagrams. Choose the model and reasoning effort for each message. Administrators turn chat on and set its connection, model, and limits in **Repository settings → Chat**.
+Open **Repository chat** to ask about a repository's code and saved findings. Each chat is private to you and reads code, findings, and the optional code graph at the commit it recorded. Start a chat from a pull request with **Ask about this PR** to focus on its changes. Answers cite their sources, link to findings, and can include saved documents, charts, and diagrams, shown inline. Type `@` to insert an indexed file or an open pull request. Choose the model and reasoning effort for each message; the chat remembers your last choice in this browser. Chat can propose review rules, or a review, a scan, or a finding status change. Nothing runs until you confirm it, and only administrators can save rules. Administrators turn chat on and set its connection, model, and limits in **Repository settings → Chat**.
 
 ## Review analytics
 
