@@ -3,6 +3,21 @@ import CaptureFrame from './Capture.astro';
 import { type Capture } from './content';
 // The tour is one card with three steps: the code graph, repository chat and custom rules. A progress bar plays them in turn.
 const graph: Capture = 'graph';
+// Small line icons for the tags (24px grid, drawn with the current text color).
+const icons = {
+  pr: '<circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v12M18 15V8a2 2 0 0 0-2-2h-4M14 3l-3 3 3 3"/>',
+  chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  bot: '<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M9 13v2M15 13v2"/>',
+  terminal: '<path d="M4 17l6-6-6-6M12 19h8"/>',
+  plan: '<path d="M3 6l2 2 4-4M3 14l2 2 4-4M13 6h8M13 14h8"/>',
+  file: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/>',
+  chart: '<path d="M3 20h18M6 16v-5M11 16V6M16 16v-8"/>',
+  flow: '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/>',
+  rules: '<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6zM9 12l2 2 4-4"/>',
+};
+type Icon = keyof typeof icons;
+const graphUses: [Icon, string][] = [['pr', 'PR reviews'], ['chat', 'Repository chat'], ['bot', 'MCP agents'], ['terminal', 'CLI']];
+const chatCreates: [Icon, string][] = [['plan', 'Plans'], ['file', 'Files'], ['chart', 'Charts'], ['flow', 'Flow diagrams'], ['rules', 'Proposed rules']];
 const rules = [
   ['Billing periods include their last day', 'src/billing/**', 'Active'],
   ['Money uses Decimal, never float', 'src/invoices/**', 'Active'],
@@ -17,7 +32,7 @@ const rules = [
       <article class="tour-card tour-wide tour-steps" data-tour-steps>
         <div class="tour-progress" role="tablist" aria-label="Tour steps">
           <button type="button" role="tab" id="tour-tab-graph" aria-controls="tour-graph" aria-selected="true"><span class="tour-bar"><span></span></span><span><b>01</b> Follow the imports</span></button>
-          <button type="button" role="tab" id="tour-tab-chat" aria-controls="tour-chat" aria-selected="false" tabindex="-1"><span class="tour-bar"><span></span></span><span><b>02</b> Ask about the repository</span></button>
+          <button type="button" role="tab" id="tour-tab-chat" aria-controls="tour-chat" aria-selected="false" tabindex="-1"><span class="tour-bar"><span></span></span><span><b>02</b> Chat with your repository</span></button>
           <button type="button" role="tab" id="tour-tab-rules" aria-controls="tour-rules" aria-selected="false" tabindex="-1"><span class="tour-bar"><span></span></span><span><b>03</b> Your code, your rules</span></button>
         </div>
         <div class="tour-panel" role="tabpanel" id="tour-graph" aria-labelledby="tour-tab-graph">
@@ -27,10 +42,8 @@ const rules = [
             <p>One index of your repository at a commit. Search a file, see its imports in both directions, and open the source.</p>
             <div class="graph-uses">
               <p class="graph-uses-label">The same graph powers</p>
-              <ul><li>PR reviews</li><li>Repository chat</li><li>MCP agents</li><li>CLI</li></ul>
+              <ul>{graphUses.map(([icon, label]) => <li><svg class="tag-icon" viewBox="0 0 24 24" aria-hidden="true" set:html={icons[icon]} />{label}</li>)}</ul>
             </div>
-            <p class="graph-stat"><span>fc902bd</span>647 files · 1,215 resolved imports</p>
-            <div class="graph-legend"><span class="out">imports</span><span class="in">imported by</span></div>
             <div class="graph-actions"><a class="graph-primary" href="/docs/app/code-graph/">Open the code graph guide</a><a class="graph-secondary" href="/docs/app/mcp-and-api/#connect-scripts-and-agents">Connect an agent</a></div>
           </div>
           <CaptureFrame view={graph} />
@@ -38,8 +51,13 @@ const rules = [
         <div class="tour-panel" role="tabpanel" id="tour-chat" aria-labelledby="tour-tab-chat" hidden>
           <div class="tour-text">
             <p class="graph-label">App · Repository chat</p>
-            <h3>Ask about the repository.</h3>
+            <h3>Chat with your repository.</h3>
             <p>Private chats read the code and saved findings at one commit. Every answer cites its sources.</p>
+            <div class="graph-uses">
+              <p class="graph-uses-label">The chat can create</p>
+              <ul>{chatCreates.map(([icon, label]) => <li><svg class="tag-icon" viewBox="0 0 24 24" aria-hidden="true" set:html={icons[icon]} />{label}</li>)}</ul>
+            </div>
+            <div class="graph-actions"><a class="graph-primary" href="/docs/app/#ask-about-a-repository">Open the chat guide</a></div>
           </div>
           <div class="tour-screen" role="img" aria-label="Repository chat for ledger at fc902bd: asked why PR #42 changes the reminder check, the answer cites src/billing/reminders.py line 48 and the review of PR #42.">
             <div class="screen-head"><b>Repository chat</b><span class="screen-chip">ledger</span><code>main · fc902bd</code></div>

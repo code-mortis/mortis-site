@@ -270,18 +270,15 @@ html:has(dialog[open]) { overflow: hidden; }
 .review-desk .tour-wide h3 { font-size: clamp(30px, 3vw, 44px); line-height: 1.02; font-weight: 550; letter-spacing: -.05em; }
 .review-desk .tour-wide p { max-width: 46ch; font-size: 17px; line-height: 1.55; }
 .review-desk .tour-wide .capture { flex: 2.4 1 520px; margin-top: 0; }
-/* Left side of the graph card: where the graph is used, the index size and the color legend. */
+/* Left side of the graph card: where the graph is used. */
 .review-desk .tour-wide .tour-text { gap: 16px; }
-.review-desk .tour-wide .graph-uses-label { margin-bottom: 10px; font: 600 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #ff7545; }
+.review-desk .tour-wide .graph-uses-label { margin-bottom: 10px; font: 600 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.review-desk .tour-wide .graph-actions { margin-top: 12px; }
 .review-desk .graph-uses ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.review-desk .graph-uses li { padding: 6px 14px; border: 1px solid #51514e; border-radius: 28px; font-size: 13px; font-weight: 600; }
+/* Quiet tags, so they do not look like the pill buttons below them. */
+.review-desk .graph-uses li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; background: #2a2a28; color: #d6d6d0; font-size: 13px; font-weight: 500; }
+.review-desk .tag-icon { flex: none; width: 14px; height: 14px; fill: none; stroke: #df8a6e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .review-desk .tour-wide .graph-label { font: 600 12px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #ff7545; }
-.review-desk .tour-wide .graph-stat { max-width: none; padding: 14px 16px; border: 1px solid #3b3b38; border-radius: 10px; background: #2a2a28; font: 13px/1.6 var(--mono); color: var(--soft); }
-.review-desk .graph-stat span { margin-right: 10px; color: #f5f4ef; }
-.review-desk .graph-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 13px; color: var(--soft); }
-.review-desk .graph-legend :is(.out, .in) { display: inline-flex; align-items: center; gap: 7px; }
-.review-desk .graph-legend :is(.out, .in)::before { content: ""; width: 16px; height: 2px; background: #df8a6e; }
-.review-desk .graph-legend .in::before { background: #77a4d1; }
 .review-desk :is(.graph-actions, .agent-actions) { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
 .review-desk :is(.graph-actions, .agent-actions) a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 28px; font-size: 14px; font-weight: 600; }
 .review-desk :is(.graph-actions, .agent-actions) :is(.graph-primary, .card-primary) { background: #ff8456; color: #171916; }
@@ -330,11 +327,27 @@ html:has(dialog[open]) { overflow: hidden; }
 /* Large graph that bleeds past the card edges; the card clips it and the text sits in front. Screens sit in the same place. */
 @media (min-width: 741px) {
   .review-desk .tour-wide { position: relative; overflow: hidden; }
-  .review-desk .tour-panel { min-height: clamp(440px, 38vw, 540px); flex-direction: row; align-items: center; margin-top: 0; }
+  .review-desk .tour-panel { min-height: clamp(380px, 32vw, 440px); flex-direction: row; align-items: center; margin-top: 0; }
   .review-desk .tour-wide .tour-text { position: relative; z-index: 1; max-width: 420px; }
   /* The 16px moves the center below the progress bar, to the middle of the step. */
   .review-desk .tour-wide .capture { position: absolute; top: calc(50% + 16px); left: 30%; right: -4%; transform: translateY(-50%) scale(1.22); transform-origin: center; }
-  .review-desk .tour-screen { position: absolute; top: calc(50% + 16px); right: clamp(20px, 3vw, 32px); width: 54%; transform: translateY(-50%); }
+  /* Never wider than the space right of the 420px text column and a 40px gap. */
+  .review-desk .tour-screen { position: absolute; top: calc(50% + 16px); right: clamp(20px, 3vw, 32px); width: min(54%, calc(100% - 2 * clamp(20px, 3vw, 32px) - 460px)); transform: translateY(-50%); }
+}
+/* Medium screens: a narrower text column and a taller step leave room for the chat and rules screens. */
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .review-desk .tour-panel { min-height: 460px; }
+  .review-desk .tour-wide .tour-text { max-width: 330px; }
+  .review-desk .tour-screen { width: calc(100% - 2 * clamp(20px, 3vw, 32px) - 362px); font-size: 13px; }
+}
+/* Below 1000px there is no room beside the text: the chat and rules screens go under it, as on phones. */
+@media (min-width: 741px) and (max-width: 999px) {
+  .review-desk .tour-panel:has(.tour-screen) { flex-direction: column; align-items: stretch; gap: 24px; padding-block: 32px 8px; }
+  .review-desk .tour-screen { position: static; width: auto; transform: none; }
+}
+/* On wide screens the graph zooms in, so the reminders.py lines are larger; narrower screens need the room for the text. */
+@media (min-width: 1200px) {
+  .review-desk .tour-wide .capture { transform: translate(-4%, -50%) scale(1.45); }
 }
 @media (max-width: 740px) {
   .review-desk .tour-card .capture { overflow: visible; }
