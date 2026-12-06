@@ -281,13 +281,32 @@ html:has(dialog[open]) { overflow: hidden; }
 .review-desk .tour-card .capture img { aspect-ratio: auto; }
 .review-desk .tour-wide { flex-direction: row; flex-wrap: wrap; align-items: center; gap: clamp(20px, 3vw, 40px); padding: clamp(20px, 3vw, 32px); }
 .review-desk .tour-text { flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px; }
-.review-desk .tour-wide h3 { font-size: clamp(25px, 2.4vw, 34px); line-height: 1.05; font-weight: 550; letter-spacing: -.05em; }
-.review-desk .tour-wide p { font-size: 15px; line-height: 1.55; }
+/* Same type as the Engine card in "Three ways to run Mortis". */
+.review-desk .tour-wide h3 { font-size: clamp(30px, 3vw, 44px); line-height: 1.02; font-weight: 550; letter-spacing: -.05em; }
+.review-desk .tour-wide p { max-width: 46ch; font-size: 17px; line-height: 1.55; }
 .review-desk .tour-wide .capture { flex: 2.4 1 520px; margin-top: 0; }
+/* Left side of the graph card: where the graph is used, the index size and the color legend. */
+.review-desk .tour-wide .tour-text { gap: 16px; }
+.review-desk .tour-wide .graph-uses-label { margin-bottom: 10px; font: 600 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #ff7545; }
+.review-desk .graph-uses ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.review-desk .graph-uses li { padding: 6px 14px; border: 1px solid #51514e; border-radius: 28px; font-size: 13px; font-weight: 600; }
+.review-desk .tour-wide .graph-label { font: 600 12px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #ff7545; }
+.review-desk .tour-wide .graph-stat { max-width: none; padding: 14px 16px; border: 1px solid #3b3b38; border-radius: 10px; background: #2a2a28; font: 13px/1.6 var(--mono); color: var(--soft); }
+.review-desk .graph-stat span { margin-right: 10px; color: #f5f4ef; }
+.review-desk .graph-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 13px; color: var(--soft); }
+.review-desk .graph-legend :is(.out, .in) { display: inline-flex; align-items: center; gap: 7px; }
+.review-desk .graph-legend :is(.out, .in)::before { content: ""; width: 16px; height: 2px; background: #df8a6e; }
+.review-desk .graph-legend .in::before { background: #77a4d1; }
+.review-desk .graph-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.review-desk .graph-actions a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 28px; font-size: 14px; font-weight: 600; }
+.review-desk .graph-actions .graph-primary { background: #ff8456; color: #171916; }
+.review-desk .graph-actions .graph-primary:hover { background: #ffaa80; }
+.review-desk .graph-actions .graph-secondary { border: 1px solid #51514e; color: #f5f4ef; }
+.review-desk .graph-actions .graph-secondary:hover { border-color: #797d81; }
 /* Large graph that bleeds past the card edges; the card clips it and the text sits in front. */
 @media (min-width: 741px) {
   .review-desk .tour-wide { position: relative; overflow: hidden; min-height: clamp(440px, 38vw, 540px); }
-  .review-desk .tour-wide .tour-text { position: relative; z-index: 1; max-width: 340px; }
+  .review-desk .tour-wide .tour-text { position: relative; z-index: 1; max-width: 420px; }
   .review-desk .tour-wide .capture { position: absolute; top: 50%; left: 30%; right: -4%; transform: translateY(-50%) scale(1.22); transform-origin: center; }
 }
 @media (max-width: 860px) {
