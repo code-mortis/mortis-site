@@ -249,6 +249,8 @@ html:has(dialog[open]) { overflow: hidden; }
 .review-desk main .questions dd code { padding: 1px 5px; border-radius: 3px; background: #eaece9; color: var(--ink); font-family: var(--mono); font-size: .92em; }
 /* Light page with dark rounded islands that repeat the hero's pull request frame. */
 .review-desk :is(.tour, .security) { padding-block: 0; }
+/* Security follows the tour directly, so it brings its own top space; MCP below adds the bottom space. */
+.review-desk .security { padding-top: clamp(60px, 7.8vw, 96px); }
 .review-desk .tour .section-head { text-align: center; }
 .review-desk .security .kicker { color: #a64222; }
 /* MCP: centered heading and pill link, then the two agent questions side by side. */
