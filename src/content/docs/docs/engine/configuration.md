@@ -36,11 +36,11 @@ To generate repository background, run `mortis background --ref HEAD` with your 
 
 - `language`: the language of the model output (default `"English"`).
 - `[[review.rules.rules]]`: path-specific rules, each with `path`, `rule`, and optional `merge_system_rule`.
-- `exclusions`: extra path patterns to leave out, separated by commas or new lines (at most 4,000 characters). Patterns cannot start with `!`.
+- `exclusions`: extra path patterns to leave out, separated by commas or new lines (at most 4,000 characters). Patterns cannot start with `!`. To leave out test files, which reviews include since Engine 0.1.16, add patterns such as `tests/**, **/test_*.py, **/*.test.ts`. Excluded tests are also not read as supporting evidence.
 - `summary_diagram_enabled`: add a structured diagram to the summary.
 - `ai_fix_prompts_enabled`: include repair prompts for open findings.
 - `auto_resolve`: later reviews of the same scope check earlier open findings against both revisions. A verified fix updates the current local status.
-- `second_pass`: turn on the experimental [second pass](/docs/engine/reviews/#read-the-evidence) by default.
+- `second_pass`: turn on the experimental [second pass](/docs/engine/reviews/#read-the-evidence) by default. Use `true` for every unit, or `"candidates"` for units whose first pass proposed a candidate.
 - `model`: override the model of the selected connection.
 
-[Repository settings and examples](https://github.com/code-mortis/mortis-engine/tree/v0.1.15#configure-a-branch-review)
+[Repository settings and examples](https://github.com/code-mortis/mortis-engine/tree/v0.1.16#configure-a-branch-review)
