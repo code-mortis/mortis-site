@@ -13,7 +13,7 @@ steps:
     with:
       fetch-depth: 0
       persist-credentials: false
-  - uses: code-mortis/mortis-action@dce4da440c2f1b1844e25a04152c4e9a90d12ada # v0.2.8
+  - uses: code-mortis/mortis-action@0a3f25fd3722fb1e5e1ec7b1aeb5d0d9becf8533 # v0.2.9
     id: mortis
     with:
       base: origin/main
