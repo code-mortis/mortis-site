@@ -22,11 +22,11 @@ Check the effective review settings for a branch comparison with `mortis config 
 
 The `[scan]` table also accepts `model`, `language`, `exclusions`, `timeout_seconds`, `token_budget`, `max_output_tokens`, `assessment_token_budget`, and `verification_token_budget`. Without its own `max_output_tokens`, a scan uses the `[review]` value.
 
-Set `review_sensitivity` under `[review]` to `low_noise`, `balanced` (the default), or `broad`. Since Engine 0.1.12, `low_noise` gives each confirmed candidate a second assessment that tries to refute it, and reports only the findings that survive. This uses more assessment requests, so raise a tight `assessment_token_budget`.
+Set `review_sensitivity` under `[review]` to `low_noise`, `balanced` (the default), or `broad`. Since Engine 0.1.12, `low_noise` gives each confirmed candidate a second assessment that tries to refute it, and reports only the findings that survive. This uses more assessment requests, so raise a tight `assessment_token_budget`. Since Engine 0.1.17, reviews at every sensitivity also report [low-severity issues](/docs/engine/reviews/#run-a-review) in the changed code.
 
 Eligible analysis, assessment, and AI fix checks start as slots open. Related candidates are assessed in order, and verification returns verdicts in report order. Requests release their execution slot while waiting to retry or for tokens to become available. Waiting still counts toward the run deadline. Mortis processes that share the same local state directory also share a limit of eight active model requests per connection, across repositories. This does not coordinate provider rate limits or other machines.
 
-A discovery result that cannot be parsed gets one repair request when its token usage is known. With unknown usage, the batch fails without a retry.
+A discovery result that cannot be parsed gets one repair request when its token usage is known. With unknown usage, the batch fails without a retry. Since Engine 0.1.17, a result that cannot be parsed or fails validation also gets this repair after the model has used every source round.
 
 `--max-output-tokens 0` lets the provider determine the output allowance when the total token budget is unlimited. OpenAI and Bedrock use their service defaults, and Anthropic Messages looks up the selected model's capacity. With a finite token budget, Mortis derives the cap from the remaining budget. Use a positive limit within the model's capacity to fit multiple requests in a finite budget, or when the provider rejects the derived cap or cannot report its capacity.
 
