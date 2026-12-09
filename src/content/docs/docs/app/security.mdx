@@ -11,6 +11,8 @@ import scanFinding from '../../../../../assets/code-mortis-scan-finding.svg';
 
 Open the repository's **Security** page and choose **Run scan**. Select a shared AI connection and start the scan. It analyzes a pinned commit from the default branch with Mortis Engine and runs Trivy checks for dependency vulnerabilities, exposed secrets, and infrastructure misconfigurations.
 
+Choose **Board** to see findings in **Open**, **Accepted risk**, **False positive**, and **Resolved** columns. With write access, drag a card to change its state and give a reason. Only a new scan resolves a finding.
+
 Inspect **Findings** to triage confirmed results or create GitHub issues for selected findings. Open **Scan history** to see each scan's coverage and assessment results. A running scan lists candidates while files are still analyzed, and shows verified fixes as **Fixed · awaiting scan close** until the scan finishes. Read the saved grade alongside its commit, coverage, and any indication that the default branch has moved. Download the run’s Markdown or JSON report from its scan details.
 
 The scan checks each supported dependency manifest against the package inventory for its directory and ecosystem. If the affected package may have moved to another directory, the finding stays open for verification.
