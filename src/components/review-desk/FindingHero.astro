@@ -6,12 +6,11 @@ import raven from '../../assets/orange/raven-orange.svg';
   <div class="shell hero-intro">
     <a class="hero-pill" href="#agents"><span class="pill-new">New</span><span>Ask your agent<span class="pill-long"> about a saved finding</span> over MCP</span><span aria-hidden="true">→</span></a>
     <h1 id="finding-hero-title">Bugs, meet <em>the crow.</em></h1>
-    <p>Mortis reviews your change with the model you choose and hunts down its bugs. Every finding points to the line, with the evidence.</p>
+    <p>Mortis reviews your code with the model you choose. Every finding points to the exact line.</p>
     <div class="hero-actions">
-      <a class="hero-primary" href="#setup">Install Mortis</a>
+      <a class="hero-primary" href="#setup">Get started</a>
       <a class="hero-secondary" href="https://github.com/code-mortis/mortis-engine/pull/21#discussion_r4681869466">Read a real review</a>
     </div>
-    <p class="hero-note">CLI · GitHub Action · Self-hosted App</p>
   </div>
 
   <div class="shell">
@@ -62,14 +61,13 @@ import raven from '../../assets/orange/raven-orange.svg';
   .hero-pill:hover { border-color: #545662; }
   .finding-hero h1 { max-width: 15ch; font-size: clamp(48px, 6.4vw, 96px); line-height: .95; font-weight: 570; letter-spacing: -.065em; text-wrap: balance; }
   .finding-hero h1 em { color: #a64222; }
-  .hero-intro > p { max-width: 48ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: #545662; text-wrap: pretty; }
+  .hero-intro > p { max-width: 43ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: #545662; text-wrap: pretty; }
   .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
   .hero-actions a { min-height: 48px; display: inline-flex; align-items: center; gap: 8px; padding: 0 24px; border-radius: 28px; font-size: 15px; font-weight: 600; transition: transform .18s; }
   .hero-primary { background: #26272d; color: #fff !important; }
   .hero-secondary { border: 1px solid #cdd0cd; }
   .hero-actions a:hover { transform: translateY(-2px); }
   .hero-actions a:active { transform: translateY(1px); }
-  .hero-intro > .hero-note { font: 12px/1.5 var(--mono); color: #545662; }
 
   /* No frame around the card: the crow and the ladybugs walk on the card's own border. */
   .hero-stage { position: relative; margin-top: clamp(56px, 6vw, 88px); padding: clamp(16px, 4vw, 48px) clamp(12px, 6vw, 96px) 24px; }
