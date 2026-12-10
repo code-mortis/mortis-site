@@ -69,9 +69,9 @@ test("the public homepage opens Review Desk with its repository tour and setup g
   }
 });
 
-test("the homepage links directly to the CLI, Python, Action and deployment guides", () => {
+test("the homepage links directly to the CLI, Action and deployment guides", () => {
   const page = read("dist/index.html");
-  for (const route of ["engine/cli", "engine/python", "action/setup", "app/deployment"]) {
+  for (const route of ["engine/cli", "action/setup", "app/deployment"]) {
     assert.ok(page.includes(`href="/docs/${route}/"`), route);
   }
   assert.ok(read("dist/docs/engine/cli/index.html").includes("mortis review --preview"));

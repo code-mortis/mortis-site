@@ -20,7 +20,7 @@ const urls = import.meta.glob<string>('../../../assets/landing/code-mortis-*.svg
 export const captureUrl = (key: Capture) => urls[`../../../assets/landing/code-mortis-${key}.svg`];
 
 export const setups = [
-  { key: 'engine', label: 'Engine', context: 'Terminal & Python', title: 'Review before you push.', body: 'Review your staged changes in the terminal, with the model you connect, before anything reaches a pull request.', file: 'Terminal · in a Git repository', code: 'uv tool install mortis-engine\nmortis review --staged --preview', href: '/docs/engine/cli/', link: 'Open the CLI guide', extra: 'Use the Python library', extraHref: '/docs/engine/python/' },
-  { key: 'action', label: 'Action', context: 'GitHub Actions', title: 'Meet the reviewer in the PR.', body: 'Add the workflow to your repository. Authors get a summary and inline findings, and collaborators with write access can ask about the diff.', file: 'Pull request comment · after setup', code: '/mortis ask Why does this change the last reminder date?', href: '/docs/action/setup/', link: 'Get the GitHub workflow', extra: 'View the Action', extraHref: 'https://github.com/code-mortis/mortis-action' },
-  { key: 'app', label: 'App', context: 'Self-hosted workspace', title: 'Give the team a shared record.', body: 'Start your own instance with Docker Compose. The workspace keeps findings, coverage and triage decisions for the whole team.', file: 'Terminal · with the release files', code: 'docker compose pull\ndocker compose up -d --wait', href: '/docs/app/deployment/', link: 'Follow the deployment guide', extra: 'Read the App overview', extraHref: '/docs/app/' },
+  { key: 'engine', label: 'Engine', title: 'In your terminal', body: 'Find bugs before you push.', href: '/docs/engine/cli/', link: 'Get the Engine' },
+  { key: 'action', label: 'Action', title: 'In your pull request', body: 'Get findings on the line.', href: '/docs/action/setup/', link: 'Get the Action' },
+  { key: 'app', label: 'App', title: 'On your server', body: 'Share one record with the team.', href: '/docs/app/deployment/', link: 'Get the App' },
 ] as const;

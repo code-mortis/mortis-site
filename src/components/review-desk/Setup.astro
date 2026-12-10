@@ -1,31 +1,43 @@
 ---
+import raven from '../../assets/orange/raven-orange.svg';
 import { setups } from './content';
-const [engine, ...others] = setups;
 ---
 <section class="setup section shell" id="setup" aria-labelledby="setup-title">
   <header class="setup-head"><p class="kicker">Engine / Action / App</p><h2 id="setup-title">Three ways to <em>run Mortis.</em></h2><p>Start at the point where you already review code. Each setup has its own guide.</p></header>
   <div class="setup-cards">
-    <article class="setup-card setup-main">
-      <p class="setup-label"><span>{engine.label} · {engine.context}</span></p>
-      <h3>{engine.title}</h3>
-      <p>{engine.body}</p>
-      <ol class="agent-steps">
-        <li><span>1</span><span><strong>Preview first</strong> to see the files, before any provider call.</span></li>
-        <li><span>2</span><span><strong>Keep each run</strong> in a local history on your machine.</span></li>
-        <li><span>3</span><span><strong>Import <code>preview_local</code></strong> to check the scope from a script.</span></li>
-      </ol>
-      <pre class="setup-command" aria-label={`${engine.label} example`}><code>{engine.code.split('\n').map((line) => <span class="line"><span class="prompt" aria-hidden="true">$ </span>{line}</span>)}</code></pre>
-      <div class="setup-actions"><a class="setup-primary" href={engine.href}>{engine.link}</a><a class="setup-secondary" href={engine.extraHref}>{engine.extra}</a></div>
-    </article>
-    <div class="setup-side">
-      {others.map((item) => <article class="setup-card">
-        <p class="setup-label">{item.label} · {item.context}</p>
+    {setups.map((item) => <article class="setup-card">
+      <div class:list={['setup-picture', item.key]} aria-hidden="true">
+        {item.key === 'engine' && <div class="window">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="lines">
+            <div class="prompt"><svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="#ff7545" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2l7 6-7 6" /></svg><i class="bar bright" style="width: 46%"></i></div>
+            <div class="finding-row"><span class="tag">High · Bug</span><i class="bar" style="flex: 1"></i></div>
+            <i class="bar" style="width: 68%"></i>
+            <i class="bar" style="width: 52%"></i>
+          </div>
+        </div>}
+        {item.key === 'action' && <div class="window">
+          <div class="code-row"><i class="bar" style="width: 58%"></i></div>
+          <div class="code-row finding-row"><i class="bar" style="width: 74%"></i></div>
+          <div class="comment">
+            <div class="comment-head"><span class="avatar"><img src={raven.src} alt="" width="18" height="15" /></span><strong>mortis</strong><span class="tag">High · Bug</span></div>
+            <div class="comment-body"><i class="bar" style="width: 84%"></i><i class="bar" style="width: 60%"></i></div>
+          </div>
+        </div>}
+        {item.key === 'app' && <div class="window">
+          <div class="app-head"><img src={raven.src} alt="" width="24" height="20" /><div class="team"><i></i><i></i><i></i></div></div>
+          <div class="app-row finding-row"><span class="tag">High · Bug</span><i class="bar" style="width: 46%"></i></div>
+          <div class="app-row"><i class="bar" style="width: 48px"></i><i class="bar pale" style="width: 54%"></i></div>
+          <div class="app-row"><i class="bar" style="width: 48px"></i><i class="bar pale" style="width: 40%"></i></div>
+        </div>}
+      </div>
+      <div class="setup-text">
+        <span class="setup-name">{item.label}</span>
         <h3>{item.title}</h3>
         <p>{item.body}</p>
-        <pre aria-label={`${item.label} example`}><code>{item.code.startsWith('/mortis') ? <><span class="cmd">/mortis</span>{item.code.slice('/mortis'.length)}</> : item.code.split('\n').map((line) => <span class="line"><span class="prompt" aria-hidden="true">$ </span>{line}</span>)}</code></pre>
-        <div class="setup-actions"><a class="setup-secondary" href={item.href}>{item.link}</a><a class="under" href={item.extraHref}>{item.extra}</a></div>
-      </article>)}
-    </div>
+        <a href={item.href}>{item.link}</a>
+      </div>
+    </article>)}
   </div>
 </section>
 
@@ -33,37 +45,50 @@ const [engine, ...others] = setups;
   .setup-head { max-width: 720px; margin: 0 auto 52px; text-align: center; }
   .setup-head .kicker { margin-bottom: 18px; color: #a64222; }
   .setup-head > p:not(.kicker) { margin: 18px auto 0; max-width: 44ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.58; color: var(--soft); }
-  /* Bento: the Engine card leads on the left, Action and App stack on the right. */
-  .setup-cards { display: flex; flex-wrap: wrap; align-items: stretch; gap: 20px; }
-  .setup-side { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
-  .setup-card { flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+  /* Three equal cards: the same finding in the terminal, in the pull request and in the App. */
+  .setup-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .setup-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+  .setup-text { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 28px; }
+  .setup-name { padding: 3px 10px; border-radius: 28px; background: #f8e9e1; color: #893519; font-size: 13px; font-weight: 600; }
   /* .setup-cards prefixes outrank the global `.mock h3` size, which loads in a different order in dev. */
-  .setup-cards .setup-card h3 { font-size: clamp(22px, 1.8vw, 28px); line-height: 1.05; letter-spacing: -.045em; }
-  .setup-card > p:not(.micro, .setup-label) { color: var(--soft); font-size: 14px; line-height: 1.5; }
-  .setup-card pre { padding: 12px 14px; border-radius: 10px; background: #1f1f1f; color: #f5f4ef; font: 13px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
-  .setup-card .cmd, .setup-card .prompt { color: #ff8456; }
-  .setup-card .prompt { user-select: none; }
-  .setup-main { flex: 1.25 1 480px; gap: 22px; padding: clamp(28px, 3.5vw, 48px); border: 0; background: #1f1f1f; color: #f5f4ef; --soft: #bdbdb6; --line: #51514e; }
-  .setup-cards .setup-main h3 { font-size: clamp(30px, 3vw, 44px); line-height: 1.02; letter-spacing: -.05em; }
-  .setup-main > p:not(.setup-label) { max-width: 46ch; font-size: 17px; }
-  .setup-label { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 600 12px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #ff7545; }
-  /* On the white cards the label uses the rust of the security card. */
-  .setup-side .setup-label { color: #a64222; }
-  /* As in the mockup: the steps follow the text, the command and buttons sit at the bottom. Two classes outrank the global `.mock` margin reset in dev and build. */
-  .setup-main .agent-steps { margin-top: 10px; }
-  .setup-main .agent-steps code { font: 13px var(--mono); color: #ffab8e; }
-  .setup-main pre.setup-command { margin-top: auto; }
-  .setup-main pre { padding: 18px 20px; border: 1px solid #3b3b38; background: #2a2a28; font-size: 15px; line-height: 1.7; }
-  .setup-card pre .line { display: block; }
-  .setup-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
-  .setup-actions a { min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; }
-  .setup-actions .setup-primary { padding: 0 18px; border-radius: 28px; background: #ff8456; color: #171916; }
-  .setup-actions .setup-secondary { padding: 0 18px; border: 1px solid #cdd0cd; border-radius: 28px; }
-  .setup-main .setup-actions .setup-secondary { border-color: #51514e; }
-  .setup-actions .setup-primary:hover { background: #ffaa80; }
-  .setup-actions .setup-secondary:hover { border-color: #797d81; }
-  @media (max-width: 740px) {
-    /* Keep each command on one line; scroll inside the box rather than break a flag. */
-    .setup-main pre { padding: 14px 12px; font-size: 13px; white-space: pre; overflow-wrap: normal; overflow-x: auto; }
-  }
+  .setup-cards .setup-text h3 { margin-top: 6px; font-size: 30px; line-height: 1.05; letter-spacing: -.045em; }
+  .setup-text p { font-size: 17px; color: var(--soft); }
+  .setup-text a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; padding: 0 18px; border: 1px solid #cdd0cd; border-radius: 28px; font-size: 14px; font-weight: 600; }
+  .setup-text a:hover { border-color: #797d81; }
+
+  /* The pictures use the colors of the hero and its sample pull request. */
+  .setup-picture { height: 240px; padding: 36px clamp(16px, 2.5vw, 36px) 0; overflow: hidden; }
+  .setup-picture.engine { background: #fbe6e0; }
+  .setup-picture.action { background: #f1f2ef; }
+  .setup-picture.app { background: #e5f0e1; }
+  .window { height: 100%; overflow: hidden; border: 1px solid #d3d5d4; border-bottom: 0; border-radius: 12px 12px 0 0; background: #fff; }
+  .engine .window { border: 0; background: #26272d; }
+  .bar { display: block; height: 10px; border-radius: 5px; background: #d9dcd8; }
+  .bar.pale { background: #eaece9; }
+  .engine .bar { background: #3f4149; }
+  .engine .bar.bright { background: #545662; }
+  .setup-picture .finding-row { background: #fbe6e0; }
+  .setup-picture .finding-row .bar { background: #e5b3a1; }
+  .tag { flex: none; padding: 2px 8px; border-radius: 3px; background: #f8e9e1; color: #893519; font-size: 12px; font-weight: 600; }
+  .finding-row .tag { background: #fff; }
+  .dots { display: flex; gap: 8px; padding: 16px 20px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: #545662; }
+  .lines { display: flex; flex-direction: column; gap: 16px; padding: 10px 20px 0; }
+  .prompt, .engine .finding-row { display: flex; align-items: center; gap: 12px; }
+  .engine .finding-row { padding: 10px 12px; border-radius: 8px; }
+  .code-row { padding: 17px 20px; }
+  .code-row.finding-row { padding-block: 13px; }
+  .comment { margin: 14px 20px 0; overflow: hidden; border: 1px solid #d3d5d4; border-radius: 10px; }
+  .comment-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #d9dcd8; background: #f8f9f7; font-size: 14px; }
+  .comment-head strong { font-weight: 600; }
+  .avatar { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #171916; }
+  .comment-body { display: flex; flex-direction: column; gap: 12px; padding: 16px 14px 24px; }
+  .app-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; border-bottom: 1px solid #d9dcd8; background: #f8f9f7; }
+  .team { display: flex; }
+  .team i { width: 30px; height: 30px; border: 2px solid #f8f9f7; border-radius: 50%; background: #a64222; }
+  .team i + i { margin-left: -9px; background: #26272d; }
+  .team i:last-child { background: #8fb383; }
+  .app-row { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-bottom: 1px solid #d9dcd8; }
+  .app-row.finding-row { padding-block: 13px; border-bottom: 0; }
+  @media (max-width: 1040px) { .setup-cards { grid-template-columns: minmax(0, 1fr); } }
 </style>
