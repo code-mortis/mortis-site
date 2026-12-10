@@ -228,7 +228,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .review-desk main h2 em { color: #a64222; }
 /* Homepage type sizes from the approved mockup. */
 .review-desk main h2 { font-size: clamp(36px,4vw,64px); }
-.review-desk main #setup h2 { font-size: clamp(39px,4.6vw,72px); }
 .review-desk main #setup .setup-head { max-width: 900px; }
 /* Shared footer: the night ground of the hero, with the first command to run. */
 .night-footer { background: #1f1f1f; color: #f8f3e9; --ink: #f8f3e9; --soft: #c9c8ba; --line: #3d3d3a; }
@@ -252,6 +251,9 @@ html:has(dialog[open]) { overflow: hidden; }
 /* Security follows the tour directly, so it brings its own top space; MCP below adds the bottom space. */
 .review-desk .security { padding-top: clamp(60px, 7.8vw, 96px); }
 .review-desk .tour .section-head { text-align: center; }
+/* Subtitles, with the same space below as in "Three ways to run Mortis". */
+.review-desk :is(.tour, .security, .agents) .section-head { margin-bottom: 52px; }
+.review-desk :is(.tour, .security, .agents) .section-head > p:not(.kicker) { margin: 18px auto 0; max-width: 44ch; color: #545662; text-wrap: pretty; }
 .review-desk .security .kicker { color: #a64222; }
 /* MCP: centered heading above the three setup steps (Chapters.astro). */
 .review-desk .agents .section-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -293,13 +295,11 @@ html:has(dialog[open]) { overflow: hidden; }
   .review-desk .tour-list { width: 100%; padding-block: 28px; }
   .review-desk .tour-detail .tour-picture { margin-bottom: 16px; }
 }
-.review-desk .agents .section-head { margin-bottom: 44px; }
 /* Three equal picture cards (PictureCard.astro), in the setup and security sections. */
 .review-desk .picture-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 @media (max-width: 1040px) { .review-desk .picture-cards { grid-template-columns: minmax(0, 1fr); } }
 /* Security: centered heading above three picture cards; the FAQ heading is centered too. */
 .review-desk .security .section-head, .review-desk .questions .section-head { text-align: center; }
-.review-desk .security .section-head { margin-bottom: 44px; }
 .review-desk .pill-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; margin-top: 44px; gap: 10px 18px; }
 .review-desk .pill-actions a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 28px; font-size: 14px; font-weight: 600; }
 .review-desk .pill-actions .pill-primary { background: #26272d; color: #fff; }

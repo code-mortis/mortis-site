@@ -13,7 +13,7 @@ const questions = [
 ];
 ---
 {chapter === 'security' && <section id="security" class="section security">
-  <div class="shell"><header class="section-head"><p class="kicker">Repository security</p><h2>Read the scan <em>at its commit.</em></h2></header>
+  <div class="shell"><header class="section-head"><p class="kicker">Repository security</p><h2>Read the scan <em>at its commit.</em></h2><p>Every scan belongs to one commit, so you know exactly what it checked.</p></header>
   <div class="picture-cards">
     <PictureCard ground="gray" name="Coverage" title="See what it checked" body="From dependencies to source code.">
       <div class="scan-rows">{['Dependencies', 'Secrets', 'Infrastructure', 'Source code'].map((name) => <div><span>{name}</span><i class:list={['bar', { partial: name === 'Source code' }]}></i></div>)}</div>
@@ -30,7 +30,7 @@ const questions = [
   <div class="pill-actions"><a class="pill-primary" href="/docs/app/security/">Open the security guide</a><a class="pill-secondary" href="/docs/engine/scans/">Scan from the CLI</a></div></div>
 </section>}
 {chapter === 'agents' && <section id="agents" class="section agents"><div class="shell">
-  <header class="section-head"><p class="kicker">Model Context Protocol</p><h2>Take the finding <em>to your agent.</em></h2></header>
+  <header class="section-head"><p class="kicker">Model Context Protocol</p><h2>Take the finding <em>to your agent.</em></h2><p>Your coding agent reads the same findings and code as your team.</p></header>
   <ol class="mcp-steps">
     <li><div class="mcp-picture" aria-hidden="true"><span class="toggle"><i></i></span></div><h3>Turn on MCP.</h3><p>Choose the tool groups your agent needs.</p></li>
     <li><div class="mcp-picture"><code>https://your-host/mcp</code></div><h3>Add one URL.</h3><p>Paste it into your coding agent.</p></li>
