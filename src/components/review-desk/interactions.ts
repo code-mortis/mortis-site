@@ -50,10 +50,7 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')
 const tour = document.querySelector<HTMLElement>('[data-tour-steps]');
 if (tour) {
   const steps = [...tour.querySelectorAll<HTMLButtonElement>('[aria-controls]')];
-  const show = (index: number) => steps.forEach((step, i) => {
-    step.setAttribute('aria-expanded', String(i === index));
-    document.getElementById(step.getAttribute('aria-controls')!)!.hidden = i !== index;
-  });
+  const show = (index: number) => steps.forEach((step, i) => step.setAttribute('aria-expanded', String(i === index)));
   steps.forEach((step, i) => {
     step.addEventListener('click', () => show(i));
     step.addEventListener('animationend', () => show((i + 1) % steps.length));

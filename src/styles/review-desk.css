@@ -261,25 +261,37 @@ html:has(dialog[open]) { overflow: hidden; }
 .review-desk .tour-card { position: relative; display: flex; align-items: center; min-height: 560px; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
 .review-desk .tour-list { width: 39.5%; display: flex; flex-direction: column; gap: 4px; padding: 40px clamp(24px, 3.6vw, 52px); }
 .review-desk .tour-list h3 { font-size: clamp(24px, 2vw, 28px); line-height: 1.1; font-weight: 550; letter-spacing: -.04em; }
-.review-desk .tour-list button { width: 100%; padding: 0 0 22px; letter-spacing: inherit; text-align: left; color: #6b6d78; }
+.review-desk .tour-list button { width: 100%; padding: 0 0 22px; letter-spacing: inherit; text-align: left; color: #6b6d78; transition: color .5s; }
 .review-desk .tour-list button:is([aria-expanded="true"], :hover) { color: var(--ink); }
-.review-desk .tour-detail { min-height: 148px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.review-desk .tour-detail p { font-size: 17px; line-height: 1.55; color: var(--soft); text-wrap: pretty; }
-.review-desk .tour-detail > a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
+/* A step opens as the last one closes, at the same speed, so the titles slide and the card keeps its height. */
+.review-desk .tour-detail { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .6s cubic-bezier(.4, 0, .2, 1), visibility .6s; }
+.review-desk .tour-body { min-height: 0; margin-inline: -8px; padding-inline: 8px; overflow: hidden; }
+/* Room for three lines and the link, so each step has the same height. */
+.review-desk .tour-copy { min-height: 148px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.review-desk .tour-copy p { font-size: 17px; line-height: 1.55; color: var(--soft); text-wrap: pretty; }
+.review-desk .tour-copy a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
+/* The last text and drawing fade out, then the new ones fade in, while the new ground color fades in over the last one. */
+.review-desk .tour-picture { opacity: 0; transition: opacity 0s .6s; }
+.review-desk :is(.tour-copy, .tour-picture > *) { opacity: 0; transition: opacity .2s; }
+.review-desk h3:has([aria-expanded="true"]) + .tour-detail {
+  grid-template-rows: 1fr; visibility: visible;
+  .tour-picture { z-index: 1; opacity: 1; transition: opacity .6s; }
+  :is(.tour-copy, .tour-picture > *) { opacity: 1; transition: opacity .5s .3s; }
+}
 /* Progress line: the open step fills in 7s, then the next step opens. It pauses on hover, on focus and off screen. */
 .review-desk .tour-bar { display: block; height: 2px; margin-bottom: 22px; overflow: hidden; border-radius: 2px; background: #e3e5e2; }
-.review-desk .tour-bar span { display: block; height: 100%; background: #ff7545; transform: scaleX(0); transform-origin: left; }
-.review-desk .tour-list [aria-expanded="true"] .tour-bar span { animation: tour-fill 7s linear forwards; animation-play-state: paused; }
+.review-desk .tour-bar span { display: block; height: 100%; background: #ff7545; opacity: 0; transform-origin: left; transition: opacity .4s; }
+.review-desk .tour-list [aria-expanded="true"] .tour-bar span { opacity: 1; transition: none; animation: tour-fill 7s linear forwards; animation-play-state: paused; }
 .review-desk .tour-card.playing:not(:hover, :focus-within) [aria-expanded="true"] .tour-bar span { animation-play-state: running; }
-@keyframes tour-fill { to { transform: scaleX(1); } }
+@keyframes tour-fill { from { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) {
-  .review-desk .tour-list [aria-expanded="true"] .tour-bar span { animation: none; transform: scaleX(1); }
+  .review-desk .tour-list [aria-expanded="true"] .tour-bar span { animation: none; }
+  .review-desk .tour-list :is(button, .tour-detail, .tour-detail *) { transition: none !important; }
 }
 @media (max-width: 999px) {
   .review-desk .tour-card { min-height: 0; }
   .review-desk .tour-list { width: 100%; padding-block: 28px; }
-  .review-desk .tour-detail { align-items: stretch; padding-bottom: 12px; }
-  .review-desk .tour-detail > a { align-self: flex-start; }
+  .review-desk .tour-detail .tour-picture { margin-bottom: 16px; }
 }
 .review-desk .agents .section-head { margin-bottom: 44px; }
 /* Three equal picture cards (PictureCard.astro), in the setup and security sections. */

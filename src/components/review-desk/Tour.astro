@@ -19,32 +19,31 @@ const levels = ['Workspace', 'Organization', 'Repository'];
         <div class="tour-list">
           {steps.map((step, i) => <div>
             <h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`tour-${step.id}`}><span class="tour-bar"><span></span></span>{step.title}</button></h3>
-            <div class="tour-detail" id={`tour-${step.id}`} hidden={i !== 0}>
-              <p>{step.body}</p>
-              <a class="under" href={step.href}>{step.link}</a>
+            <div class="tour-detail" id={`tour-${step.id}`}><div class="tour-body">
+              <div class="tour-copy"><p>{step.body}</p><a class="under" href={step.href}>{step.link}</a></div>
               <div class:list={['tour-picture', step.id]} aria-hidden="true">
                 {step.id === 'graph' && <svg width="100%" height="100%" viewBox="0 0 760 560">
                   <g fill="none" stroke-width="1.5">
-                    {importers.map(([x, y], j) => <path class="draw" style={`animation-delay: ${(.3 + j * .12).toFixed(2)}s`} pathLength="1" d={`M308 280C236 280 ${x + 190} ${y} ${x + 112} ${y}`} stroke="#ff7545" />)}
-                    {imported.map(([x, y], j) => <path class="draw" style={`animation-delay: ${(.9 + j * .12).toFixed(2)}s`} pathLength="1" d={`M452 280C524 280 ${x - 78} ${y} ${x} ${y}`} stroke="#dfb3a2" />)}
+                    {importers.map(([x, y]) => <path d={`M308 280C236 280 ${x + 190} ${y} ${x + 112} ${y}`} stroke="#ff7545" />)}
+                    {imported.map(([x, y]) => <path d={`M452 280C524 280 ${x - 78} ${y} ${x} ${y}`} stroke="#dfb3a2" />)}
                   </g>
-                  {[...importers, ...imported].map(([x, y, width], j) => <g class="fade" style={`animation-delay: ${((j < 4 ? .6 : 1.2) + (j % 4) * .12).toFixed(2)}s`}><rect x={x + .5} y={y - 18.5} width="112" height="37" rx="18.5" fill="#fff" stroke="#e6e3df" /><rect x={x + 20} y={y - 4} width={width} height="8" rx="4" fill="#d9dcd8" /></g>)}
+                  {[...importers, ...imported].map(([x, y, width]) => <g><rect x={x + .5} y={y - 18.5} width="112" height="37" rx="18.5" fill="#fff" stroke="#e6e3df" /><rect x={x + 20} y={y - 4} width={width} height="8" rx="4" fill="#d9dcd8" /></g>)}
                   <rect x="308" y="256" width="144" height="48" rx="24" fill="#26272d" /><rect x="336" y="276" width="88" height="8" rx="4" fill="#ff7545" />
                 </svg>}
                 {step.id === 'chat' && <>
-                  <div class="ask up" style="animation-delay: .2s">How does a reminder get queued?</div>
-                  <div class="answer up" style="animation-delay: .9s">
+                  <div class="ask">How does a reminder get queued?</div>
+                  <div class="answer">
                     <div class="author"><img src={raven.src} alt="" width="24" height="20" />mortis</div>
-                    <div class="bars"><i class="grow" style="width: 94%; animation-delay: 1.3s"></i><i class="grow" style="width: 86%; animation-delay: 1.5s"></i><i class="grow" style="width: 52%; animation-delay: 1.7s"></i></div>
-                    <div class="source"><span class="fade" style="animation-delay: 2.2s">reminders.py · line 48</span></div>
+                    <div class="bars"><i style="width: 94%"></i><i style="width: 86%"></i><i style="width: 52%"></i></div>
+                    <div class="source"><span>reminders.py · line 48</span></div>
                   </div>
                 </>}
-                {step.id === 'rules' && levels.map((level, j) => <div class="rule up" style={`width: ${400 + j * 60}px; max-width: ${70 + j * 10}%; animation-delay: ${(.2 + j * .35).toFixed(2)}s`}>
+                {step.id === 'rules' && <div class="sheets">{levels.map((level, j) => <div class="rule" style={`width: ${400 + j * 60}px; max-width: ${70 + j * 10}%`}>
                   <div class="rule-head">{level}<span><svg width="13" height="13" viewBox="0 0 18 18" fill="none" stroke="#202128" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5l4 4 8-9" /></svg></span></div>
                   {j === 2 && <div class="bars"><i style="width: 78%"></i><i style="width: 56%"></i></div>}
-                </div>)}
+                </div>)}</div>}
               </div>
-            </div>
+            </div></div>
           </div>)}
         </div>
       </article>
@@ -65,23 +64,12 @@ const levels = ['Workspace', 'Organization', 'Repository'];
   .bars i { height: 8px; border-radius: 4px; background: #d9dcd8; }
   .source { display: flex; padding-top: 20px; border-top: 1px solid #e6e3df; }
   .source span { padding: 4px 12px; border-radius: 28px; background: #f8e9e1; color: #893519; font-size: 13px; font-weight: 600; }
+  .sheets { width: 100%; display: flex; flex-direction: column; align-items: center; }
   .rule { height: 164px; padding: 24px 28px; border: 1px solid #e6e3df; border-radius: 20px; background: #fff; }
   .rule + .rule { margin-top: -84px; }
   .rule .bars { margin-top: 24px; }
   .rule-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 16px; font-weight: 600; }
   .rule-head span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #e5f0e1; }
-
-  /* Each picture builds when its step opens. It waits until the tour is on screen. */
-  .draw { stroke-dasharray: 1; animation: draw 1s cubic-bezier(.4, 0, .2, 1) both; }
-  .fade { animation: fade .7s ease-out both; }
-  .up { animation: up .8s cubic-bezier(.2, .7, .2, 1) both; }
-  .grow { transform-origin: left; animation: grow .9s cubic-bezier(.2, .7, .2, 1) both; }
-  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-  @keyframes fade { from { opacity: 0; } }
-  @keyframes up { from { opacity: 0; transform: translateY(16px); } }
-  @keyframes grow { from { transform: scaleX(0); } }
-  @media (scripting: enabled) { .tour-card:not(:global(.playing)) .tour-picture * { animation-play-state: paused; } }
-  @media (prefers-reduced-motion: reduce) { .tour-picture * { animation: none; } }
 
   /* Below 1000px there is no room beside the list: the picture goes under the text of its step. */
   @media (max-width: 999px) { .tour-picture { position: static; height: 420px; margin-top: 12px; border-radius: 12px; } }
