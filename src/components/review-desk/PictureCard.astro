@@ -1,0 +1,37 @@
+---
+interface Props { ground: 'peach' | 'gray' | 'green'; dark?: boolean; name: string; title: string; body: string; href?: string; link?: string }
+const { ground, dark, name, title, body, href, link } = Astro.props;
+---
+<article class="picture-card">
+  <div class:list={['picture', ground]} aria-hidden="true"><div class:list={['window', { dark }]}><slot /></div></div>
+  <div class="text">
+    <span class="name">{name}</span>
+    <h3>{title}</h3>
+    <p>{body}</p>
+    {href && <a href={href}>{link}</a>}
+  </div>
+</article>
+
+<style>
+  .picture-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+  .text { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 28px; }
+  .name { padding: 3px 10px; border-radius: 28px; background: #f8e9e1; color: #893519; font-size: 13px; font-weight: 600; }
+  /* The .picture-card prefix outranks the global `.mock h3` size, which loads in a different order in dev. */
+  .picture-card .text h3 { margin-top: 6px; font-size: 30px; line-height: 1.05; letter-spacing: -.045em; }
+  .text p { font-size: 17px; color: var(--soft); }
+  .text a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; padding: 0 18px; border: 1px solid #cdd0cd; border-radius: 28px; font-size: 14px; font-weight: 600; }
+  .text a:hover { border-color: #797d81; }
+
+  /* The pictures use the colors of the hero and its sample pull request. */
+  .picture { height: 240px; padding: 36px clamp(16px, 2.5vw, 36px) 0; overflow: hidden; }
+  .picture.peach { background: #fbe6e0; }
+  .picture.gray { background: #f1f2ef; }
+  .picture.green { background: #e5f0e1; }
+  .window { height: 100%; overflow: hidden; border: 1px solid #d3d5d4; border-bottom: 0; border-radius: 12px 12px 0 0; background: #fff; }
+  .window.dark { border: 0; background: #26272d; }
+  .picture :global(.bar) { display: block; height: 10px; border-radius: 5px; background: #d9dcd8; }
+  .picture :global(.finding-row) { background: #fbe6e0; }
+  .picture :global(.finding-row .bar) { background: #e5b3a1; }
+  .picture :global(.tag) { flex: none; padding: 2px 8px; border-radius: 3px; background: #f8e9e1; color: #893519; font-size: 12px; font-weight: 600; }
+  .picture :global(.finding-row .tag) { background: #fff; }
+</style>

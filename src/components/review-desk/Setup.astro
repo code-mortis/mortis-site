@@ -1,43 +1,37 @@
 ---
+import PictureCard from './PictureCard.astro';
 import raven from '../../assets/orange/raven-orange.svg';
 import { setups } from './content';
+const grounds = { engine: 'peach', action: 'gray', app: 'green' } as const;
 ---
 <section class="setup section shell" id="setup" aria-labelledby="setup-title">
   <header class="setup-head"><p class="kicker">Engine / Action / App</p><h2 id="setup-title">Three ways to <em>run Mortis.</em></h2><p>Start at the point where you already review code. Each setup has its own guide.</p></header>
-  <div class="setup-cards">
-    {setups.map((item) => <article class="setup-card">
-      <div class:list={['setup-picture', item.key]} aria-hidden="true">
-        {item.key === 'engine' && <div class="window">
-          <div class="dots"><i></i><i></i><i></i></div>
-          <div class="lines">
-            <div class="prompt"><svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="#ff7545" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2l7 6-7 6" /></svg><i class="bar bright" style="width: 46%"></i></div>
-            <div class="finding-row"><span class="tag">High · Bug</span><i class="bar" style="flex: 1"></i></div>
-            <i class="bar" style="width: 68%"></i>
-            <i class="bar" style="width: 52%"></i>
-          </div>
-        </div>}
-        {item.key === 'action' && <div class="window">
-          <div class="code-row"><i class="bar" style="width: 58%"></i></div>
-          <div class="code-row finding-row"><i class="bar" style="width: 74%"></i></div>
-          <div class="comment">
-            <div class="comment-head"><span class="avatar"><img src={raven.src} alt="" width="18" height="15" /></span><strong>mortis</strong><span class="tag">High · Bug</span></div>
-            <div class="comment-body"><i class="bar" style="width: 84%"></i><i class="bar" style="width: 60%"></i></div>
-          </div>
-        </div>}
-        {item.key === 'app' && <div class="window">
-          <div class="app-head"><img src={raven.src} alt="" width="24" height="20" /><div class="team"><i></i><i></i><i></i></div></div>
-          <div class="app-row finding-row"><span class="tag">High · Bug</span><i class="bar" style="width: 46%"></i></div>
-          <div class="app-row"><i class="bar" style="width: 48px"></i><i class="bar pale" style="width: 54%"></i></div>
-          <div class="app-row"><i class="bar" style="width: 48px"></i><i class="bar pale" style="width: 40%"></i></div>
-        </div>}
-      </div>
-      <div class="setup-text">
-        <span class="setup-name">{item.label}</span>
-        <h3>{item.title}</h3>
-        <p>{item.body}</p>
-        <a href={item.href}>{item.link}</a>
-      </div>
-    </article>)}
+  <div class="picture-cards">
+    {setups.map((item) => <PictureCard ground={grounds[item.key]} dark={item.key === 'engine'} name={item.label} title={item.title} body={item.body} href={item.href} link={item.link}>
+      {item.key === 'engine' && <>
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="lines">
+          <div class="prompt"><svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="#ff7545" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2l7 6-7 6" /></svg><i class="bar" style="width: 46%"></i></div>
+          <div class="terminal-row finding-row"><span class="tag">High · Bug</span><i class="bar" style="flex: 1"></i></div>
+          <i class="bar" style="width: 68%"></i>
+          <i class="bar" style="width: 52%"></i>
+        </div>
+      </>}
+      {item.key === 'action' && <>
+        <div class="code-row"><i class="bar" style="width: 58%"></i></div>
+        <div class="code-row finding-row"><i class="bar" style="width: 74%"></i></div>
+        <div class="comment">
+          <div class="comment-head"><span class="avatar"><img src={raven.src} alt="" width="18" height="15" /></span><strong>mortis</strong><span class="tag">High · Bug</span></div>
+          <div class="comment-body"><i class="bar" style="width: 84%"></i><i class="bar" style="width: 60%"></i></div>
+        </div>
+      </>}
+      {item.key === 'app' && <>
+        <div class="app-head"><img src={raven.src} alt="" width="24" height="20" /><div class="team"><i></i><i></i><i></i></div></div>
+        <div class="app-row finding-row"><span class="tag">High · Bug</span><i class="bar" style="width: 46%"></i></div>
+        <div class="app-row"><i class="bar" style="width: 48px"></i><i class="bar pale" style="width: 54%"></i></div>
+        <div class="app-row"><i class="bar" style="width: 48px"></i><i class="bar pale" style="width: 40%"></i></div>
+      </>}
+    </PictureCard>)}
   </div>
 </section>
 
@@ -45,37 +39,14 @@ import { setups } from './content';
   .setup-head { max-width: 720px; margin: 0 auto 52px; text-align: center; }
   .setup-head .kicker { margin-bottom: 18px; color: #a64222; }
   .setup-head > p:not(.kicker) { margin: 18px auto 0; max-width: 44ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.58; color: var(--soft); }
-  /* Three equal cards: the same finding in the terminal, in the pull request and in the App. */
-  .setup-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  .setup-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
-  .setup-text { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 28px; }
-  .setup-name { padding: 3px 10px; border-radius: 28px; background: #f8e9e1; color: #893519; font-size: 13px; font-weight: 600; }
-  /* .setup-cards prefixes outrank the global `.mock h3` size, which loads in a different order in dev. */
-  .setup-cards .setup-text h3 { margin-top: 6px; font-size: 30px; line-height: 1.05; letter-spacing: -.045em; }
-  .setup-text p { font-size: 17px; color: var(--soft); }
-  .setup-text a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; padding: 0 18px; border: 1px solid #cdd0cd; border-radius: 28px; font-size: 14px; font-weight: 600; }
-  .setup-text a:hover { border-color: #797d81; }
-
-  /* The pictures use the colors of the hero and its sample pull request. */
-  .setup-picture { height: 240px; padding: 36px clamp(16px, 2.5vw, 36px) 0; overflow: hidden; }
-  .setup-picture.engine { background: #fbe6e0; }
-  .setup-picture.action { background: #f1f2ef; }
-  .setup-picture.app { background: #e5f0e1; }
-  .window { height: 100%; overflow: hidden; border: 1px solid #d3d5d4; border-bottom: 0; border-radius: 12px 12px 0 0; background: #fff; }
-  .engine .window { border: 0; background: #26272d; }
-  .bar { display: block; height: 10px; border-radius: 5px; background: #d9dcd8; }
-  .bar.pale { background: #eaece9; }
-  .engine .bar { background: #3f4149; }
-  .engine .bar.bright { background: #545662; }
-  .setup-picture .finding-row { background: #fbe6e0; }
-  .setup-picture .finding-row .bar { background: #e5b3a1; }
-  .tag { flex: none; padding: 2px 8px; border-radius: 3px; background: #f8e9e1; color: #893519; font-size: 12px; font-weight: 600; }
-  .finding-row .tag { background: #fff; }
+  /* The pictures: the same finding in the terminal, in the pull request and in the App. */
   .dots { display: flex; gap: 8px; padding: 16px 20px; }
   .dots i { width: 10px; height: 10px; border-radius: 50%; background: #545662; }
   .lines { display: flex; flex-direction: column; gap: 16px; padding: 10px 20px 0; }
-  .prompt, .engine .finding-row { display: flex; align-items: center; gap: 12px; }
-  .engine .finding-row { padding: 10px 12px; border-radius: 8px; }
+  .lines > .bar { background: #3f4149; }
+  .prompt .bar { background: #545662; }
+  .prompt, .terminal-row { display: flex; align-items: center; gap: 12px; }
+  .terminal-row { padding: 10px 12px; border-radius: 8px; }
   .code-row { padding: 17px 20px; }
   .code-row.finding-row { padding-block: 13px; }
   .comment { margin: 14px 20px 0; overflow: hidden; border: 1px solid #d3d5d4; border-radius: 10px; }
@@ -90,5 +61,5 @@ import { setups } from './content';
   .team i:last-child { background: #8fb383; }
   .app-row { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-bottom: 1px solid #d9dcd8; }
   .app-row.finding-row { padding-block: 13px; border-bottom: 0; }
-  @media (max-width: 1040px) { .setup-cards { grid-template-columns: minmax(0, 1fr); } }
+  .app-row .bar.pale { background: #eaece9; }
 </style>
