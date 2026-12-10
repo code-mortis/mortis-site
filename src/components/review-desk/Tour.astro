@@ -1,110 +1,90 @@
 ---
-import CaptureFrame from './Capture.astro';
-import { type Capture } from './content';
-// The tour is one card with three steps: the code graph, repository chat and custom rules. A progress bar plays them in turn.
-const graph: Capture = 'graph';
-// Small line icons for the tags (24px grid, drawn with the current text color).
-const icons = {
-  pr: '<circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v12M18 15V8a2 2 0 0 0-2-2h-4M14 3l-3 3 3 3"/>',
-  chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
-  bot: '<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M9 13v2M15 13v2"/>',
-  terminal: '<path d="M4 17l6-6-6-6M12 19h8"/>',
-  plan: '<path d="M3 6l2 2 4-4M3 14l2 2 4-4M13 6h8M13 14h8"/>',
-  file: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/>',
-  chart: '<path d="M3 20h18M6 16v-5M11 16V6M16 16v-8"/>',
-  flow: '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/>',
-  rules: '<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6zM9 12l2 2 4-4"/>',
-  scan: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',
-  layers: '<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',
-  org: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/>',
-  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
-};
-type Icon = keyof typeof icons;
-const graphUses: [Icon, string][] = [['pr', 'PR reviews'], ['chat', 'Repository chat'], ['bot', 'MCP agents'], ['terminal', 'CLI']];
-const chatCreates: [Icon, string][] = [['plan', 'Plans'], ['file', 'Files'], ['chart', 'Charts'], ['flow', 'Flow diagrams'], ['rules', 'Proposed rules']];
-// Chat proposes these actions; each one runs only after the user confirms it.
-const chatActions: [Icon, string][] = [['pr', 'Start review'], ['scan', 'Run scan']];
-// Where rules can live; reviews apply them in this order.
-const ruleLevels: [Icon, string][] = [['layers', 'Workspace'], ['org', 'Organization'], ['folder', 'Repository'], ['terminal', 'mortis.toml']];
-const rules = [
-  ['Workspace', 'Money uses Decimal, never float', 'All files'],
-  ['Organization', 'Never log secrets or tokens', '**/*.py'],
-  ['Repository', 'Billing periods include their last day', 'src/billing/**'],
-  ['Repository', 'Queue each reminder once', 'src/billing/reminders.py'],
+import raven from '../../assets/orange/raven-orange.svg';
+// The tour is one card: a list of three steps on the left, and the picture of the open step on the right. A progress line plays them in turn.
+const steps = [
+  { id: 'graph', title: 'Follow the imports.', body: 'See what each file imports and what imports it, then open the source at the same commit.', href: '/docs/app/code-graph/', link: 'Open the code graph guide' },
+  { id: 'chat', title: 'Ask about your code.', body: 'Private chats read the code and the saved findings at one commit. Every answer cites its sources.', href: '/docs/app/#ask-about-a-repository', link: 'Open the chat guide' },
+  { id: 'rules', title: 'Your code, your rules.', body: "Give reviews your team's instructions for the files you choose. An administrator confirms each rule.", href: '/docs/app/reviews/', link: 'Open the rules guide' },
 ];
+// Graph picture: the files on each side of the center file, as [x, y, bar width].
+const importers = [[96, 112, 58], [52, 224, 74], [52, 336, 50], [96, 448, 66]];
+const imported = [[552, 112, 66], [596, 224, 52], [596, 336, 72], [552, 448, 58]];
+const levels = ['Workspace', 'Organization', 'Repository'];
 ---
 <section id="tour" class="tour">
   <div class="shell">
-    <header class="section-head"><p class="kicker">Code Mortis App</p><h2>A closer look at <em>the repository.</em></h2><p class="micro">Sample repository / ledger · commit fc902bd</p></header>
-    <div class="tour-bento" role="group" aria-label="Explore the repository">
-      <article class="tour-card tour-wide tour-steps" data-tour-steps>
-        <div class="tour-progress" role="tablist" aria-label="Tour steps">
-          <button type="button" role="tab" id="tour-tab-graph" aria-controls="tour-graph" aria-selected="true"><span class="tour-bar"><span></span></span><span><b>01</b> Follow the imports</span></button>
-          <button type="button" role="tab" id="tour-tab-chat" aria-controls="tour-chat" aria-selected="false" tabindex="-1"><span class="tour-bar"><span></span></span><span><b>02</b> Repository chat</span></button>
-          <button type="button" role="tab" id="tour-tab-rules" aria-controls="tour-rules" aria-selected="false" tabindex="-1"><span class="tour-bar"><span></span></span><span><b>03</b> Your code, your rules</span></button>
-        </div>
-        <div class="tour-panel" role="tabpanel" id="tour-graph" aria-labelledby="tour-tab-graph">
-          <div class="tour-text">
-            <p class="graph-label">App · Code graph</p>
-            <h3>Follow the imports.</h3>
-            <p>One index of your repository at a commit. Search a file, see its imports in both directions, and open the source.</p>
-            <div class="graph-uses">
-              <p class="graph-uses-label">The same graph powers</p>
-              <ul>{graphUses.map(([icon, label]) => <li><svg class="tag-icon" viewBox="0 0 24 24" aria-hidden="true" set:html={icons[icon]} />{label}</li>)}</ul>
-            </div>
-            <div class="graph-actions"><a class="graph-primary" href="/docs/app/code-graph/">Open the code graph guide</a><a class="graph-secondary" href="/docs/app/mcp-and-api/#connect-scripts-and-agents">Connect an agent</a></div>
-          </div>
-          <CaptureFrame view={graph} />
-        </div>
-        <div class="tour-panel" role="tabpanel" id="tour-chat" aria-labelledby="tour-tab-chat" hidden>
-          <div class="tour-text">
-            <p class="graph-label">App · Repository chat</p>
-            <h3>Repository chat.</h3>
-            <p>Private chats read the code and saved findings at one commit. Every answer cites its sources.</p>
-            <div class="graph-uses">
-              <p class="graph-uses-label">The chat can create</p>
-              <ul>{[...chatCreates, ...chatActions].map(([icon, label]) => <li><svg class="tag-icon" viewBox="0 0 24 24" aria-hidden="true" set:html={icons[icon]} />{label}</li>)}</ul>
-            </div>
-            <div class="graph-actions"><a class="graph-primary" href="/docs/app/#ask-about-a-repository">Open the chat guide</a></div>
-          </div>
-          <div class="tour-screen tour-chat" role="img" aria-label="Repository chat for ledger at fc902bd: asked how a reminder gets queued, the chat reads src/billing/reminders.py and answers with a flow diagram from the nightly job to queue_reminder, citing line 48.">
-            <div class="agent-chat" aria-hidden="true">
-              <div class="agent-chat-bar"><span>Repository chat · ledger</span><span>main · fc902bd</span></div>
-              <div class="agent-chat-body">
-                <p class="agent-ask">How does a reminder get queued?</p>
-                <p class="agent-tool"><span><span class="dot">●</span> src/billing/reminders.py</span></p>
-                <p class="agent-answer">Each night the job loads open invoices, and <code>reminders.py</code> queues a reminder for each one due in the period.</p>
-                <div class="chat-artifact">
-                  <div class="chat-artifact-head"><span>Flow diagram</span></div>
-                  <p class="chat-diagram"><span class="node">Nightly job</span><span class="arrow">→</span><span class="node">Open invoices</span><span class="arrow">→</span><span class="node">due ≤ period end</span><span class="arrow">→</span><span class="node hit">queue_reminder()</span></p>
-                </div>
-                <p class="agent-source">Code · src/billing/reminders.py (line 48)</p>
+    <header class="section-head"><p class="kicker">Code Mortis App</p><h2>A closer look at <em>the repository.</em></h2></header>
+    <div role="group" aria-label="Explore the repository">
+      <article class="tour-card" data-tour-steps>
+        <div class="tour-list">
+          {steps.map((step, i) => <div>
+            <h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`tour-${step.id}`}><span class="tour-bar"><span></span></span>{step.title}</button></h3>
+            <div class="tour-detail" id={`tour-${step.id}`} hidden={i !== 0}>
+              <p>{step.body}</p>
+              <a class="under" href={step.href}>{step.link}</a>
+              <div class:list={['tour-picture', step.id]} aria-hidden="true">
+                {step.id === 'graph' && <svg width="100%" height="100%" viewBox="0 0 760 560">
+                  <g fill="none" stroke-width="1.5">
+                    {importers.map(([x, y], j) => <path class="draw" style={`animation-delay: ${(.3 + j * .12).toFixed(2)}s`} pathLength="1" d={`M308 280C236 280 ${x + 190} ${y} ${x + 112} ${y}`} stroke="#ff7545" />)}
+                    {imported.map(([x, y], j) => <path class="draw" style={`animation-delay: ${(.9 + j * .12).toFixed(2)}s`} pathLength="1" d={`M452 280C524 280 ${x - 78} ${y} ${x} ${y}`} stroke="#dfb3a2" />)}
+                  </g>
+                  {[...importers, ...imported].map(([x, y, width], j) => <g class="fade" style={`animation-delay: ${((j < 4 ? .6 : 1.2) + (j % 4) * .12).toFixed(2)}s`}><rect x={x + .5} y={y - 18.5} width="112" height="37" rx="18.5" fill="#fff" stroke="#e6e3df" /><rect x={x + 20} y={y - 4} width={width} height="8" rx="4" fill="#d9dcd8" /></g>)}
+                  <rect x="308" y="256" width="144" height="48" rx="24" fill="#26272d" /><rect x="336" y="276" width="88" height="8" rx="4" fill="#ff7545" />
+                </svg>}
+                {step.id === 'chat' && <>
+                  <div class="ask up" style="animation-delay: .2s">How does a reminder get queued?</div>
+                  <div class="answer up" style="animation-delay: .9s">
+                    <div class="author"><img src={raven.src} alt="" width="24" height="20" />mortis</div>
+                    <div class="bars"><i class="grow" style="width: 94%; animation-delay: 1.3s"></i><i class="grow" style="width: 86%; animation-delay: 1.5s"></i><i class="grow" style="width: 52%; animation-delay: 1.7s"></i></div>
+                    <div class="source"><span class="fade" style="animation-delay: 2.2s">reminders.py · line 48</span></div>
+                  </div>
+                </>}
+                {step.id === 'rules' && levels.map((level, j) => <div class="rule up" style={`width: ${400 + j * 60}px; max-width: ${70 + j * 10}%; animation-delay: ${(.2 + j * .35).toFixed(2)}s`}>
+                  <div class="rule-head">{level}<span><svg width="13" height="13" viewBox="0 0 18 18" fill="none" stroke="#202128" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5l4 4 8-9" /></svg></span></div>
+                  {j === 2 && <div class="bars"><i style="width: 78%"></i><i style="width: 56%"></i></div>}
+                </div>)}
               </div>
             </div>
-          </div>
-        </div>
-        <div class="tour-panel" role="tabpanel" id="tour-rules" aria-labelledby="tour-tab-rules" hidden>
-          <div class="tour-text">
-            <p class="graph-label">App · Custom rules</p>
-            <h3>Your code, your rules.</h3>
-            <p>Give reviews your team's instructions for matching files, or let the chat suggest them. An administrator confirms each rule.</p>
-            <div class="graph-uses">
-              <p class="graph-uses-label">Set rules in</p>
-              <ul>{ruleLevels.map(([icon, label]) => <li><svg class="tag-icon" viewBox="0 0 24 24" aria-hidden="true" set:html={icons[icon]} />{label}</li>)}</ul>
-            </div>
-            <div class="graph-actions"><a class="graph-primary" href="/docs/app/reviews/">Open the rules guide</a></div>
-          </div>
-          <div class="tour-screen tour-chat" role="img" aria-label="Custom rules for ledger: a workspace rule for all files, an organization rule for Python files and two repository rules for src/billing, applied in that order.">
-            <div class="agent-chat" aria-hidden="true">
-              <div class="agent-chat-bar"><span>Custom rules · ledger</span><span>Active</span></div>
-              <div class="agent-chat-body">
-                {rules.map(([level, name, target], i) => <div class:list={['rule-row', { hit: i === 2 }]}><span class="rule-level">{level}</span><b>{name}</b><code>{target}</code></div>)}
-                <p class="rule-order">Reviews apply workspace, organization, then repository rules.</p>
-              </div>
-            </div>
-          </div>
+          </div>)}
         </div>
       </article>
     </div>
   </div>
 </section>
+
+<style>
+  .tour-picture { position: absolute; inset: 0 0 0 39.5%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #202128; }
+  .tour-picture.graph { background: #fbe6e0; }
+  .tour-picture.chat { gap: 20px; padding-inline: 40px; background: #f1f2ef; }
+  .tour-picture.rules { background: #e5f0e1; }
+  .ask, .answer { width: 100%; max-width: 520px; }
+  .ask { width: fit-content; margin-left: auto; margin-right: max(0px, (100% - 520px) / 2); padding: 13px 22px; border-radius: 24px; background: #26272d; color: #fff; font-size: 16px; }
+  .answer { display: flex; flex-direction: column; gap: 24px; padding: 28px 30px; border: 1px solid #e6e3df; border-radius: 20px; background: #fff; }
+  .author { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; }
+  .bars { display: flex; flex-direction: column; gap: 16px; }
+  .bars i { height: 8px; border-radius: 4px; background: #d9dcd8; }
+  .source { display: flex; padding-top: 20px; border-top: 1px solid #e6e3df; }
+  .source span { padding: 4px 12px; border-radius: 28px; background: #f8e9e1; color: #893519; font-size: 13px; font-weight: 600; }
+  .rule { height: 164px; padding: 24px 28px; border: 1px solid #e6e3df; border-radius: 20px; background: #fff; }
+  .rule + .rule { margin-top: -84px; }
+  .rule .bars { margin-top: 24px; }
+  .rule-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 16px; font-weight: 600; }
+  .rule-head span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #e5f0e1; }
+
+  /* Each picture builds when its step opens. It waits until the tour is on screen. */
+  .draw { stroke-dasharray: 1; animation: draw 1s cubic-bezier(.4, 0, .2, 1) both; }
+  .fade { animation: fade .7s ease-out both; }
+  .up { animation: up .8s cubic-bezier(.2, .7, .2, 1) both; }
+  .grow { transform-origin: left; animation: grow .9s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes up { from { opacity: 0; transform: translateY(16px); } }
+  @keyframes grow { from { transform: scaleX(0); } }
+  @media (scripting: enabled) { .tour-card:not(:global(.playing)) .tour-picture * { animation-play-state: paused; } }
+  @media (prefers-reduced-motion: reduce) { .tour-picture * { animation: none; } }
+
+  /* Below 1000px there is no room beside the list: the picture goes under the text of its step. */
+  @media (max-width: 999px) { .tour-picture { position: static; height: 420px; margin-top: 12px; border-radius: 12px; } }
+  /* Phones show text only, as in the MCP section. */
+  @media (max-width: 740px) { .tour-picture { display: none; } }
+</style>
