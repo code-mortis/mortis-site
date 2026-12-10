@@ -2,6 +2,15 @@
 import PictureCard from './PictureCard.astro';
 interface Props { chapter: 'security' | 'agents' | 'questions' }
 const { chapter } = Astro.props;
+// Each question with its short answer and one line of detail.
+const questions = [
+  ['Is Mortis open source?', 'Yes, all of it.', 'The Engine, the Action and the App use the Apache 2.0 license.'],
+  ['Which models can I use?', 'The one you choose.', 'An OpenAI-compatible API, Anthropic or Amazon Bedrock, with your own key.'],
+  ['What leaves my machine?', 'Only what you review.', 'It goes only to the provider you select. A preview calls no provider.'],
+  ['Where do my results live?', 'Where you run Mortis.', 'On your machine, in the pull request or on your own server.'],
+  ['Do I need the App to use the Action?', 'No, the Action runs alone.', 'The App is a separate option for a shared workspace.'],
+  ['Can my coding agent use Mortis?', 'Yes, with the CLI.', 'Mortis adds its guidance to supported coding agents.'],
+];
 ---
 {chapter === 'security' && <section id="security" class="section security">
   <div class="shell"><header class="section-head"><p class="kicker">Repository security</p><h2>Read the scan <em>at its commit.</em></h2></header>
@@ -29,13 +38,8 @@ const { chapter } = Astro.props;
   </ol>
   <div class="pill-actions"><a class="pill-primary" href="/docs/app/mcp-and-api/#connect-scripts-and-agents">Connect your agent</a><a class="pill-secondary" href="/docs/app/mcp-and-api/#ask-your-agent-about-saved-evidence">See the tool groups</a></div>
 </div></section>}
-{chapter === 'questions' && <section class="section shell questions"><header class="section-head"><p class="kicker">Getting started</p><h2>Before your <em>first run.</em></h2></header><dl>
-  <div><dt>Do I need to deploy the App to use the Action?</dt><dd>The Action runs Mortis Engine on your GitHub Actions runner. The App is a separate option for a shared workspace.</dd></div>
-  <div><dt>Where do my results live?</dt><dd>The CLI keeps a local run history. The Action publishes to the pull request. A self-hosted App keeps records on your instance.</dd></div>
-  <div><dt>Which models can I use?</dt><dd>An OpenAI-compatible API, Anthropic or Amazon Bedrock, with your own key.</dd></div>
-  <div><dt>What leaves my machine?</dt><dd>A preview calls no provider. A review sends eligible source and diffs only to the provider you select.</dd></div>
-  <div><dt>Is Mortis open source?</dt><dd>Yes. The Engine, the Action and the App are licensed under Apache 2.0.</dd></div>
-  <div><dt>Can my coding agent use Mortis locally?</dt><dd>Run <code>mortis agent install</code> for CLI guidance in supported coding agents.</dd></div></dl></section>}
+{chapter === 'questions' && <section class="section shell questions"><header class="section-head"><p class="kicker">Getting started</p><h2>Before your <em>first run.</em></h2></header>
+  <dl class="faq">{questions.map(([question, answer, detail]) => <div><dt>{question}</dt><dd>{answer}</dd><dd>{detail}</dd></div>)}</dl></section>}
 
 <style>
   /* The pictures in the security cards: coverage, grade, and a finding that a new scan resolves. */
@@ -68,13 +72,14 @@ const { chapter } = Astro.props;
     .mcp-steps::before { display: none; }
     .mcp-picture { margin-bottom: 20px; }
   }
-  :global(.review-desk) .questions { display: block; }
+  /* The MCP section above already adds the space between the two. */
+  :global(.review-desk) .questions { display: block; padding-top: 0; }
   .questions .section-head { margin-bottom: 36px; }
-  .questions dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 64px); }
-  .questions dl > div { border-top: 1px solid var(--line); padding: 16px 0 24px; }
-  .questions dt { font-size: 18px; font-weight: 600; }
-  .questions dd { margin: 8px 0 0; color: var(--soft); }
-  @media (max-width: 860px) {
-    .questions dl { grid-template-columns: minmax(0, 1fr); }
-  }
+  /* One white card with six short answers; thin lines separate them. */
+  .faq { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); overflow: hidden; border: 1px solid #d3d5d4; border-radius: 16px; background: #fff; }
+  .faq > div { display: flex; flex-direction: column; gap: 12px; padding: 40px 36px 44px; box-shadow: 1px 1px 0 #e3e5e2; }
+  .faq dt { font-size: 15px; font-weight: 600; color: #a64222; }
+  .faq dd { font-size: 16px; line-height: 1.55; color: var(--soft); text-wrap: pretty; }
+  .faq dt + dd { font-size: 28px; line-height: 1.1; font-weight: 550; letter-spacing: -.04em; color: #202128; text-wrap: balance; }
+  @media (max-width: 740px) { .faq > div { padding: 28px 24px 32px; } }
 </style>
