@@ -253,7 +253,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .review-desk .security { padding-top: clamp(60px, 7.8vw, 96px); }
 .review-desk .tour .section-head { text-align: center; }
 .review-desk .security .kicker { color: #a64222; }
-/* MCP: centered heading and pill link, then the two agent questions side by side. */
+/* MCP: centered heading above the three setup steps (Chapters.astro). */
 .review-desk .agents .section-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
 @media (max-width: 740px) {
 }
@@ -281,55 +281,17 @@ html:has(dialog[open]) { overflow: hidden; }
   .review-desk .tour-detail { align-items: stretch; padding-bottom: 12px; }
   .review-desk .tour-detail > a { align-self: flex-start; }
 }
-@media (max-width: 740px) {
-  .review-desk .agent-terminal { display: none; }
-}
-/* MCP: one dark card like the graph card, setup steps on the left and an illustrative agent chat on the right. */
 .review-desk .agents .section-head { margin-bottom: 44px; }
-.review-desk .agent-card { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(28px, 4vw, 56px); padding: clamp(28px, 3.5vw, 48px); border-radius: 16px; background: #1f1f1f; color: #f5f4ef; --soft: #bdbdb6; --line: #51514e; }
-.review-desk .agent-text { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
-.review-desk .agent-text .agent-label { font: 600 12px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #ff7545; }
-.review-desk .agent-card h3 { font-size: clamp(30px, 3vw, 44px); line-height: 1.02; font-weight: 550; letter-spacing: -.05em; }
-.review-desk .agent-text > p:not(.agent-label) { max-width: 46ch; font-size: 17px; line-height: 1.55; color: var(--soft); }
-.review-desk .agent-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
-.review-desk .agent-actions a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 28px; font-size: 14px; font-weight: 600; }
-.review-desk .agent-actions .card-primary { background: #ff8456; color: #171916; }
-.review-desk .agent-actions .card-primary:hover { background: #ffaa80; }
-.review-desk .agent-actions .card-secondary { border: 1px solid #51514e; color: #f5f4ef; }
-.review-desk .agent-actions .card-secondary:hover { border-color: #797d81; }
-.review-desk .agent-steps { display: flex; flex-direction: column; margin: 4px 0 0; padding: 0; list-style: none; }
-.review-desk .agent-steps li { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--soft); }
-.review-desk .agent-steps li:last-child { border-bottom: 1px solid var(--line); }
-.review-desk .agent-steps li > span:first-child { font-family: var(--mono); color: #ffab8e; }
-.review-desk .agent-steps strong { font-weight: 600; color: #f5f4ef; }
-.review-desk .agent-card code { font: 13px var(--mono); color: #ffab8e; }
-/* The MCP card mirrors the graph card: chat on the left, text on the right. */
-/* The MCP image is a Claude Code session (a client the MCP docs support), so it does not look like the App chat in the tour. No logo, only the name. */
-.review-desk .agent-terminal { flex: 1.15 1 420px; min-width: 0; overflow: hidden; border: 1px solid #3b3b38; border-radius: 12px; background: #161615; font: 13px/1.65 var(--mono); color: #d6d6d0; }
-.review-desk .agent-terminal-bar { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-bottom: 1px solid #2c2c2a; font-size: 12px; color: #8f8e88; }
-.review-desk .agent-terminal-bar .dots { display: inline-flex; gap: 6px; }
-.review-desk .agent-terminal-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a37; }
-.review-desk .agent-terminal-body { display: flex; flex-direction: column; gap: 16px; padding: 20px; }
-.review-desk .agent-terminal p { max-width: none; margin: 0; color: inherit; font: inherit; }
-.review-desk .agent-terminal .t-prompt { color: #afafaf; }
-.review-desk .agent-terminal .t-prompt span { margin-right: 6px; color: #8f8e88; }
-.review-desk .agent-terminal .dot { margin-right: 4px; color: #df8a6e; }
-.review-desk .agent-terminal .t-answer .dot { color: #f5f4ef; }
-.review-desk .agent-terminal b { font-weight: 600; color: #f5f4ef; }
-.review-desk .agent-terminal .t-meta { padding-left: 16px; color: #8f8e88; }
-.review-desk .agent-terminal .t-answer { color: #e8e6df; }
-.review-desk .agent-terminal code { font: inherit; color: #ffab8e; }
-@media (min-width: 741px) { .review-desk .agent-card { flex-direction: row-reverse; } }
 /* Three equal picture cards (PictureCard.astro), in the setup and security sections. */
 .review-desk .picture-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 @media (max-width: 1040px) { .review-desk .picture-cards { grid-template-columns: minmax(0, 1fr); } }
 /* Security: centered heading above three picture cards; the FAQ heading is centered too. */
 .review-desk .security .section-head, .review-desk .questions .section-head { text-align: center; }
 .review-desk .security .section-head { margin-bottom: 44px; }
-.review-desk .security-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; margin-top: 44px; gap: 10px 18px; }
-.review-desk .security-actions a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 28px; font-size: 14px; font-weight: 600; }
-.review-desk .security-actions .security-primary { background: #26272d; color: #fff; }
-.review-desk .security-actions .security-primary:hover { background: #3a3b42; }
-.review-desk .security-actions .security-secondary { border: 1px solid #cdd0cd; color: #202128; }
-.review-desk .security-actions .security-secondary:hover { border-color: #797d81; }
+.review-desk .pill-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; margin-top: 44px; gap: 10px 18px; }
+.review-desk .pill-actions a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 28px; font-size: 14px; font-weight: 600; }
+.review-desk .pill-actions .pill-primary { background: #26272d; color: #fff; }
+.review-desk .pill-actions .pill-primary:hover { background: #3a3b42; }
+.review-desk .pill-actions .pill-secondary { border: 1px solid #cdd0cd; color: #202128; }
+.review-desk .pill-actions .pill-secondary:hover { border-color: #797d81; }
 

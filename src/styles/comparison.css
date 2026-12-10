@@ -39,7 +39,7 @@
 .compare-page .section-head.centered { display: flex; flex-direction: column; align-items: center; margin-bottom: 44px; text-align: center; }
 .compare-page .section-head.centered > p:not(.kicker) { margin-inline: auto; }
 
-/* Evidence: one dark rounded card, like the tour and MCP cards. */
+/* Evidence: one dark rounded card. */
 .evidence-band { padding-bottom: clamp(60px, 7.8vw, 96px); }
 .evidence-card { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(28px, 4vw, 56px); padding: clamp(28px, 3.5vw, 48px); border-radius: 16px; background: #1f1f1f; color: #f5f4ef; --soft: #bdbdb6; --line: #51514e; }
 .evidence-text { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
