@@ -1,83 +1,68 @@
-/* Comparison page in the homepage style: light page, centered headings, white framed cards and one dark card. */
+/* Comparison page in the homepage style: light page, centered headings, white cards and pictures. */
 .compare-page .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .compare-page .kicker { color: #a64222; }
 
 /* Hero: centered like the homepage hero, with one row of tool pills. */
 .compare-hero { padding-block: clamp(48px, 6vw, 88px) clamp(36px, 4vw, 56px); }
-.compare-intro { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+.compare-intro { display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center; }
 .compare-page .compare-hero h1 { max-width: 15ch; font-size: clamp(48px, 6.4vw, 96px); line-height: .95; font-weight: 570; letter-spacing: -.065em; text-wrap: balance; }
 .compare-page .compare-hero h1 em { font: inherit; color: #a64222; }
-.compare-intro > p:not(.kicker, .hero-note) { max-width: 48ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: #545662; text-wrap: pretty; }
-.compare-intro .hero-note { font: 12px/1.5 var(--mono); color: #545662; }
-.tool-picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; scroll-margin-top: 12px; }
-.tool-picker a { min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid #cdd0cd; border-radius: 28px; font-size: 14px; font-weight: 600; color: #35373e; }
+.compare-intro > p { max-width: 48ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: #545662; text-wrap: pretty; }
+.tool-picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; scroll-margin-top: 12px; }
+.tool-picker a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border: 1px solid #cdd0cd; border-radius: 28px; font-size: 14px; font-weight: 600; color: #35373e; }
 .tool-picker a:hover { border-color: #545662; }
 .tool-picker a[aria-current] { border-color: #26272d; background: #26272d; color: #fff; }
 
-/* Each tool sits in a white framed card, like the security card on the homepage. */
+/* One white card for the selected tool: Code Mortis in the peach column, the other tool next to it. */
 .comparison-band { padding-bottom: clamp(60px, 7.8vw, 96px); }
-.tool-profile { scroll-margin-top: 16px; padding: clamp(24px, 3.2vw, 44px); border: 1px solid #d3d5d4; border-radius: 16px; background: #fff; --line: #e3e5e2; }
-.profile-lead { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
-.profile-label { font: 600 12px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #a64222; }
-.compare-page .profile-lead h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.02; font-weight: 550; letter-spacing: -.05em; }
-.profile-lead > p:last-child { max-width: 60ch; font-size: 16px; line-height: 1.55; color: var(--soft); }
+.tool-profile { position: relative; scroll-margin-top: 16px; overflow: hidden; border: 1px solid #d3d5d4; border-radius: 16px; background: #fff; }
 .workflow-table { width: 100%; border-collapse: collapse; text-align: left; table-layout: fixed; }
-.workflow-table :is(th, td) { vertical-align: top; padding: 18px clamp(18px, 3vw, 40px) 20px 0; border-top: 1px solid var(--line); }
-.workflow-table tr > :last-child { padding-right: 0; }
-.workflow-table thead th { padding-block: 0 8px; border-top: 0; font: 600 12px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #8a8c88; }
-.workflow-table thead th:nth-child(2) { color: #a64222; }
-.workflow-table thead th:first-child { width: 22%; }
-.workflow-table tbody th { font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
-.workflow-table td p { max-width: 55ch; font-size: 15px; line-height: 1.55; }
-.workflow-table td.mortis p { color: #35373e; }
-.workflow-table td.other p { color: var(--soft); }
-.fact-source { display: inline-block; margin-top: 8px; font: 12px/1.5 var(--mono); text-decoration: underline !important; text-underline-offset: 4px; color: var(--soft); }
-.workflow-table td.mortis .fact-source { color: #a64222; }
+.workflow-table :is(th, td) { vertical-align: top; padding: 28px clamp(18px, 2.5vw, 36px) 30px; }
+.workflow-table :is(th, td):first-child { width: 23.7%; padding-left: clamp(22px, 2.8vw, 40px); }
+.workflow-table .mortis { background: #fbe6e0; }
+.workflow-table tbody tr { border-top: 1px solid #e3e5e2; }
+/* The gray line disappears on peach, so the Code Mortis column uses a darker peach. */
+.workflow-table tbody .mortis { border-top: 1px solid #e8bfb1; }
+.workflow-table thead :is(th, td) { padding-top: 36px; }
+.workflow-table thead td { font-size: 15px; line-height: 1.55; color: var(--soft); }
+.workflow-table thead th { vertical-align: middle; font-size: 22px; line-height: 1.2; font-weight: 550; letter-spacing: -.03em; }
+.workflow-table thead th span { display: flex; align-items: center; gap: 12px; }
+.workflow-table tbody th { padding-top: 30px; font-size: 16px; font-weight: 600; color: #a64222; }
+.workflow-table td p { font-size: 22px; line-height: 1.2; font-weight: 550; letter-spacing: -.03em; text-wrap: balance; color: #35373e; }
+.workflow-table td.mortis p { color: #202128; }
+.compare-page .fact-source { display: inline-block; margin-top: 12px; font-size: 14px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; color: var(--soft); }
+.compare-page .mortis .fact-source { color: #893519; }
 .cell-brand { display: none; }
 
-/* Centered section headings, as on the homepage. */
-.compare-page .section-head.centered { display: flex; flex-direction: column; align-items: center; margin-bottom: 44px; text-align: center; }
-.compare-page .section-head.centered > p:not(.kicker) { margin-inline: auto; }
-
-/* Evidence: one dark rounded card. */
-.evidence-band { padding-bottom: clamp(60px, 7.8vw, 96px); }
-.evidence-card { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(28px, 4vw, 56px); padding: clamp(28px, 3.5vw, 48px); border-radius: 16px; background: #1f1f1f; color: #f5f4ef; --soft: #bdbdb6; --line: #51514e; }
-.evidence-text { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
-.evidence-label { font: 600 12px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #ff7545; }
-.evidence-text > p:not(.evidence-label) { max-width: 44ch; font-size: 17px; line-height: 1.55; color: var(--soft); }
-.evidence-link { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 18px; border: 1px solid #51514e; border-radius: 28px; font-size: 14px; font-weight: 600; color: #f5f4ef; }
-.evidence-link:hover { border-color: #797d81; }
-.evidence-card .capture { justify-self: end; }
-
-/* Trial: three white cards; subgrid keeps the commands and links aligned. */
+/* Trial: three picture cards, as on the homepage. */
 .evaluator { padding-bottom: clamp(60px, 7.8vw, 96px); }
-.trial-checks { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.trial-checks li { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 12px; align-items: start; min-width: 0; padding: 24px; border: 1px solid #d3d5d4; border-radius: 16px; background: #fff; }
-.trial-num { font: 600 12px/1.5 var(--mono); letter-spacing: .06em; color: #a64222; }
-.compare-page .trial-checks h3 { font-size: 22px; line-height: 1.1; letter-spacing: -.04em; }
-.trial-checks p { font-size: 14px; line-height: 1.55; color: var(--soft); }
-.trial-checks p code { padding: 1px 5px; border-radius: 3px; background: #eaece9; font: .92em var(--mono); }
-.trial-checks pre { align-self: stretch; padding: 12px 14px; border-radius: 10px; background: #1f1f1f; color: #f5f4ef; font: 13px/1.6 var(--mono); white-space: pre-wrap; }
-/* A flag and its value stay together; lines break only between them. */
-.trial-checks pre .nb { white-space: nowrap; }
-.trial-checks .prompt { color: #ff8456; user-select: none; }
-.trial-checks a { justify-self: start; }
-.comparison-method { max-width: 80ch; margin: 48px auto 0; text-align: center; }
-.comparison-method p + p { margin-top: 8px; font-size: 14px; color: var(--soft); }
+.compare-page .section-head.centered { margin-bottom: 52px; text-align: center; }
+.compare-page .section-head.centered > p:not(.kicker) { margin: 18px auto 0; max-width: 44ch; text-wrap: pretty; }
+.compare-page .file-row { display: flex; align-items: center; gap: 14px; padding: 18px 22px; }
+.compare-page .file-row + .file-row { border-top: 1px solid #d9dcd8; }
+.compare-page .file-row > div { flex: 1; }
+.compare-page .picture .tag.in { background: #e5f0e1; color: #202128; }
+.compare-page .picture .tag.out { background: #f1f2ef; color: #545662; }
+.compare-page .dots { display: flex; gap: 8px; padding: 16px 20px; }
+.compare-page .dots i { width: 10px; height: 10px; border-radius: 50%; background: #545662; }
+.compare-page .lines { display: flex; flex-direction: column; gap: 16px; padding: 10px 20px 0; }
+.compare-page .lines > .bar { background: #3f4149; }
+.compare-page .prompt > .bar { background: #545662; }
+.compare-page :is(.prompt, .terminal-row) { display: flex; align-items: center; gap: 12px; }
+.compare-page .terminal-row { padding: 10px 12px; border-radius: 8px; }
+.compare-page .fix-row { display: flex; align-items: center; gap: 14px; padding: 20px 24px; }
+.compare-page .fix-arrow { display: grid; place-items: center; height: 60px; }
+.compare-page .fixed { background: #e5f0e1; }
+.compare-page .picture .fixed .tag { background: #fff; color: #202128; }
+.compare-page .picture .fixed .bar { background: #8fb383; }
+.comparison-method { max-width: 72ch; margin: 56px auto 0; text-align: center; font-size: 14px; line-height: 1.6; color: var(--soft); }
 
-@media (max-width: 860px) {
-  .evidence-card, .trial-checks { grid-template-columns: minmax(0, 1fr); }
-  .trial-checks li { grid-row: auto; grid-template-rows: none; }
-  .evidence-card .capture { justify-self: start; }
-}
 @media (max-width: 740px) {
-  /* Phones show text only: the finding image is hidden. */
-  .compare-page .evidence-card .capture { display: none; }
-  .workflow-table, .workflow-table tbody, .workflow-table tr, .workflow-table :is(th, td) { display: block; }
+  .workflow-table, .workflow-table tbody, .workflow-table tr, .workflow-table tbody :is(th, td) { display: block; }
   .workflow-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .workflow-table tbody tr { padding-block: 16px 20px; border-top: 1px solid var(--line); }
-  .workflow-table tbody :is(th, td) { padding: 0; border: 0; }
-  .workflow-table td { margin-top: 14px; }
-  .workflow-table .cell-brand { display: block; margin-bottom: 5px; font: 600 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #8a8c88; }
-  .workflow-table td.mortis .cell-brand { color: #a64222; }
+  .workflow-table tbody tr:first-child, .workflow-table tbody .mortis { border-top: 0; }
+  .workflow-table tbody :is(th, td), .workflow-table tbody th:first-child { width: auto; padding: 20px 24px 24px; }
+  .workflow-table tbody th:first-child { padding-bottom: 14px; }
+  .workflow-table .cell-brand { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--soft); }
+  .workflow-table .mortis .cell-brand { color: #893519; }
 }

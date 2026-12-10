@@ -48,8 +48,6 @@ test("main navigation opens the standalone comparison", () => {
     assert.ok(page.includes(`id="${id}"`), `Missing comparison content for ${id}`);
   }
   assert.ok(page.includes('class="workflow-table"'));
-  assert.ok(page.includes('data-enlarge'));
-  assert.ok(page.includes('Mortis Engine 0.1.5'));
 });
 
 test("the public homepage opens Review Desk with its repository tour and setup guides", () => {
