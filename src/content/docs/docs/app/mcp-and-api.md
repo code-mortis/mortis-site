@@ -1,43 +1,125 @@
 ---
 title: MCP and REST API
-description: Give your coding agent access to saved evidence or query the workspace from a script.
+description: Let your coding agent read saved findings, or use the App from a script.
 ---
 
 ## Connect scripts and agents
 
+| You want to | Use |
+| --- | --- |
+| Ask a coding agent about findings or code | MCP |
+| Call the App from a script or CI job | REST API |
+
+## Connect your coding agent
+
+### Turn on MCP
+
+An administrator does this once:
+
+1. Open **Settings → MCP access**.
+2. Turn on **Enable MCP** and the tool groups that your team needs.
+3. Save.
+
+Leave **Allowed client domains** empty so that Claude Code and Codex CLI can register automatically. If you list domains, include `claude.ai` for Claude Code.
+
+### Add the server
+
+Choose **Installation instructions** to copy your URL, or a prompt that sets up the agent for you.
+
+For Claude Code:
+
+```sh
+claude mcp add --transport http codemortis https://your-host/mcp
+```
+
+For Codex CLI, add this to `config.toml`:
+
+```toml
+[mcp_servers.codemortis]
+url = "https://your-host/mcp"
+oauth_resource = "https://your-host/mcp"
+```
+
+Then sign in:
+
+```sh
+codex mcp login codemortis --oauth-client-registration dcr
+```
+
+Any other client needs Streamable HTTP and OAuth with PKCE.
+
+### Approve access
+
+The browser opens an approval page. Select permissions and repositories for each tool group. Grant only what the agent needs; you can revoke it later under **MCP access**.
+
 ### Ask your agent about saved evidence
 
-1. Have an administrator turn on MCP in **Settings → MCP access** and enable the tool groups your agent needs.
-2. Open **Installation instructions** and copy the server URL (`https://your-host/mcp`) or the setup prompt. The client needs Streamable HTTP and OAuth with PKCE. The prompt includes setup instructions for Claude Code and Codex CLI. For automatic client registration, leave **Allowed client domains** empty. If you list domains and use Claude Code, include `claude.ai`. The OAuth callback can use a temporary local port.
-3. Complete OAuth in the browser. Select permissions and repositories separately for each tool group. To investigate a saved finding, select its repository and grant the corresponding read scope.
-4. In your agent, name the repository and the pull request or scan. For example, ask it to explain the highest-severity open finding, cite the saved path and lines, and identify any file the review skipped.
+Name the repository and the pull request or scan. For example:
 
-| Tool group | Read scope | What your agent can inspect |
+```text
+Explain the highest-severity open finding in pull request 42 of acme/ledger.
+Cite the path and lines, and list any file that the review skipped.
+```
+
+## Tool groups and permissions
+
+| Group | Permission | What it allows |
 | --- | --- | --- |
-| Reviews | `reviews:read` | PRs, saved review runs, finding evidence, assessment decisions, and coverage. |
-| Security | `security:read` | Saved scans, findings, observations, remediation, and coverage. |
-| Code | `code:read` | Indexed source, definitions, and relationships at a matching revision. Code tools are read-only and require a ready index. |
+| **Reviews** | `reviews:read` | Read pull requests, runs, findings, and coverage. |
+| | `reviews:write` | Resolve or reopen findings, and ignore pull requests. |
+| | `reviews:run` | Start, retry, or stop reviews. |
+| | `reviews:manage` | Change review settings. Administrators only. |
+| **Security** | `security:read` | Read scans, findings, and reports. |
+| | `security:write` | Change the state of findings. |
+| | `security:run` | Start, retry, or stop scans. |
+| | `security:issues` | Draft and publish GitHub issues. |
+| **Code** | `code:read` | Read indexed source, definitions, and relations. Needs the [code graph](/docs/app/code-graph/). |
+| **Management** | `connections:manage` | Manage AI connections. |
+| | `instance:manage` | Manage members and GitHub installations for the whole instance. Administrators only. |
 
-Grant write or run permissions separately when your agent needs to triage findings or start work. Security issue publication requires the `security:issues` scope and browser approval of the draft. You can select optional Management scopes, `instance:manage` and `connections:manage`, on the same OAuth consent screen. The `instance:manage` scope applies to the whole instance. It and `reviews:manage` require an administrator role. Removing a member, uninstalling or removing a GitHub installation, and deleting an AI connection also need your approval in the browser. Review or revoke a grant under **MCP access**.
+Some actions also need your approval in the browser: to publish an issue, remove a member, remove a GitHub installation, or delete an AI connection.
 
-When upgrading from separate MCP endpoints, remove the old entries from your client. Have an administrator enable MCP again, then authorize the single server URL.
+### Workflow guides
 
-Each API process serves two concurrent MCP transport or OAuth setup requests by default. You can configure the limit with `CM_MCP_MAX_CONCURRENT_REQUESTS`. At capacity, the server returns HTTP 429 with `Retry-After: 2`. OAuth endpoint discovery stays available.
+The server includes three guides that tell an agent how to use the tools well. The agent calls `get_workflow_guide` to list or read them.
 
-### Use guides and follow a task
+| Guide | What it does | Permission |
+| --- | --- | --- |
+| `explain-pr-review` | Explains a saved review. | `reviews:read` |
+| `prioritize-security-findings` | Ranks the findings of a scan. | `security:read` |
+| `trace-change-impact` | Compares two indexed commits. | `code:read` |
 
-Call `get_workflow_guide` to list the read-only guides your grant can access. Pass a guide name to read it. Clients that support MCP Skills on protocol revision `2026-07-28` can also discover the guides directly.
+### Follow long work
 
-| Guide | Read scope |
+A review, scan, or background draft can finish after your agent disconnects. Grant both read and run permissions so the agent can check the result.
+
+- Clients with MCP Tasks (revision `2026-07-28`) receive a task ID. They can also read the guides as MCP Skills and ask you for missing fields.
+- Other clients receive a run, scan, or job ID. They pass it to `reviews_get_run`, `security_get_scan`, or `reviews_get_background_status`.
+
+If the server is busy, it returns HTTP 429 with `Retry-After: 2`. To raise the limit, see [environment variables](/docs/app/operations/#environment-variables).
+
+## Use the REST API
+
+1. Open **Settings → API tokens** and choose **New token**. If you signed in more than 15 minutes ago, sign in again.
+2. Select an expiration, permissions, and repositories.
+3. Copy the token. The App shows it only once.
+4. Send it in each request:
+
+```sh
+curl https://reviews.example.com/api/v1/repositories \
+  -H "Authorization: Bearer $CODE_MORTIS_TOKEN"
+```
+
+A token acts as you, but only for the repositories and permissions that you selected. It expires after 30 days by default and after 365 days at most. You can have 20 active tokens.
+
+| Permission | What it allows |
 | --- | --- |
-| `explain-pr-review` | `reviews:read` |
-| `prioritize-security-findings` | `security:read` |
-| `trace-change-impact` | `code:read` |
+| `repositories:read` | List repositories. |
+| `reviews:read`, `reviews:write`, `reviews:run` | Read, update, or start reviews. |
+| `security:read`, `security:write`, `security:run` | Read, triage, or start scans. |
+| `connections:read` | List AI connections, without their keys. |
+| `analytics:read` | Read analytics. |
 
-Grant both read and run access for the relevant group to follow a task after reconnecting. Clients that support MCP Tasks on protocol revision `2026-07-28` receive a task ID when starting a manual review, a repository scan, or a repository background draft. Only administrators can generate background drafts. If your client returns a run, scan, or job ID, pass it to `reviews_get_run`, `security_get_scan`, or `reviews_get_background_status`, respectively.
+Settings, chat, members, and GitHub issues need a browser session. Tokens cannot use them.
 
-On the same protocol revision, clients that support stateless elicitation can ask you to choose a scan connection or give a reason for changing a security finding’s state. For issue publication, the client can open the approval page so you can check the draft. Other clients can supply the fields directly and use the approval link returned by the tool.
-
-### Use the REST API
-
-Create a personal token under **Settings → API tokens**. Select its scopes and repositories, then copy it when shown. Send it as an `Authorization: Bearer` header on supported requests to `/api/v1`. Your instance serves its OpenAPI schema at `/api/openapi.json`. The [Noodle collection](https://github.com/code-mortis/code-mortis/tree/main/collections/code-mortis) includes example requests and a read-only smoke suite.
+Your instance serves the full schema at `/api/openapi.json`. The [Noodle collection](https://github.com/code-mortis/code-mortis/tree/main/collections/code-mortis) has ready-made requests.

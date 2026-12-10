@@ -1,6 +1,6 @@
 ---
 title: Repository security
-description: Scan the default branch, inspect coverage, and track a finding through remediation.
+description: Scan the default branch, read the grade, and follow each finding until a new scan confirms the fix.
 ---
 
 import DocCapture from '../../../../components/DocCapture.astro';
@@ -9,16 +9,86 @@ import scanFinding from '../../../../../assets/code-mortis-scan-finding.svg';
 
 ## Scan a repository
 
-Open the repository's **Security** page and choose **Run scan**. Select a shared AI connection and start the scan. It analyzes a pinned commit from the default branch with Mortis Engine and runs Trivy checks for dependency vulnerabilities, exposed secrets, and infrastructure misconfigurations.
+1. Open **Security** in a repository.
+2. Choose **Run scan**.
+3. Select an AI connection and a model, then start the scan.
+4. Open the scan to follow its stages.
 
-Choose **Board** to see findings in **Open**, **Accepted risk**, **False positive**, and **Resolved** columns. With write access, drag a card to change its state and give a reason. Only a new scan resolves a finding.
+You need write access on GitHub. A scan covers the default branch at one commit. It starts only when you run it.
 
-Inspect **Findings** to triage confirmed results or create GitHub issues for selected findings. Open **Scan history** to see each scan's coverage and assessment results. A running scan lists candidates while files are still analyzed, and shows verified fixes as **Fixed · awaiting scan close** until the scan finishes. Read the saved grade alongside its commit, coverage, and any indication that the default branch has moved. Download the run’s Markdown or JSON report from its scan details.
+### What a scan checks
 
-The scan checks each supported dependency manifest against the package inventory for its directory and ecosystem. If the affected package may have moved to another directory, the finding stays open for verification.
+| Area | How it is checked |
+| --- | --- |
+| Dependencies | Trivy looks for known vulnerabilities. |
+| Secrets | Trivy looks for exposed keys and passwords. |
+| Infrastructure | Trivy looks for unsafe configuration. |
+| Source code | Mortis Engine analyzes the code with your AI model. |
+
+The App does not run your code during a scan. Trivy has no network access while it reads your files.
+
+### Scan stages
+
+1. **Snapshot** saves the files of the commit.
+2. **Trivy** checks dependencies, secrets, and configuration.
+3. **Analysis** reads the source with the AI model.
+4. **Assessment** checks each candidate against the evidence.
+5. **Fix verification** checks whether earlier findings are fixed.
+6. **Report** saves the findings and the grade.
 
 <DocCapture image={scanReport} alt="Saved scan report with the scanned revision, grade, coverage, and findings." />
 
-Open a security finding to see its observations and remediation. You can mark a false positive, accept risk, or reopen it. For a reported secret, rotate or revoke the credential first, acknowledge the rotation in the drawer, and run a new scan so Mortis can verify removal. To hand a finding to a maintainer, preview the redacted GitHub issue draft before publishing. An eligible scan retry keeps the original limits and can reuse completed work.
+## Read the grade
+
+The most severe unresolved finding sets the grade. An accepted risk is not resolved, so it still counts.
+
+| Grade | Most severe unresolved finding |
+| --- | --- |
+| **A** | None |
+| **B** | Low |
+| **C** | Medium |
+| **D** | High |
+| **F** | Critical |
+
+Read the grade together with two other values:
+
+- **Coverage.** If the scan is incomplete, code that was not checked can change the grade.
+- **Freshness.** **Outdated** means that the default branch changed after the scan.
+
+Open **Scan history** to compare scans or to download a report as Markdown or JSON.
+
+## Triage a finding
+
+Open a finding to read its evidence, remediation, and history. With write access, you can change its state. Give a reason each time.
+
+| State | Use it when |
+| --- | --- |
+| **Open** | The problem needs a fix. |
+| **Accepted risk** | The problem is real, but you choose not to fix it now. |
+| **False positive** | The problem is not real. |
+| **Resolved** | A new scan confirmed the fix. You cannot set this state yourself. |
+
+Choose **Board** to see all states in columns and drag a card between them.
 
 <DocCapture image={scanFinding} alt="Security finding drawer with saved evidence, remediation, verification guidance, and triage actions." />
+
+### Fix an exposed secret
+
+1. Rotate or revoke the credential at its provider.
+2. Open the finding and choose **I rotated or revoked this credential**.
+3. Remove the secret from the code.
+4. Run a new scan. The finding is resolved when the scan confirms that the secret is gone.
+
+### Fix a dependency
+
+Update the package and run a new scan. If the package possibly moved to another directory, the finding stays open until the App can verify it.
+
+## Publish a GitHub issue
+
+Choose **Create GitHub issue** in a finding, or **Create GitHub issues** on the **Security** page for several. Read the preview before you publish. The App removes secrets from the draft, but an issue in a public repository is visible to everyone.
+
+After a scan verifies the fix, the App closes the linked issue. If the problem returns, the App opens the issue again.
+
+## When a scan stops
+
+Open the scan and choose **Retry scan**. The retry keeps the original limits and reuses completed work. To change the limits first, edit [the scan settings](/docs/app/settings/#security-scans) and start a new scan.

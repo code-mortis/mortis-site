@@ -1,6 +1,6 @@
 ---
 title: Pull request reviews
-description: Read findings in the context of the diff, set repository rules, and follow a fix through the next commit.
+description: Start a review, read its findings, and follow each fix through the next commit.
 ---
 
 import DocCapture from '../../../../components/DocCapture.astro';
@@ -9,34 +9,97 @@ import reviewFinding from '../../../../../assets/code-mortis-review-finding.svg'
 
 ## Review a pull request
 
-Open a pull request and choose **Review**. Use **Findings** to inspect evidence or resolve and dismiss findings, **Changes** to browse the diff, and **Overview** to read the GitHub description and any saved Mortis summary for that revision, including an interactive change diagram when available. **Run history** opens individual reviews, where **Coverage** shows which files were analyzed, reused, or skipped. A finding absent from a later review stays open until it is resolved or dismissed.
+1. Open a pull request in the App.
+2. Choose **Review**.
+3. Follow the stage card: code review, assessment, fix verification, and summary.
+4. Read the result in **Findings**, or in the inline comments on GitHub.
+
+You need write access to the repository on GitHub. The repository must have [reviews turned on](/docs/app/deployment/#connect-github-and-an-ai-provider).
 
 <DocCapture image={review} alt="Pull request 42 showing its completed review, two open findings, and the affected source paths." />
 
-Code Mortis posts inline comments through your GitHub App and reports run status in a GitHub check. Open the run to see GitHub publication and check status in its header. The pull request header shows the latest review as a stage card with duration, reused and failed file counts, and token usage. A review stays running, at **Publishing to GitHub**, until its comments are sent. GitHub comments and summaries end with a "Reviewed by Code Mortis" line. On later pushes, the PR summary keeps its earlier text when it still describes the complete change. Open **Coverage** for the affected paths.
+### When a review starts
 
-Code Mortis retries syncing saved PR summaries after temporary GitHub server errors. If those retries fail, open the review stage details and choose **Retry GitHub sync**.
+| Trigger | What happens |
+| --- | --- |
+| You choose **Review** | The App reviews all eligible files. |
+| A pull request opens, reopens, or leaves draft | The App starts an automatic review. |
+| Someone pushes a commit | The App reviews the new commit. |
+| You choose **Re-run** on the GitHub check | The App reviews the same commit again. |
 
-To review new commits on open, non-draft pull requests, turn on **Automatically review new commits** in repository settings. Fork pull requests require a manual start. Enable **Incremental automatic reviews** to reuse validated coverage for unchanged files when a compatible earlier review exists. The Coverage tab links to that review when it reuses coverage. Manual reviews and reviews using code graph context analyze all eligible files within the configured limits. After an upgrade that changes the bundled Mortis Engine version, the first incremental review analyzes all eligible files, because the Engine version is part of the comparison. Turn on **Include bot pull requests** to import pull requests from bots such as Dependabot and apply your automatic review settings to them. Turn on **Include AI fix prompts** to add fix prompts to the PR overview and new finding comments.
+Turn automatic reviews off with **Automatically review new commits** in repository settings. Some pull requests never start automatically:
 
-Use the repository's **Custom rules** page to add project-specific review instructions. Choose **Suggest rules** to have repository chat propose new rules or edits; administrators confirm each change before it is saved. Set file paths or globs to limit where a rule applies, or leave both empty to apply it to all files. Since App v0.1.10, reviews include test files such as `test_*.py`, `*.test.ts`, and files under `__tests__/`, so a pull request that changes tests uses more tokens. To exclude them, add globs such as `tests/**, **/test_*.py` to the repository or organization exclusions. Fixtures, snapshots, and generated files stay excluded.
+- **Drafts** wait until they are ready for review.
+- **Forks** need a manual start.
+- **Bots**, such as Dependabot, need **Include bot pull requests**.
+- **Ignored** pull requests must be restored first.
 
-The **Second pass** setting runs a second discovery pass that looks for issues the first pass missed. It is off by default. Choose **Files with first-pass findings** or **All reviewed files**. The pass uses more tokens from the same budget and turns off incremental reviews. If it fails, the first-pass findings stay and the review is partial.
+## Read the result
 
-The **Project context** and **Pull request reviews** sections of repository settings control shared exclusions, review sensitivity, and run limits.
+| Tab | What you find |
+| --- | --- |
+| **Findings** | Open problems, with the file, lines, evidence, and proposed fix. |
+| **Resolved** and **Dismissed** | Closed findings with their history. |
+| **Overview** | The GitHub description, the Mortis summary, and an optional diagram of the change. |
+| **Changes** | The diff, with findings on their lines. |
+| **Run history** | Every review of this pull request. |
 
-Since App v0.1.7, reviews use the review and assessment rules of Mortis Engine 0.1.13. A review also reports likely defects on unchanged lines that a changed caller, lock, contract, or control flow makes reachable. Assessment confirms a defect when normal operation can trigger it and the supplied source does not rule it out. With **Low noise** sensitivity, each confirmed candidate gets a second assessment that tries to refute it, so assessment uses more tokens. Reviews started before the upgrade keep their earlier rules, also when you retry an assessment.
+Open a run and choose **Coverage** to see which files were reviewed, reused, or skipped. A review with no findings does not mean that every file was reviewed.
 
-Administrators set shared values for a GitHub organization in **Organization settings**. New repositories copy the organization's AI connection, model, review, scan and chat defaults, and their reviews stay off until an administrator turns them on. **Apply to existing repositories** shows a preview before it changes repositories. Organization path exclusions and project context add to each repository's own values. The organization's **Custom rules** page holds glob-targeted rules. Reviews apply workspace, organization and repository rules in that order. In the **Budget** section, an optional monthly token budget warns administrators in the inbox at 80% and 100%. It never stops work.
+### How a finding is confirmed
 
-### Follow a finding through the next commit
+The first pass proposes candidates. A second step, **Assessment**, checks each candidate against the source. Only confirmed candidates become findings and GitHub comments. Open a run and choose **Assessment** to see why a candidate was rejected.
 
-Choose **Board** beside the finding filters to see findings in **Open**, **Resolved**, and **Dismissed** columns. With write access, drag a card to change its status. A dismissal asks for a reason.
+A review can also report a defect on an unchanged line, if the change makes that defect reachable.
 
-Open a finding to read its path, lines, evidence, and any proposed replacement. Resolve it, dismiss it with a reason, or reopen it from the drawer. When automatic resolution is enabled, Mortis verifies earlier evidence against the new PR head before resolving a linked GitHub thread. An uncertain result leaves the finding open.
+### What appears on GitHub
+
+- An **inline comment** for each new finding, from your GitHub App.
+- A **check** with the status of the review.
+- A **summary** of the change, with an optional diagram.
+
+To add a prompt that you can paste into a coding agent, turn on **Include AI fix prompts**.
+
+### Browse the changes
+
+In **Changes**, choose a file to see its **Diff** or its **Findings**. If the [code graph](/docs/app/code-graph/) is on, you can also see its **Dependencies**, **Definitions**, and **Source**. Press `Alt+↑` or `Alt+↓` to move between files.
+
+## Follow a finding through the next commit
+
+Open a finding to read its evidence. With write access, you can resolve it, dismiss it with a reason, or reopen it. Choose **Board** to see findings in columns and drag a card to change its status.
 
 <DocCapture image={reviewFinding} alt="Review finding drawer with the affected file, suggested change, and resolution actions." />
 
-While files are still analyzed, the run lists candidates as **Awaiting assessment**. Its **Resolved** tab lists verified fixes with their GitHub state, such as **Fixed · resolving on GitHub**.
+Status changes go both ways. If you resolve a finding in the App, the GitHub thread is resolved. If you resolve the thread on GitHub, the finding is resolved in the App.
 
-If a review stops, open **Run history** and select the run. Depending on its state and your access, you can resume a blocked review, retry one failed assessment, or retry GitHub publication. If only publication failed, retry that step to publish the saved findings.
+A finding that does not appear in a later review **stays open**. To close fixed findings automatically, turn on **Automatically resolve verified fixes**. The App then checks the earlier evidence against the new commit. If it is not certain, the finding stays open.
+
+## Adjust the review
+
+Administrators change these options in **Repository settings → Pull request reviews**. See [all settings and defaults](/docs/app/settings/#pull-request-reviews).
+
+| You want | Change this |
+| --- | --- |
+| Fewer comments | Set **Finding sensitivity** to **Low noise**. Each confirmed finding gets a second check, which uses more tokens. |
+| More complete reviews | Set **Second pass** to **Files with first-pass findings** or **All reviewed files**. It uses more tokens and turns off incremental reviews. |
+| Lower cost on each push | Turn on **Incremental automatic reviews**. Unchanged files keep their earlier result. |
+| A review in another language | Set **Review language**. |
+| Reviews that know your conventions | Add [custom rules](/docs/app/custom-rules/). |
+
+## When a review stops
+
+Open **Run history** and select the run. The App shows only the actions that apply.
+
+| Problem | Action |
+| --- | --- |
+| The review is paused | Choose **Resume review**. |
+| One candidate could not be assessed | Choose **Retry assessment**. |
+| Comments did not reach GitHub | Choose **Retry GitHub publication**. This does not run the model again. |
+| The summary did not reach GitHub | Open the stage details and choose **Retry GitHub sync**. |
+| Too many files | Raise **Maximum reviewable files**, or see below. |
+
+If a review is skipped because of the file limit, the App posts a comment with a command. Reply with that command to review this revision once without the limit:
+
+```text
+@your-app-name[bot] review anyway
+```

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { docSections } from "../src/data/doc-sections";
 import { movedHeadings, oldGuides, type OldGuide } from "../src/data/doc-bookmarks";
 
@@ -110,6 +110,22 @@ test("guide bookmarks resolve to the headings in the reorganized docs", () => {
       assert.ok(read(`dist${path}index.html`).includes(`id="${heading}"`), path + "#" + heading);
     }
   }
-  assert.ok(read("dist/docs/app/index.html").includes('id="find-work-in-the-workspace"'));
   assert.match(read("dist/docs/action/ci/index.html"), /Trivy 0\.76\.0[\s\S]+?0\.76\.2/);
+});
+
+test("every internal link opens a published page and an existing heading", () => {
+  const dist = new URL("../dist/", import.meta.url);
+  const pages = readdirSync(dist, { recursive: true }).map(String).filter(file => file.endsWith(".html"));
+  const broken = new Set<string>();
+  for (const file of pages) {
+    const from = new URL(file, "https://site/").pathname.replace(/index\.html$/, "");
+    for (const [, href] of read(`dist/${file}`).matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)) {
+      const url = new URL(href, `https://site${from}`);
+      if (url.host !== "site") continue;
+      const target = new URL(`.${url.pathname}${url.pathname.endsWith("/") ? "index.html" : ""}`, dist);
+      if (!existsSync(target)) broken.add(`${from} -> ${href}`);
+      else if (url.hash && target.pathname.endsWith(".html") && !readFileSync(target, "utf8").includes(`id="${decodeURIComponent(url.hash.slice(1))}"`)) broken.add(`${from} -> ${href}`);
+    }
+  }
+  assert.deepEqual([...broken], []);
 });

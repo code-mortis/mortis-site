@@ -1,6 +1,6 @@
 export const docSections = [
   { id: 'engine', label: 'Engine', topics: ['cli', 'reviews', 'configuration', 'scans', 'saved-runs', 'python'] },
-  { id: 'app', label: 'App', topics: ['deployment', 'reviews', 'security', 'code-graph', 'mcp-and-api'] },
+  { id: 'app', label: 'App', topics: ['deployment', 'reviews', 'custom-rules', 'security', 'chat', 'code-graph', 'workspace', 'mcp-and-api', 'team', 'settings', 'operations'] },
   { id: 'action', label: 'Action', topics: ['setup', 'pull-requests', 'ci'] },
 ] as const;
 

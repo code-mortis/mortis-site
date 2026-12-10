@@ -30,6 +30,8 @@ export const oldGuides = {
       '/docs/app/deployment/': ['deploy-with-docker-compose', 'run-a-local-development-instance', 'connect-github-and-an-ai-provider'],
       '/docs/app/reviews/': ['review-a-pull-request', 'follow-a-finding-through-the-next-commit'],
       '/docs/app/security/': ['scan-a-repository'],
+      '/docs/app/chat/': ['ask-about-a-repository'],
+      '/docs/app/workspace/': ['find-work-in-the-workspace', 'review-analytics'],
       '/docs/app/code-graph/': ['explore-a-code-graph'],
       '/docs/app/mcp-and-api/': ['connect-scripts-and-agents', 'ask-your-agent-about-saved-evidence', 'use-the-rest-api'],
     },

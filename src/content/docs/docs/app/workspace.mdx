@@ -1,0 +1,51 @@
+---
+title: Inbox and analytics
+description: Find the pull requests that need you, follow running work, and measure reviews over time.
+---
+
+import DocCapture from '../../../../components/DocCapture.astro';
+import activity from '../../../../../assets/docs/code-mortis-activity.svg';
+
+## Find work in the workspace
+
+The **Inbox** is the first page. It lists pull requests from every repository that you can access on GitHub. Three cells at the top show what needs attention:
+
+| Cell | What it counts |
+| --- | --- |
+| **Needs review** | Open pull requests without a review, or with a review of an older commit. |
+| **Running now** | Reviews and scans in progress. |
+| **Security attention** | Repositories with reviews on and a missing scan, an outdated scan, or a D or F grade. |
+
+Search by text, or filter by repository, state, review status, author, or open findings.
+
+To hide a pull request, open its actions menu and choose **Ignore pull request**. This hides it for everyone and stops its reviews. To find it again, set the **Visibility** filter to **Ignored**.
+
+## Follow running work
+
+The bell in the header opens **Notifications**. **In progress** shows queued and running jobs, so you can work on something else. **Updates** shows finished jobs and, for administrators, token budget warnings.
+
+## Open a repository
+
+The **Repositories** page shows open pull requests, 30-day review and finding totals, and the security grade of each repository. Choose one to open its **Overview**, with a summary and an activity calendar.
+
+Select a day in the calendar to see its reviews and scans.
+
+<DocCapture image={activity} alt="The repository activity calendar showing five reviews and two security scans on the selected day." />
+
+## Review analytics
+
+Open **Analytics** in a repository. Choose the last 7, 30, or 90 days, all time, or your own dates.
+
+| Tab | What it answers |
+| --- | --- |
+| **Overview** | How many pull requests were reviewed, and how many findings were resolved? |
+| **Findings** | Which severities and categories appear most often? |
+| **Reviews** | How long do reviews take, and how do they end? |
+| **Usage** | How many tokens did each stage, model, and effort level use? |
+| **Security** | What did scans find, and what is still open? |
+
+Download the figures as CSV. Token counts come from your provider's reports. They are not a bill, and runs without a report are excluded.
+
+## Change the appearance
+
+In **Settings → Appearance**, choose light, dark, or system mode and one of nine color themes. The choice is saved in your browser.

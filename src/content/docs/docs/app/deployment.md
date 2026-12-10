@@ -1,53 +1,81 @@
 ---
-title: Deployment and setup
-description: Start the Docker Compose stack, install your GitHub App, and connect an AI provider.
+title: Install the App
+description: Start the App with Docker Compose, register your GitHub App, and connect an AI provider.
 ---
+
+## Before you start
+
+You need:
+
+- A server with Docker Compose, on Linux `amd64` or `arm64`.
+- Python 3.12 or newer, to generate the environment file.
+- A public HTTPS hostname that GitHub can reach.
+- A GitHub account that can register a GitHub App.
+- An API key from an [AI provider](#choose-a-provider).
 
 ## Deploy with Docker Compose
 
-You need Docker Compose, Python 3.12 or newer to generate the environment file, a GitHub account that can register a GitHub App, and a public HTTPS hostname that GitHub can reach.
+1. Download `compose.yaml` and `manage.py` from the [v0.1.10 GitHub Release](https://github.com/code-mortis/code-mortis/releases/tag/v0.1.10). Save both files in one directory.
 
-Download `compose.yaml` and `manage.py` from the [v0.1.10 GitHub Release](https://github.com/code-mortis/code-mortis/releases/tag/v0.1.10) and save them in one directory. The Compose file pulls `codemortis/code-mortis:0.1.10` from Docker Hub for Linux `amd64` and `arm64`.
+2. Generate the environment file. Use your GitHub login and the exact address that you will open in the browser.
 
-```sh
-python3 manage.py init-env --owner YOUR_GITHUB_LOGIN --url https://reviews.example.com
-docker compose pull
-docker compose up -d --wait
-```
+   ```sh
+   python3 manage.py init-env --owner YOUR_GITHUB_LOGIN --url https://reviews.example.com
+   ```
 
-Point your HTTPS reverse proxy at `127.0.0.1:8080` on the Compose host. The proxy must not buffer or time out long-lived streaming responses, because chat answers stream to the browser. Have the proxy send `X-Forwarded-Proto`, and set `FORWARDED_ALLOW_IPS` in `.env` to the IPs or networks the proxy connects from. Without this, the API treats requests as HTTP and rejects personal API tokens. Use the exact browser origin in `--url` so GitHub sign-in, installation callbacks, and webhooks reach the instance. Keep the generated `.env` private and preserve `CM_ENCRYPTION_KEY` with your PostgreSQL backups so saved credentials can be decrypted after a restore. For a Git-based Coolify deployment, follow the [Coolify instructions in the app README](https://github.com/code-mortis/code-mortis#deploy-with-coolify).
+3. Start the App. Compose pulls `codemortis/code-mortis:0.1.10` from Docker Hub.
 
-### Upgrade an existing deployment
+   ```sh
+   docker compose pull
+   docker compose up -d --wait
+   ```
 
-If you use MCP on v0.1.2 or earlier, let any work authorized by an existing MCP grant finish before upgrading if you want to keep its results. The migration disables MCP, revokes grants for the legacy endpoints, and cancels unfinished work authorized by those grants.
+4. Point your HTTPS reverse proxy at `127.0.0.1:8080`.
 
-Back up PostgreSQL and `CM_ENCRYPTION_KEY`. Replace `compose.yaml` and `manage.py` in the existing project directory and keep its `.env` and volumes. Run `docker compose pull` followed by `docker compose up -d --wait --remove-orphans`. The migration service applies database upgrades at startup. The `--remove-orphans` flag removes the retired graph containers from older source deployments.
+5. Save a copy of `.env` in a private place. Without its `CM_ENCRYPTION_KEY`, you cannot read the saved credentials in a database backup.
 
-Upgrading from v0.1.9 adds no migrations and no environment variables. Drain review, chat and code graph work first. v0.1.10 fixes reviews that saved no findings when **Incremental automatic reviews** was on. For an affected run, retry its assessment after the upgrade. New reviews include test files, and every repository with Code Graph enabled indexes again.
+### Configure the reverse proxy
 
-Upgrading from v0.1.6 adds no migrations and no environment variables. Drain review, chat and code graph work first. v0.1.8 and v0.1.9 fix reviews, scans, and chat on Claude connections. Reviews started before the upgrade keep their assessment rules, and the first incremental review analyzes all eligible files.
+- **Send `X-Forwarded-Proto`.** In `.env`, set `FORWARDED_ALLOW_IPS` to the IPs or networks that the proxy connects from. Without this, the App sees HTTP requests and rejects API tokens.
+- **Do not buffer responses or close long connections.** Chat answers stream to the browser.
 
-Upgrading from v0.1.5 adds the organization settings, custom rules and budget tables, and does not change existing repository settings. Drain review, chat and code graph work first. The file policy changes in this release, so a review that resumes after the upgrade stops and keeps its saved results, saved repository chats are hidden but kept in the database, and every repository with Code Graph enabled indexes again.
+### Deploy with Coolify
 
-Upgrading from v0.1.4 adds a `chat-worker` service and the repository chat tables. Repository chat stays off for existing repositories until an administrator turns it on. Upgrading from v0.1.3 also adds the `mcp_tasks` table and keeps existing MCP grants. If you upgraded from v0.1.2 or earlier, enable MCP again and authorize one connection per client. See the [MCP setup guide](/docs/app/mcp-and-api/#connect-scripts-and-agents).
+Follow the [Coolify instructions in the App README](https://github.com/code-mortis/code-mortis#deploy-with-coolify).
 
-For Coolify, set the shared image anchor in `compose.coolify.yaml` to the published version and redeploy the same resource. From v0.1.4 or earlier, use the updated `compose.coolify.yaml` for the chat worker and for worker and scheduler health checks.
+## Connect GitHub and an AI provider
 
-### Size MCP database connections
+1. **Register the GitHub App.** Open your address, enter the `CM_BOOTSTRAP_TOKEN` value from `.env`, and choose **Register GitHub App**. To register it under an organization, enter the organization name first.
+2. **Sign in.** Choose **Continue with GitHub**. The account you passed to `--owner` becomes the first administrator.
+3. **Connect repositories.** In **Settings → GitHub**, choose **Install on GitHub**, select the repositories, and connect the installation.
+4. **Add a model.** In **Settings → AI connections**, choose **Add connection**. Then use **Test connection** to check it.
+5. **Turn on reviews.** Open a repository. In **Repository settings → AI defaults**, select the connection. Under **Pull request reviews**, turn on **Enable pull request reviews** and save.
 
-Each API process has a separate MCP database pool with six connections by default, zero overflow, and a one-second checkout timeout. If you change `CM_MCP_DB_POOL_SIZE`, include that many connections for each API process when sizing PostgreSQL alongside the regular web and worker pools.
+Next, [review a pull request](/docs/app/reviews/) or [invite your team](/docs/app/team/).
 
-### Set chat concurrency
+### GitHub App permissions
 
-The `chat-worker` runs four chats at a time, with at most two for each repository. To change it, set `CM_CHAT_CONCURRENCY` in `.env` so the worker and the dispatcher use the same value, then recreate the stack.
+The registration form requests these permissions:
 
-### Configure optional Sentry reporting
+| Permission | Access | Why the App needs it |
+| --- | --- | --- |
+| Contents | Read and write | Read the code. Resolve and reopen review threads. |
+| Pull requests | Read and write | Read pull requests and post comments. |
+| Checks | Read and write | Show the review status in GitHub. |
+| Issues | Read and write | Publish a security finding as an issue. |
+| Metadata and members | Read | Find repositories and check access. |
 
-Starting with App v0.1.1, set the public `CM_SENTRY_FRONTEND_DSN` in `.env` and recreate the API container to change browser reporting at runtime. In Coolify, set it in the runtime environment and redeploy. Set `CM_SENTRY_DSN` separately for backend reporting. `CM_SENTRY_ENVIRONMENT` and `CM_SENTRY_RELEASE` apply to both.
+### Choose a provider
 
-### Run a local development instance
+A connection uses one of these protocols: OpenAI, OpenAI Responses, Anthropic, or Anthropic on Amazon Bedrock. The form includes about 30 presets, such as Anthropic, OpenAI, Gemini, Mistral, DeepSeek, OpenRouter, LiteLLM, and Ollama Cloud. Select **Custom endpoint** for any other compatible API.
 
-Use a separate GitHub App and a dedicated [Smee channel](https://smee.io/) to relay GitHub webhooks to localhost. From a checkout of the App repository, run:
+Provider URLs must use HTTPS and a public address. To use a model on your own network, set `CM_ALLOW_PRIVATE_ENDPOINTS=true` in `.env`, or list its hostname in `CM_TRUSTED_ENDPOINT_HOSTS`. Then recreate the stack.
+
+Connections are shared. Only administrators can add, test, edit, or delete one. For every field, see [AI connection options](/docs/app/settings/#ai-connections).
+
+## Run a local development instance
+
+Use a separate GitHub App and a [Smee channel](https://smee.io/) that sends GitHub webhooks to your computer. From a checkout of the App repository, run:
 
 ```sh
 python3 backend/code_mortis/manage.py init-env \
@@ -56,11 +84,8 @@ python3 backend/code_mortis/manage.py init-env \
 docker compose --env-file .env.dev -f compose.dev.yaml --profile webhooks up -d --build
 ```
 
-Open `http://localhost:5173` for the same setup flow, using the bootstrap token from `.env.dev`.
+Open `http://localhost:5173` and enter the bootstrap token from `.env.dev`.
 
-## Connect GitHub and an AI provider
+## Upgrade an existing deployment
 
-1. Open the instance, enter `CM_BOOTSTRAP_TOKEN` from the generated environment file, and choose **Register GitHub App**. Finish registration on GitHub, then use **Continue with GitHub** to sign in.
-2. In **Settings → GitHub**, choose **Install on GitHub** and select the repositories the app can access. Connect the installation so Code Mortis can sync them.
-3. In **Settings → AI connections**, choose **Add connection** and configure a shared connection for OpenAI-compatible APIs, Anthropic, or Amazon Bedrock. Use **Test connection** to verify that the instance can use the provider. Use App v0.1.9 or later with Claude connections (Anthropic or Bedrock): v0.1.8 added support for reviews, scans, and chat, and v0.1.9 fixed chat answers that failed as malformed. By default, provider URLs must use HTTPS and a public address. For a trusted provider on a private network or plain HTTP, set `CM_ALLOW_PRIVATE_ENDPOINTS=true` in `.env`, or list its hostname in `CM_TRUSTED_ENDPOINT_HOSTS`, then recreate the stack.
-4. Open a repository. Under **Repository settings → AI defaults**, select the shared connection. Under **Pull request reviews**, turn on **Enable pull request reviews** and save.
+See [Upgrade and troubleshoot](/docs/app/operations/#upgrade-the-app).

@@ -1,36 +1,46 @@
 ---
 title: Code Mortis App
-description: Self-host a shared workspace for GitHub reviews, repository scans, and conversations about saved findings.
+description: One self-hosted workspace to review pull requests, scan repositories, and ask questions about your code.
 ---
 
 import DocDirectory from '../../../../components/DocDirectory.astro';
 import DocBookmarks from '../../../../components/DocBookmarks.astro';
 import DocCapture from '../../../../components/DocCapture.astro';
 import overview from '../../../../../assets/docs/code-mortis-overview.svg';
-import activity from '../../../../../assets/docs/code-mortis-activity.svg';
 
-The [Code Mortis App](https://github.com/code-mortis/code-mortis) v0.1.10 runs Mortis Engine 0.1.17 for AI analysis and its own Trivy integration for dependency, secret, and configuration checks. Reviews, findings, coverage, and model usage are saved on your instance. The AI provider you select receives eligible source and diffs during analysis.
-
-## In this section
-
-<DocDirectory section="app" />
-
-## Find work in the workspace
-
-Use the pull request inbox to search across repositories you can access. Its status strip shows pull requests that need a review, work that is running now, and repositories that need security attention. The **Repositories** page is a board with open pull requests, 30-day review and finding totals, and security grades. Open a repository’s **Overview** for its latest review, security snapshot, and activity calendar. The activity inbox lets you follow queued and running jobs while you work elsewhere.
+The [Code Mortis App](https://github.com/code-mortis/code-mortis) runs on your server and connects to GitHub through your own GitHub App. Your team sees every review, finding, and scan in one place. These guides describe App v0.1.10, which includes Mortis Engine 0.1.17.
 
 <DocCapture image={overview} alt="The Ledger repository overview showing two open review findings, three open security findings, and the latest scan grade." />
 
-Select a day in the activity calendar to see its review and scan counts.
+## What you can do
 
-<DocCapture image={activity} alt="The repository activity calendar showing five reviews and two security scans on the selected day." />
+| Task | Where in the App | Guide |
+| --- | --- | --- |
+| Review a pull request | **Pull requests** | [Pull request reviews](/docs/app/reviews/) |
+| Teach reviews your team's rules | **Custom rules** | [Custom rules and context](/docs/app/custom-rules/) |
+| Find vulnerabilities in the default branch | **Security** | [Repository security](/docs/app/security/) |
+| Ask a question about the code | **Repository chat** | [Repository chat](/docs/app/chat/) |
+| See which files depend on each other | **Code graph** | [Code graph](/docs/app/code-graph/) |
+| Measure findings and token use | **Analytics** | [Inbox and analytics](/docs/app/workspace/) |
+| Let your coding agent read findings | **Settings → MCP access** | [MCP and REST API](/docs/app/mcp-and-api/) |
 
-## Ask about a repository
+## Run your first review
 
-Open **Repository chat** to ask about a repository's code and saved findings. Each chat is private to you and reads code, findings, and the optional code graph at the commit it recorded. Start a chat from a pull request with **Ask about this PR** to focus on its changes, or focus a chat on a branch. Answers cite their sources, link to findings, and can include saved documents, charts, and diagrams, shown inline. An answer can suggest up to three follow-up questions. Open **All artifacts** to list the saved plans, files, charts, diagrams, and rules of a repository. Type `@` to insert an indexed file or an open pull request. Choose the model and reasoning effort for each message; the chat remembers your last choice in this browser. Chat can propose review rules, or a review, a scan, or a finding status change. Nothing runs until you confirm it, and only administrators can save rules. Administrators turn chat on and set its connection, model, and limits in **Repository settings → Chat**.
+1. [Install the App](/docs/app/deployment/) and sign in with GitHub.
+2. Connect a repository in **Settings → GitHub**.
+3. Add a model in **Settings → AI connections**.
+4. Open **Repository settings** and select that connection under **AI defaults**.
+5. Under **Pull request reviews**, turn on **Enable pull request reviews** and save.
+6. Open a pull request and choose **Review**.
 
-## Review analytics
+New repositories start with reviews off. After you turn reviews on, the App also reviews new commits automatically.
 
-Open **Analytics** for a repository to filter reviews, findings, reported token usage, and security results by date, or download the figures as CSV. Administrators manage workspace members in **Settings → Team**. GitHub installation access and repository permissions also determine which repositories each member can see and change.
+## Where your data goes
+
+Reviews, findings, chats, and token counts stay in the database on your server. During a review, scan, or chat, the App sends the code it needs to the AI provider you selected. API keys are encrypted, and the browser never receives them.
+
+## All guides
+
+<DocDirectory section="app" />
 
 <DocBookmarks guide="app" />
