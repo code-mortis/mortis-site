@@ -378,7 +378,20 @@ instructions = ap.instructions(options, context, snapshot, version=version)
 | `refutation(options, result, *, version)` | Returns a text to add for a second check, or `None`. |
 | `exact_repeat(context)` | Returns a result if the finding repeats an earlier one, or `None`. |
 | `review_rule(path, *, full_tree, prompt_version)` | Returns the built-in rule for a file. |
+| `status_on_recurrence(status)` | Returns the status of an earlier finding that a new review confirms again. A `resolved` finding becomes `open`. Other statuses stay. |
 
 When you continue a run, pass the version that you saved.
+
+To start a run with the same rules as `mortis review`, use `new_run`:
+
+```python
+from mortis_engine.review.run_policy import new_run
+
+options = new_run(review_sensitivity="balanced", second_pass=None, compares=False)
+```
+
+It returns the rule versions and the second pass of a new run. Set `compares=True` for an incremental or unchanged-tree review. It raises `ValueError` for a value that `mortis.toml` does not allow. Save the options with the run and pass them back when the run continues.
+
+To check a key or header value before you save it, call `mortis_engine.security.check_new_secret(value, name)`. It raises `ValueError` if the value has fewer than 8 characters. It accepts an empty value.
 
 To run the code graph parser in your own process, install `mortis-engine[graph]` and import `enrich` from `mortis_engine.code_graph.enrichment`.

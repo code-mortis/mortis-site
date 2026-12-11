@@ -75,6 +75,8 @@ Mortis blocks endpoints that are private or that do not use HTTPS. To allow one,
 
 If your local server needs no key, set the variable to a placeholder of at least 8 characters.
 
+Mortis removes every copy of a key or header value from source and reports, so each value needs at least 8 characters. Spaces at the ends do not count. A connection that has a shorter header value needs a longer one, or no header, the next time you save it.
+
 ### Send extra headers
 
 ```sh

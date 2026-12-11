@@ -5,7 +5,7 @@ description: Check a commit for vulnerable dependencies, unsafe configuration, s
 
 ## Before you start
 
-Install [Trivy 0.77.0](https://github.com/aquasecurity/trivy/releases/tag/v0.77.0) and add it to your `PATH`. Engine 0.1.18 accepts only this version.
+Install [Trivy 0.77.0](https://github.com/aquasecurity/trivy/releases/tag/v0.77.0) and add it to your `PATH`. Engine 0.1.19 accepts only this version.
 
 ```sh
 trivy --version
