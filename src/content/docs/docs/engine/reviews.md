@@ -43,7 +43,7 @@ Consequence: The customer does not receive a reminder.
 
 The last part of the output is a summary of the change. A finding can also include a replacement for the lines, in the [JSON report](/docs/engine/report-format/#finding).
 
-**Read the coverage before you trust a clean result.** `Coverage: 2/2 files fully reviewed` means that Mortis read every selected file. If a file failed, its name is in a line that starts with `Incomplete`.
+**Read the coverage before you trust a clean result.** `Coverage: 2 reviewed, 0 reused, of 2 files` means that Mortis read every selected file. If a file failed, its name is in a line that starts with `Incomplete`.
 
 | Exit code | Meaning |
 | --- | --- |
@@ -63,7 +63,7 @@ These files are always excluded:
 - Lockfiles, images, fonts, archives, and compiled files.
 - Dependencies, build output, caches, and minified or generated files.
 - Test fixtures and snapshots.
-- Files whose names suggest a secret, a credential, or a private key.
+- Files whose names suggest a secret, a credential, or a private key, such as `.npmrc`, `id_rsa`, and `prod.env`.
 - Instructions for agents, such as `AGENTS.md` and `CLAUDE.md`.
 
 A preview shows the reason for each excluded file:
@@ -84,11 +84,11 @@ To exclude more files, set [`exclusions`](/docs/engine/configuration/#choose-the
 | --- | --- |
 | Fewer findings | Set [`review_sensitivity = "low_noise"`](/docs/engine/configuration/#tune-the-review). Mortis tries to disprove each finding before it reports it. |
 | More findings | Add `--second-pass`. Mortis reads every file again. This uses more tokens. |
-| More findings at a lower cost | Add `--second-pass=candidates`. Mortis reads again only the files where it found something. |
+| A faster, cheaper review | Add `--second-pass=off`. By default, Mortis reads again the files where it found something. |
 | Deeper reasoning | Add `--effort high`. |
 | Findings about your conventions | [Add rules](/docs/engine/configuration/#add-rules). |
 
-Reviews also report low-severity issues, such as style, naming, and documentation problems.
+Reviews also report low-severity issues, such as style, naming, and documentation problems. `low_noise` leaves them out.
 
 ## Review subsequent commits
 
@@ -103,7 +103,7 @@ mortis review --base main --incremental --skip-unchanged
 
 ```text title="Output"
 Review completed  c972a96a1f77..b1d70ceecb27
-Coverage: 1/3 files fully reviewed. Excluded: 1. Findings: 0. Tokens: 4080.
+Coverage: 1 reviewed, 2 reused, of 3 files. Excluded: 1. Findings: 0. Tokens: 4080.
 Run: 6184c99736724efc9cbe46134172c966
 Comparison: incremental (compatible ancestor). Reused coverage: 2 files. Previous run: 073c7cc5fb4848e5940c63740d784f25.
 ```

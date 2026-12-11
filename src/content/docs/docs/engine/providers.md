@@ -102,6 +102,7 @@ Pass a JSON object with `--options`. It replaces all the saved options.
 | --- | --- |
 | `timeout_sec` | Stops a request after this time. From 5 to 900 seconds. The default is 300. |
 | `prompt_token_ceiling` | Limits the input of each request. From 4,096 to 2,000,000 tokens. |
+| `prompt_caching` | Asks Anthropic and Amazon Bedrock to cache the repeated part of each request. The default is `true`. Set it to `false` if your endpoint or model rejects the cache fields. |
 | `retry_codes` | The HTTP codes from 400 to 499 to retry. The default is 429. |
 | `extra_body` | Extra request fields, such as `{"reasoning":{"effort":"medium"}}`. |
 | `auth_header` | The name of the header that carries the key. |

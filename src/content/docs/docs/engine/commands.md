@@ -41,12 +41,13 @@ mortis review [--base REF | --staged | --all] [--head REF] [options]
 | `--staged` | Reviews the staged changes. |
 | `--all` | Reviews every file in a commit. |
 | `--head REF` | The branch, tag, or commit to review. Use it with `--base` or `--all`. The default is `HEAD`. |
-| `--preview` | Lists the files without a review. |
+| `--preview` | Lists the files without a review. Of the limits, it accepts only `--max-files`. |
 | `--prompt-token-ceiling N` | With `--preview`, plans for a model with this input limit. |
 | `--incremental`, `--no-incremental` | Reviews only the files that changed since the last review. Needs `--base`. |
 | `--skip-unchanged`, `--no-skip-unchanged` | Skips the review if the files are identical. Needs `--base`. |
 | `--second-pass` | Reads every file again. |
-| `--second-pass=candidates` | Reads again only the files with a possible finding. |
+| `--second-pass=candidates` | Reads again only the files with a possible finding. This is the default, except with `--incremental` or `--skip-unchanged`. |
+| `--second-pass=off` | Reads each file once. |
 | `--graph` | Adds context from the code graph. |
 | `--graph-max-files N`, `--graph-max-file-bytes N`, `--graph-max-source-bytes N` | Changes the limits of the code graph. Needs `--graph`. |
 | `--output FILE` | Saves the report as `.md`, `.markdown`, or `.json`. You can repeat it. |

@@ -57,7 +57,7 @@ mortis review --progress
 
 ```text title="Output"
 Review completed  c972a96a1f77..a7bedd7da8ea
-Coverage: 2/2 files fully reviewed. Excluded: 1. Findings: 1. Tokens: 6120.
+Coverage: 2 reviewed, 0 reused, of 2 files. Excluded: 1. Findings: 1. Tokens: 6120.
 Run: c679226ef59540c0ba95ac19c2e43572
 
 [high] src/billing/reminders.py:6-6

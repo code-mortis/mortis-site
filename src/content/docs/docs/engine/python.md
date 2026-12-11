@@ -199,7 +199,7 @@ scan = run(".", kind="scan", connection=connection, get_credentials=get_credenti
 print(scan["grade"], scan["problems"])
 ```
 
-A scan needs [Trivy 0.76.2](/docs/engine/scans/#before-you-start). `grade` is `None` if the scan is not complete.
+A scan needs [Trivy 0.77.0](/docs/engine/scans/#before-you-start). `grade` is `None` if the scan is not complete.
 
 | `kind` | What it does | Needs |
 | --- | --- | --- |

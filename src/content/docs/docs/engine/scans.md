@@ -5,7 +5,7 @@ description: Check a commit for vulnerable dependencies, unsafe configuration, s
 
 ## Before you start
 
-Install [Trivy 0.76.2](https://github.com/aquasecurity/trivy/releases/tag/v0.76.2) and add it to your `PATH`. Engine 0.1.17 accepts only this version.
+Install [Trivy 0.77.0](https://github.com/aquasecurity/trivy/releases/tag/v0.77.0) and add it to your `PATH`. Engine 0.1.18 accepts only this version.
 
 ```sh
 trivy --version
@@ -53,13 +53,10 @@ A scan has a grade only if it is **complete**. A partial scan shows `Grade: unav
 | Dependency inventory is unavailable | Add a lockfile to the directory of the manifest, then scan again. |
 | A file could not be analyzed | Scan again, or raise the token budget. |
 | Trivy reported a warning | Run Trivy by itself to see the cause. |
+| Two paths differ only by letter case | Rename one of the files. Mortis scans neither of them. |
 | The scan stopped | [Resume it](/docs/engine/saved-runs/#resume-a-run). |
 
 These manifests need a lockfile in the same directory: `package.json`, `pyproject.toml`, `Cargo.toml`, `composer.json`, and `Gemfile`.
-
-:::caution[Go repositories]
-In Engine 0.1.17, a scan fails in a repository that contains a Go module. The next release corrects this.
-:::
 
 ## Close a finding
 

@@ -46,7 +46,7 @@ A flag changes a setting for one run. For example, `--effort high` replaces `eff
 | --- | --- | --- |
 | `effort` | `"medium"` | How much the model reasons: `"low"`, `"medium"`, or `"high"`. |
 | `review_sensitivity` | `"balanced"` | `"low_noise"` reports fewer findings. `"broad"` reports more. |
-| `second_pass` | `false` | `true` reads every file twice. `"candidates"` reads twice only the files with a possible finding. |
+| `second_pass` | `"candidates"` | `"candidates"` reads twice only the files with a possible finding. `true` reads every file twice. `false` reads each file once. |
 | `auto_resolve` | `false` | Closes earlier findings when a later review confirms the fix. |
 | `model` | — | Uses a different model from the connection. |
 | `language` | `"English"` | The language of the findings. |
@@ -54,7 +54,9 @@ A flag changes a setting for one run. For example, `--effort high` replaces `eff
 | `summary_diagram_enabled` | `false` | Adds a diagram to the summary. |
 | `ai_fix_prompts_enabled` | `false` | Adds a prompt that you can give to a coding agent. |
 
-With `"low_noise"`, each finding gets a second check. This uses more tokens.
+With `"low_noise"`, each finding gets a second check. This uses more tokens. Mortis also leaves out low-severity issues such as style.
+
+The second pass about doubles the tokens and the time of a review. With `incremental` or `skip_unchanged`, it is off unless you set `second_pass`.
 
 ### Describe your project
 

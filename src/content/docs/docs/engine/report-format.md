@@ -76,7 +76,7 @@ Some fields appear only when you use a feature:
 | --- | --- |
 | `comparison` | `incremental` or `skip_unchanged` is on. It contains the `strategy`, the `reason`, and the `baseline_run_id`. |
 | `affected_callers` | You [deleted or renamed a file](/docs/engine/reviews/#review-callers-of-deleted-or-renamed-files). It contains `triggers`, `sites`, and `limits_reached`. |
-| `second_pass` | `second_pass` is on. It contains `status`, `units`, and `added_candidates`. |
+| `second_pass` | `second_pass` is on, as it is by default. It contains `status`, `units`, and `added_candidates`. |
 | `code_graph` | `graph` is on. It contains the `status` and, if it failed, the `reason`. |
 | `verification` | `auto_resolve` is on. It contains the [verification](#verification) of earlier findings. |
 | `fix_prompts` | `ai_fix_prompts_enabled` is on. It contains text for a coding agent. |
