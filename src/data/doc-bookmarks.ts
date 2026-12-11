@@ -21,7 +21,8 @@ export const oldGuides = {
     topics: {
       '/docs/action/setup/': ['set-up-pull-request-reviews'],
       '/docs/action/pull-requests/': ['review-and-discuss-a-pull-request', 'enable-incremental-pr-reviews'],
-      '/docs/action/ci/': ['compare-branches-or-scan-a-revision', 'scan-mode-in-v020', 'read-reports'],
+      '/docs/action/ci/': ['compare-branches-or-scan-a-revision', 'read-reports'],
+      '/docs/action/troubleshooting/': ['scan-mode-in-v020'],
     },
   },
   'app': {

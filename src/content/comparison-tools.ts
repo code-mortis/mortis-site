@@ -13,7 +13,7 @@ const mortis = {
   rules: fact('Set rules for one path or the full repository.', 'App rules', '/docs/app/custom-rules/#add-a-rule'),
   pull: fact('A summary and findings on the line.', 'Action output', '/docs/action/pull-requests/#review-and-discuss-a-pull-request'),
   edits: fact('Get validated fixes as suggested changes.', 'Action output', '/docs/action/pull-requests/#review-and-discuss-a-pull-request'),
-  ask: fact('Ask about the diff with /mortis ask.', 'Action commands', '/docs/action/pull-requests/#review-and-discuss-a-pull-request'),
+  ask: fact('Ask about the diff with /mortis ask.', 'Action commands', '/docs/action/pull-requests/#use-commands'),
   verify: fact('Check a finding on a later commit.', 'Saved runs', '/docs/engine/saved-runs/#check-a-fix'),
   agent: fact('Read saved findings over MCP.', 'App permissions', '/docs/app/mcp-and-api/#connect-your-coding-agent'),
   indexedAgent: fact('Read indexed code over MCP.', 'App permissions', '/docs/app/mcp-and-api/#connect-your-coding-agent'),

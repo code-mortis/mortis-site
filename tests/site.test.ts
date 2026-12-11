@@ -110,7 +110,7 @@ test("guide bookmarks resolve to the headings in the reorganized docs", () => {
       assert.ok(read(`dist${path}index.html`).includes(`id="${heading}"`), path + "#" + heading);
     }
   }
-  assert.match(read("dist/docs/action/ci/index.html"), /Trivy 0\.76\.0[\s\S]+?0\.76\.2/);
+  assert.match(read("dist/docs/action/troubleshooting/index.html"), /Trivy 0\.76\.0[\s\S]+?0\.76\.2/);
 });
 
 test("every internal link opens a published page and an existing heading", () => {

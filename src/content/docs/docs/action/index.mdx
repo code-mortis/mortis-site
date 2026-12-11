@@ -1,16 +1,39 @@
 ---
 title: Mortis Action
-description: Publish review feedback in GitHub and run branch comparisons in CI using your provider connection.
+description: Review pull requests, compare branches, and scan your repository in GitHub Actions.
 ---
 
 import DocDirectory from '../../../../components/DocDirectory.astro';
 
-[Mortis Review and Scan](https://github.com/marketplace/actions/mortis-review-and-scan) runs Mortis Engine in GitHub Actions. Use it for automatic PR reviews, manual review commands, branch comparisons, or [security scans](/docs/action/ci/#compare-branches-or-scan-a-revision). [Mortis Action v0.2.10](https://github.com/code-mortis/mortis-action/releases/tag/v0.2.10) installs Mortis Engine 0.1.17 on a Linux runner and Trivy 0.76.2 for scans. Reviews and scans redact GitHub App installation tokens from diffs and findings. Scans check dependency coverage for each supported manifest. The Engine sends eligible source and diffs to your configured AI provider.
+[Mortis Review and Scan](https://github.com/marketplace/actions/mortis-review-and-scan) runs [Mortis Engine](/docs/engine/) in GitHub Actions. It reviews each pull request and posts what it finds as comments. It needs no server. These guides describe Action v0.2.10, which includes Engine 0.1.17.
 
-Since v0.2.6, reviews and scans include files that earlier releases excluded, such as `src/api.key.ts` and `.github/actions/code-review/action.yml`. Since v0.2.7, reviews also report likely defects on unchanged lines that the PR makes reachable, and `review_sensitivity = "low_noise"` re-checks each confirmed finding. Since v0.2.9, reviews include test files, and `second_pass` under `[review]` in `mortis.toml` turns on the optional second pass. To leave out tests, add their patterns to [`exclusions`](/docs/engine/configuration/). Since v0.2.10, reviews also report [low-severity issues](/docs/engine/reviews/#run-a-review) in the changed code, such as style, naming, and documentation problems. Expect more findings and higher token use. [Engine 0.1.17](https://pypi.org/project/mortis-engine/0.1.17/) · [Incremental reviews](/docs/action/pull-requests/#enable-incremental-pr-reviews)
+## What you can do
 
-<span id="runner-load-failure-in-v023-v028"></span>Action v0.2.3 through v0.2.8 fail before any step runs on current GitHub-hosted runners, with `Unrecognized function: 'cancelled'` in `action.yml`. Upgrade to v0.2.9 or later.
+| Task | How | Guide |
+| --- | --- | --- |
+| Review each pull request | Automatic | [Set up reviews](/docs/action/setup/) |
+| Ask about a pull request | Comment `/mortis ask` | [Pull request reviews](/docs/action/pull-requests/#use-commands) |
+| Write a pull request description | Comment `/mortis describe` | [Pull request reviews](/docs/action/pull-requests/#use-commands) |
+| Check if a pull request does what its issue asks | Turn on an input | [Pull request reviews](/docs/action/pull-requests/#check-linked-issues) |
+| Block a merge | Turn on an input | [Block merges](/docs/action/merge-checks/) |
+| Scan for vulnerabilities each week | A scheduled workflow | [Branch reviews and scans](/docs/action/ci/) |
 
-## In this section
+## Where your data goes
+
+The Action runs on a GitHub runner. It sends the code that a review needs to the AI provider you select. Comments go to the pull request, and reports stay on the runner unless you [keep them](/docs/action/ci/#keep-the-reports).
+
+Your code is read, but never executed.
+
+## Action or App?
+
+| | Action | [App](/docs/app/) |
+| --- | --- | --- |
+| Runs on | GitHub Actions | Your server |
+| Setup | One workflow file for each repository | One server for all repositories |
+| Results | Comments and reports | Comments, and a workspace for your team |
+
+## All guides
 
 <DocDirectory section="action" />
+
+<span id="runner-load-failure-in-v023-v028"></span>Do you use v0.2.8 or earlier? [Some releases do not start](/docs/action/troubleshooting/#older-releases).

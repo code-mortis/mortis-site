@@ -104,8 +104,8 @@ main h1 em { color: var(--sl-color-accent); font-style: normal; }
 .sl-markdown-content th { color: var(--sl-color-gray-1); }
 .sl-markdown-content :is(th,td) { font-size: .93rem; vertical-align: top; }
 .sl-markdown-content :not(pre) > code { overflow-wrap: anywhere; }
-/* Keep names whole in the first column. A wide table scrolls. */
-.sl-markdown-content td:first-child code { overflow-wrap: normal; }
+/* Keep names whole, except in the last column. A wide table scrolls. */
+.sl-markdown-content td:not(:last-child) code { overflow-wrap: normal; }
 .sl-markdown-content > :first-child { margin-top: 0; }
 .product-directory > section {
   display: grid; grid-template-columns: minmax(10rem, .65fr) minmax(0, 1.35fr);
