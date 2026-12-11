@@ -34,7 +34,7 @@ const questions = [
   <ol class="mcp-steps">
     <li><div class="mcp-picture" aria-hidden="true"><span class="toggle"><i></i></span></div><h3>Turn on MCP.</h3><p>Choose the tool groups your agent needs.</p></li>
     <li><div class="mcp-picture"><code>https://your-host/mcp</code></div><h3>Add one URL.</h3><p>Paste it into your coding agent.</p></li>
-    <li><div class="mcp-picture" aria-hidden="true"><span class="done"><svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="#202128" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5l4 4 8-9" /></svg></span></div><h3>Sign in.</h3><p>Pick the repositories it can read.</p></li>
+    <li><div class="mcp-picture" aria-hidden="true"><span class="done"><svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="#ff7545" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5l4 4 8-9" /></svg></span></div><h3>Sign in.</h3><p>Pick the repositories it can read.</p></li>
   </ol>
   <div class="pill-actions"><a class="pill-primary" href="/docs/app/mcp-and-api/#connect-your-coding-agent">Connect your agent</a><a class="pill-secondary" href="/docs/app/mcp-and-api/#tool-groups-and-permissions">See the tool groups</a></div>
 </div></section>}
@@ -63,8 +63,8 @@ const questions = [
   .mcp-steps :is(.toggle, code, .done) { display: flex; align-items: center; height: 50px; border-radius: 25px; }
   .toggle { justify-content: flex-end; width: 92px; padding: 6px; background: #26272d; }
   .toggle i { width: 38px; height: 38px; border-radius: 50%; background: #ff7545; }
-  .mcp-steps code { padding: 0 24px; border: 1px solid #e6e3df; background: #fff; color: #202128; font: 15px var(--mono); white-space: nowrap; }
-  .done { justify-content: center; width: 50px; border: 1px solid #e6e3df; background: #fff; }
+  .mcp-steps code { padding: 0 24px; background: #26272d; color: #f4f1ee; font: 15px var(--mono); white-space: nowrap; }
+  .done { justify-content: center; width: 50px; background: #26272d; }
   .mcp-steps li h3 { font-size: 28px; line-height: 1.04; letter-spacing: -.045em; }
   .mcp-steps p { margin-top: 8px; font-size: 17px; color: var(--soft); }
   @media (max-width: 900px) {
