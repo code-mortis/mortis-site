@@ -4,21 +4,21 @@ function fact(text: string, label: string, href: string) {
 }
 
 const mortis = {
-  preview: fact('Preview the files, then review them.', 'Engine preview', '/docs/engine/python/#preview-a-review'),
-  revisions: fact('Review staged changes or two Git refs.', 'Engine scopes', '/docs/engine/python/#preview-a-review'),
+  preview: fact('Preview the files, then review them.', 'Engine preview', '/docs/engine/cli/#install-and-preview'),
+  revisions: fact('Review staged changes or two Git refs.', 'Engine scopes', '/docs/engine/reviews/#run-a-review'),
   models: fact('Use the provider you configure.', 'Model connections', '/docs/app/deployment/#choose-a-provider'),
   hosting: fact('Run a CLI, an Action or your own App.', 'Setup guides', '/docs/'),
-  coverage: fact('Read what the review covered.', 'Review results', '/docs/engine/python/#interpret-the-result'),
+  coverage: fact('Read what the review covered.', 'Review results', '/docs/engine/reviews/#read-the-evidence'),
   graph: fact('Follow imports at one commit.', 'App code graph', '/docs/app/code-graph/#explore-a-code-graph'),
   rules: fact('Set rules for one path or the full repository.', 'App rules', '/docs/app/custom-rules/#add-a-rule'),
   pull: fact('A summary and findings on the line.', 'Action output', '/docs/action/pull-requests/#review-and-discuss-a-pull-request'),
   edits: fact('Get validated fixes as suggested changes.', 'Action output', '/docs/action/pull-requests/#review-and-discuss-a-pull-request'),
   ask: fact('Ask about the diff with /mortis ask.', 'Action commands', '/docs/action/pull-requests/#review-and-discuss-a-pull-request'),
-  verify: fact('Check a finding on a later commit.', 'Saved runs', '/docs/engine/saved-runs/#revisit-a-saved-run'),
+  verify: fact('Check a finding on a later commit.', 'Saved runs', '/docs/engine/saved-runs/#check-a-fix'),
   agent: fact('Read saved findings over MCP.', 'App permissions', '/docs/app/mcp-and-api/#connect-your-coding-agent'),
   indexedAgent: fact('Read indexed code over MCP.', 'App permissions', '/docs/app/mcp-and-api/#connect-your-coding-agent'),
   scan: fact('Scan one commit, with Trivy checks.', 'App scans', '/docs/app/security/#scan-a-repository'),
-  export: fact('Export Markdown or versioned JSON.', 'Saved reports', '/docs/engine/saved-runs/#revisit-a-saved-run'),
+  export: fact('Export Markdown or versioned JSON.', 'Saved reports', '/docs/engine/saved-runs/#use-reports-in-scripts'),
 };
 
 type Fact = ReturnType<typeof fact>;

@@ -1,12 +1,42 @@
 ---
 title: Mortis Engine
-description: Review a Git checkout from the command line or embed the same planner and review operations in Python.
+description: Review Git changes and scan a repository from your terminal, or call the same engine from Python.
 ---
 
 import DocDirectory from '../../../../components/DocDirectory.astro';
 
-Start with a [local scope preview](/docs/engine/cli/#install-and-preview) to see which files Mortis would review. A preview needs no provider credentials. For analysis, the Engine sends eligible source and diffs to your selected connection and keeps the result in local history.
+[Mortis Engine](https://github.com/code-mortis/mortis-engine) is a command-line tool and a Python library. It reads a local Git repository, sends the code that it needs to your AI provider, and checks every finding against the source. It needs no server and no GitHub account. These guides describe Engine 0.1.17.
 
-## In this section
+```sh title="Terminal"
+uv tool install mortis-engine
+mortis connect work
+mortis review
+```
+
+## What you can do
+
+| Task | Command | Guide |
+| --- | --- | --- |
+| See which files a review would read | `mortis review --preview` | [Get started](/docs/engine/cli/#install-and-preview) |
+| Review your local changes or a branch | `mortis review` | [Review changes](/docs/engine/reviews/) |
+| Ask a question about a branch | `mortis ask` | [Ask about a branch](/docs/engine/reviews/#ask-about-or-describe-a-branch-comparison) |
+| Draft a pull request description | `mortis describe` | [Describe a branch](/docs/engine/reviews/#ask-about-or-describe-a-branch-comparison) |
+| Find vulnerabilities in a commit | `mortis scan` | [Security scans](/docs/engine/scans/) |
+| Check if a fix works | `mortis verify` | [Saved runs and findings](/docs/engine/saved-runs/) |
+| Do all of this from your own program | `import mortis_engine` | [Python library](/docs/engine/python/) |
+
+## How a review works
+
+1. **Snapshot.** Mortis records the exact state of your files. It does not change your Git index or branches.
+2. **Plan.** It selects the files to review and groups them into batches.
+3. **Analysis.** Your model reads each batch and proposes possible problems. It can ask for more source files.
+4. **Assessment.** A second step checks each possible problem against the source. Only confirmed problems become findings.
+5. **Report.** You get the findings, a summary, and a list of what was reviewed. The run stays in local history.
+
+## Where your data goes
+
+The code that a review or scan needs goes to the AI provider you select. Reports and history stay on your machine, in `~/.local/state/mortis`. They can contain source code. A preview sends nothing.
+
+## All guides
 
 <DocDirectory section="engine" />

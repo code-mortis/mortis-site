@@ -1,46 +1,177 @@
 ---
 title: Repository configuration
-description: Set review and scan policy in mortis.toml and override limits for an individual run.
+description: Commit a mortis.toml file to set the rules, limits, and files for reviews and scans.
 ---
 
 ## Configure the repository
 
-Commit a `mortis.toml` at the root of the repository to share defaults. A branch comparison reads settings from the base commit. Staged and working-tree reviews use settings committed at `HEAD`.
+Add a file named `mortis.toml` to the root of your repository and commit it. All settings are optional.
 
-```toml
+```toml title="mortis.toml"
 [review]
 effort = "medium"
+review_sensitivity = "balanced"
+exclusions = "examples/**, docs/archive/**"
 max_files = 40
-concurrency = 2
+
+[[review.rules.rules]]
+path = "src/billing/**"
+rule = "Store and calculate money with Decimal. Report any float used for an amount."
+merge_system_rule = true
 
 [scan]
 effort = "high"
-concurrency = 4
 ```
 
-Check the effective review settings for a branch comparison with `mortis config show --base main`. Override one run with flags such as `--effort high`, `--max-files 80`, or `--concurrency 4`. Concurrency accepts 1–8. See `mortis review --help` for timeout and token budgets, including per-response and assessment limits.
+**Mortis reads the committed file, not your local copy.** This is a security measure: a branch cannot change the rules of its own review.
 
-The `[scan]` table also accepts `model`, `language`, `exclusions`, `timeout_seconds`, `token_budget`, `max_output_tokens`, `assessment_token_budget`, and `verification_token_budget`. Without its own `max_output_tokens`, a scan uses the `[review]` value.
+| When you run | Mortis reads `mortis.toml` from |
+| --- | --- |
+| `mortis review` or `mortis review --staged` | Your last commit |
+| `mortis review --base main` | `main` |
+| `mortis review --all` | The commit you review |
+| `mortis scan` | The commit you scan |
 
-Set `review_sensitivity` under `[review]` to `low_noise`, `balanced` (the default), or `broad`. Since Engine 0.1.12, `low_noise` gives each confirmed candidate a second assessment that tries to refute it, and reports only the findings that survive. This uses more assessment requests, so raise a tight `assessment_token_budget`. Since Engine 0.1.17, reviews at every sensitivity also report [low-severity issues](/docs/engine/reviews/#run-a-review) in the changed code.
+To see the settings that Mortis uses:
 
-Eligible analysis, assessment, and AI fix checks start as slots open. Related candidates are assessed in order, and verification returns verdicts in report order. Requests release their execution slot while waiting to retry or for tokens to become available. Waiting still counts toward the run deadline. Mortis processes that share the same local state directory also share a limit of eight active model requests per connection, across repositories. This does not coordinate provider rate limits or other machines.
+```sh
+mortis config show --base main
+```
 
-A discovery result that cannot be parsed gets one repair request when its token usage is known. With unknown usage, the batch fails without a retry. Since Engine 0.1.17, a result that cannot be parsed or fails validation also gets this repair after the model has used every source round.
+A flag changes a setting for one run. For example, `--effort high` replaces `effort`.
 
-`--max-output-tokens 0` lets the provider determine the output allowance when the total token budget is unlimited. OpenAI and Bedrock use their service defaults, and Anthropic Messages looks up the selected model's capacity. With a finite token budget, Mortis derives the cap from the remaining budget. Use a positive limit within the model's capacity to fit multiple requests in a finite budget, or when the provider rejects the derived cap or cannot report its capacity.
+## Tune the review
 
-Since Engine 0.1.14, Anthropic and Bedrock Claude connections work with structured reviews, assessments, verification, and scans. Claude structured outputs do not accept limits such as `minimum`, `maximum`, and `maxItems`, so Mortis moves these limits into the field descriptions and still checks each response against the full schema. When Anthropic reports that a response schema is too large to compile, Mortis sends the request once more without the schema constraint, with the schema in the instructions. That rejection occurs before generation and uses no tokens. Since Engine 0.1.15, Mortis also accepts an unconstrained answer that has text before its JSON object, and still checks the object against the full schema. Unconstrained output can fail the schema check more often, mostly on small models. Known schema rejections fail with the error code `schema_too_large` or `schema_unsupported`. They are never retried, even when `retry_codes` includes 400.
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `effort` | `"medium"` | How much the model reasons: `"low"`, `"medium"`, or `"high"`. |
+| `review_sensitivity` | `"balanced"` | `"low_noise"` reports fewer findings. `"broad"` reports more. |
+| `second_pass` | `false` | `true` reads every file twice. `"candidates"` reads twice only the files with a possible finding. |
+| `auto_resolve` | `false` | Closes earlier findings when a later review confirms the fix. |
+| `model` | — | Uses a different model from the connection. |
+| `language` | `"English"` | The language of the findings. |
+| `background` | — | A description of your project, for the model. |
+| `summary_diagram_enabled` | `false` | Adds a diagram to the summary. |
+| `ai_fix_prompts_enabled` | `false` | Adds a prompt that you can give to a coding agent. |
 
-To generate repository background, run `mortis background --ref HEAD` with your AI connection, read the proposal, and save the context you want under `[review].background`. Other `[review]` keys:
+With `"low_noise"`, each finding gets a second check. This uses more tokens.
 
-- `language`: the language of the model output (default `"English"`).
-- `[[review.rules.rules]]`: path-specific rules, each with `path`, `rule`, and optional `merge_system_rule`.
-- `exclusions`: extra path patterns to leave out, separated by commas or new lines (at most 4,000 characters). Patterns cannot start with `!`. To leave out test files, which reviews include since Engine 0.1.16, add patterns such as `tests/**, **/test_*.py, **/*.test.ts`. Excluded tests are also not read as supporting evidence.
-- `summary_diagram_enabled`: add a structured diagram to the summary.
-- `ai_fix_prompts_enabled`: include repair prompts for open findings.
-- `auto_resolve`: later reviews of the same scope check earlier open findings against both revisions. A verified fix updates the current local status.
-- `second_pass`: turn on the experimental [second pass](/docs/engine/reviews/#read-the-evidence) by default. Use `true` for every unit, or `"candidates"` for units whose first pass proposed a candidate.
-- `model`: override the model of the selected connection.
+### Describe your project
 
-[Repository settings and examples](https://github.com/code-mortis/mortis-engine/tree/v0.1.16#configure-a-branch-review)
+Mortis can write a first description:
+
+```sh
+mortis background
+```
+
+Read the text, correct it, and save it in `background`:
+
+```toml
+[review]
+background = """
+Ledger sends invoices and payment reminders.
+All amounts use Decimal. All dates are in UTC.
+"""
+```
+
+## Add rules
+
+A rule is an instruction for the files that match a path.
+
+```toml
+[[review.rules.rules]]
+path = "**/*.py"
+rule = "Check that exceptions preserve committed data."
+merge_system_rule = true
+```
+
+| Field | What it does |
+| --- | --- |
+| `path` | The files. Use a path or a glob pattern. |
+| `rule` | The instruction, or the path of a committed `.md` or `.txt` file. |
+| `merge_system_rule` | `true` adds your rule to the built-in rule. `false` replaces the built-in rule. |
+
+Write one requirement that a reviewer can check in the code.
+
+**Each file uses only the first rule that matches it.** Put rules for specific paths before rules for `**/*`.
+
+## Choose the files
+
+```toml
+[review]
+exclusions = """
+tests/**
+**/test_*.py
+**/*.test.ts
+"""
+```
+
+Separate the patterns with commas or new lines. A pattern cannot start with `!`. Mortis does not read excluded files for any reason, so an excluded test cannot support a finding.
+
+To review a file type that Mortis does not know, include it:
+
+```toml
+[review.rules]
+include = ["**/*.mycode"]
+exclude = ["src/legacy/**"]
+```
+
+Some files are [always excluded](/docs/engine/reviews/#which-files-are-reviewed).
+
+## Review only what is new
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `incremental` | `false` | Reviews only the files that changed since the last complete review of the branch. |
+| `skip_unchanged` | `false` | Skips the review if the files are identical. |
+
+These settings apply to reviews with `--base`. See [Review subsequent commits](/docs/engine/reviews/#review-subsequent-commits).
+
+## Set limits
+
+There are no token, time, or file limits by default. The concurrency and the length of each answer are limited.
+
+| Setting | Values | What it limits |
+| --- | --- | --- |
+| `max_files` | 1 or more | The number of files. A larger review is skipped. |
+| `concurrency` | 1–8, default 2 | Requests at the same time. |
+| `timeout_seconds` | 60–3,600 | The total time. |
+| `max_output_tokens` | 0–1,000,000, default 16,384 | The length of one answer, with its reasoning. |
+| `token_budget` | 1,000–5,000,000 | The tokens for analysis. |
+| `assessment_token_budget` | 1,000–5,000,000 | The tokens to check possible findings. |
+| `verification_token_budget` | 1,000–5,000,000 | The tokens to check fixes. |
+| `summary_token_budget` | 1,000–5,000,000 | The tokens for the summary. |
+| `summary_timeout_seconds` | 60–3,600 | The time for the summary. |
+
+Use `0` for no limit. Each stage has its own budget.
+
+For `max_output_tokens`, `0` lets the provider decide. If you also set a token budget, set a positive `max_output_tokens`. Otherwise, one request can reserve the full budget and the others must wait.
+
+### Limit the code graph
+
+```toml
+[review.code_graph_limits]
+max_files = 2000
+max_file_bytes = 1048576
+max_source_bytes = 16777216
+```
+
+| Setting | Default | Maximum |
+| --- | --- | --- |
+| `max_files` | 1,000 | 5,000 |
+| `max_file_bytes` | 1 MiB | 4 MiB |
+| `max_source_bytes` | 8 MiB | 32 MiB |
+
+## Configure scans
+
+The `[scan]` table accepts these settings:
+
+| Setting | Default |
+| --- | --- |
+| `effort` | `"high"` |
+| `concurrency` | 4 |
+| `timeout_seconds` | No limit. Set a value from 1 to 3,600. |
+| `token_budget`, `assessment_token_budget`, `verification_token_budget` | No limit |
+| `model`, `language`, `exclusions`, `max_output_tokens` | The value from `[review]` |
+
+A scan budget covers all the stages of the scan.

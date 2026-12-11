@@ -1,20 +1,95 @@
 ---
 title: Security scans
-description: Scan a committed revision and read the grade alongside coverage, findings, and unresolved problems.
+description: Check a commit for vulnerable dependencies, unsafe configuration, secrets, and insecure code.
 ---
+
+## Before you start
+
+Install [Trivy 0.76.2](https://github.com/aquasecurity/trivy/releases/tag/v0.76.2) and add it to your `PATH`. Engine 0.1.17 accepts only this version.
+
+```sh
+trivy --version
+```
+
+You also need a [connection to an AI provider](/docs/engine/providers/).
 
 ## Scan a committed revision
 
-Install Trivy 0.76.2 on `PATH` before running a security scan. Mortis uses Trivy to check dependencies, configuration and secrets, and the selected model to analyze source and assess findings. Trivy refreshes its advisory database before the checks, and this request does not include repository source. For a supported npm CVE without a known fixed version, verification can look up the CVE ID in GitHub's public advisory database.
-
 ```sh
-mortis scan --ref HEAD --connection work --progress
+mortis scan --progress
 ```
 
-The report includes findings, coverage, and a grade when available. If required supporting evidence is unavailable, Mortis keeps validated results and reports a partial scan without a grade. Inspect the reported problems and completed-file count before interpreting the findings.
+This scans the current commit. Changes that you did not commit are not included. To scan a different branch, tag, or commit, add `--ref`:
 
-Starting with Engine 0.1.9, each supported manifest needs dependency inventory for its directory and ecosystem. A Python lockfile such as `pylock.ci.toml` can cover `pyproject.toml` in the same directory. If Trivy omits the packages for an empty npm project, Mortis can verify a matching `package.json` and root-only `package-lock.json` (lockfile version 2 or 3). Check `problems` for the path of any manifest that lacks coverage.
+```sh
+mortis scan --ref v1.4.0 --connection work
+```
 
-New scans send the assigned file and relevant Trivy checks to the model. The model can request supporting source. If it reaches its output limit and reports token usage, Mortis can request one shorter response for that task within the same budget. Validated findings still go to assessment if a later source request fails.
+| What the scan checks | How |
+| --- | --- |
+| Dependencies with known vulnerabilities | Trivy |
+| Unsafe configuration, such as Dockerfiles | Trivy |
+| Secrets in the code | Trivy |
+| Insecure code | Your AI model |
 
-After rotating or revoking a credential, pass `--acknowledge-rotation FINDING_ID` on the next scan of the same scope. Use the finding ID from the original scan so Mortis can check removal. Accepted risks still count toward the security rating. Marking a false positive excludes it from future ratings.
+Trivy runs on your machine and downloads its vulnerability database first. It does not upload your code. Your AI provider receives the source files that it analyzes.
+
+## Read the grade
+
+The grade comes from the most serious open finding.
+
+| Grade | Most serious open finding |
+| --- | --- |
+| A | None |
+| B | Low |
+| C | Medium |
+| D | High |
+| F | Critical |
+
+A scan has a grade only if it is **complete**. A partial scan shows `Grade: unavailable`, even when it has no findings. Read the problems at the end of the report to see what is missing.
+
+| Problem | What to do |
+| --- | --- |
+| Dependency inventory is unavailable | Add a lockfile to the directory of the manifest, then scan again. |
+| A file could not be analyzed | Scan again, or raise the token budget. |
+| Trivy reported a warning | Run Trivy by itself to see the cause. |
+| The scan stopped | [Resume it](/docs/engine/saved-runs/#resume-a-run). |
+
+These manifests need a lockfile in the same directory: `package.json`, `pyproject.toml`, `Cargo.toml`, `composer.json`, and `Gemfile`.
+
+:::caution[Go repositories]
+In Engine 0.1.17, a scan fails in a repository that contains a Go module. The next release corrects this.
+:::
+
+## Close a finding
+
+Commit your fix, then scan again. Mortis checks each earlier finding against the new code. It closes a finding only when the evidence shows the fix and the scan is complete. A finding that does not appear in a later scan stays open.
+
+If a finding is wrong, or you accept the risk, [record a decision](/docs/engine/saved-runs/#decide-about-a-finding):
+
+| Decision | Effect on the grade |
+| --- | --- |
+| `false_positive` | The finding does not count. |
+| `accepted_risk` | The finding still counts. |
+
+### Close a leaked secret
+
+It is not sufficient to delete a secret from the code, because it stays in the Git history.
+
+1. Rotate or revoke the secret at its provider.
+2. Remove it from the code and commit.
+3. Scan again with the ID of the finding:
+
+   ```sh
+   mortis scan --acknowledge-rotation FINDING_ID
+   ```
+
+## Use a scan in CI
+
+```sh
+mortis scan --format json --output reports/scan.json
+```
+
+The exit code is `0` for a complete scan, `2` for a partial scan, and `1` for a failure. **Findings do not change the exit code.** To stop a build because of findings, read `grade` in the [JSON report](/docs/engine/report-format/#scan-report).
+
+On GitHub, the [Mortis Action](/docs/action/ci/) installs Trivy and runs the scan for you.

@@ -1,46 +1,121 @@
 ---
-title: Reports and saved runs
-description: Export a report, verify a fix at a later revision, or resume work from local history.
+title: Saved runs and findings
+description: Find an earlier run, export its report, check a fix, and record decisions about findings.
 ---
+
+## Revisit a saved run
+
+Every run stays in the history of your machine. List the runs of the current repository:
+
+```sh
+mortis runs
+```
+
+```text title="Output"
+c679226ef59540c0ba95ac19c2e43572  review  worktree refs/heads/main  finished
+002e9155a4514c0d838f1457e2c98b59  review  refs/heads/main...refs/heads/fix/reminders  finished
+```
+
+Use the ID from the first column in place of `RUN_ID`:
+
+| To do this | Run |
+| --- | --- |
+| Read the original report as JSON | `mortis runs RUN_ID` |
+| Save the report to a file | `mortis report --run RUN_ID --output review.md` |
+| See the current findings | `mortis findings --run RUN_ID` |
+| Check if a fix works | `mortis verify --run RUN_ID` |
+| Write a new summary | `mortis summary --run RUN_ID` |
+
+Only `verify` and `summary` use your AI provider.
 
 ## Use reports in scripts
 
 ```sh
-mortis review --staged --progress --format json --output reports/review.md
+mortis review --base main --format json --output reports/review.md
 ```
 
-This writes the versioned review JSON to stdout, sends progress to stderr, and saves a Markdown copy from the same run. Repeat `--output` with a fresh `.json`, `.md`, or `.markdown` filename to save additional copies. `mortis scan` accepts the same `--output` option. Mortis creates missing parent directories and rejects existing destinations. Ignore the reports directory in Git if you keep exports inside the repository.
+This prints JSON on the standard output and also saves a Markdown file. Progress messages go to the standard error, so the JSON stays valid.
 
-| Review exit code | Meaning for automation |
+- Use `.md` or `.markdown` for Markdown, and `.json` for JSON.
+- Repeat `--output` to save more than one file.
+- Mortis does not replace a file that exists. Use a new name each time.
+- If you save reports in the repository, add their directory to `.gitignore`.
+
+The [report format](/docs/engine/report-format/) describes each JSON field. [Exit codes](/docs/engine/commands/#exit-codes) tell you if the report is complete.
+
+## Check a fix
+
+Commit your fix, then run:
+
+```sh
+mortis verify --run RUN_ID
+```
+
+Mortis reads the original code and the new code for each finding in that review.
+
+| Verdict | Meaning |
 | --- | --- |
-| `0` | Review completed, there were no eligible changes, or an unchanged comparison was skipped. Inspect `findings`, `coverage.reused` and the prior run in `comparison` when present. |
-| `2` | Partial coverage or files waived by the configured limit. Inspect `coverage`, `errors`, and `affected_callers` when present. |
-| `1` | Review failed. Inspect the error output. |
+| `fixed` | The change removes the cause of the problem. |
+| `still_present` | The problem is still there. |
+| `uncertain` | The evidence is not sufficient. |
 
-## Revisit a saved run
+This command does not close findings. To close fixed findings during your next review, set [`auto_resolve`](/docs/engine/configuration/#tune-the-review).
 
-Run `mortis runs` in the same repository to find its run IDs. Substitute an ID for `RUN_ID` below. Local history under `$XDG_STATE_HOME/mortis` (default `~/.local/state/mortis`) can contain reviewed source.
+## Decide about a finding
 
-| Task | Command |
+First, list the findings. You need the ID and the version:
+
+```sh
+mortis findings --run RUN_ID
+```
+
+```text title="Output"
+Current findings: 1  Scope: worktree refs/heads/main
+finding-4286652faec010f7556fbaf806edb802  src/billing/reminders.py  open (version 0)  Invoices due on the last day of the period are skipped.
+```
+
+Then record your decision with a reason:
+
+```sh
+mortis triage --run RUN_ID --finding FINDING_ID --version 0 \
+  --state dismissed --reason "The caller adds one day."
+```
+
+| Finding from | Decisions |
 | --- | --- |
-| Inspect the original result | `mortis runs RUN_ID` |
-| Export a saved review or scan without making another model request | `mortis report --run RUN_ID --output reports/saved.md` |
-| Continue an interrupted review with its saved inputs and limits | `mortis review --resume RUN_ID --progress` |
-| Continue an interrupted scan at its saved revision | `mortis scan --resume RUN_ID --progress` |
-| Verify review findings after committing a fix | `mortis verify --run RUN_ID --ref HEAD` |
-| Generate a fresh summary of a saved review | `mortis summary --run RUN_ID` |
-| Inspect current findings and decision history | `mortis findings --run RUN_ID --history` |
-| List failed candidates and their retry eligibility | `mortis assessments --run RUN_ID` |
-| Retry an eligible candidate | `mortis assess --run RUN_ID --candidate CANDIDATE_ID` |
+| A review | `dismissed`, `open` |
+| A security scan | `false_positive`, `accepted_risk`, `open` |
 
-Resumed reviews and scans use their saved limits, concurrency, and assessment policy. Resumed reviews keep their saved caller scope and line numbering. Older runs keep their batched assessment behavior. A dispatched request with unknown usage keeps its token reservation.
+The decision also applies to later runs of the same branch. To undo it, set the state to `open`. If somebody else changed the finding first, the version is different and Mortis rejects your command. List the findings again.
 
-Starting with Engine 0.1.9, a new scan starts with observations from scans and confirmed assessment retries that finished in the same scope before it began. This includes observations from overlapping scans. Resume keeps the original scan history and analysis policy. If Trivy drops a check that the scan already used, the resumed report lists the affected path and withholds the grade.
+To see every decision, add `--history` to `mortis findings`.
 
-Since Engine 0.1.12, a resumed review keeps the PR prompt it started with. A review saved by an earlier release resumes with that release's prompt. Since Engine 0.1.13, a resumed review or retried assessment also keeps its assessment policy. A run saved by Engine 0.1.12 keeps the 0.1.12 rules, and an earlier run keeps the earlier evidence bar. Since Engine 0.1.17, a resumed review or retried assessment also keeps its review scope, so a run saved by an earlier release does not add low-severity style findings.
+## Resume a run
 
-Each review candidate has its own assessment attempt, even when candidates have identical content. To continue an interrupted retry, run `mortis assess --resume RETRY_RUN_ID` with the retry's own run ID. Mortis reuses its saved response when available.
+If a run stops before it finishes, continue it:
 
-Use `mortis triage` to record a decision about a finding. Supply the ID and current version from `mortis findings`, together with a reason. Review findings accept `dismissed` and `open`. Security findings accept `false_positive`, `accepted_risk`, and `open`. The original report stays available by run ID.
+```sh
+mortis review --resume RUN_ID
+mortis scan --resume RUN_ID
+```
 
-For all commands, run `mortis --help`. For provider-specific configuration and detailed options, see the [Mortis Engine README](https://github.com/code-mortis/mortis-engine#readme).
+The run continues with its original code, settings, and connection, even if your files changed. It does not repeat the work that is complete. Do not add other settings.
+
+`verify`, `summary`, and `background` also accept `--resume`.
+
+## Retry one failed assessment
+
+Sometimes a review is complete except for one possible finding that Mortis could not check. You can retry only that one:
+
+```sh
+mortis assessments --run RUN_ID
+mortis assess --run RUN_ID --candidate CANDIDATE_ID
+```
+
+The first command shows which candidates failed and if you can retry them. A retry uses the original code and the same connection. It does not change the original report.
+
+If a retry is blocked, the list shows the reason. For example, you changed a decision after the run, or the provider did not report how many tokens it used.
+
+## Where runs are saved
+
+Runs are in `~/.local/state/mortis`, or in `$XDG_STATE_HOME/mortis`. Only your user can read them. They can contain source code.

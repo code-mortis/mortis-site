@@ -1,86 +1,183 @@
 ---
-title: Local and branch reviews
-description: Choose the Git changes to review, inspect finding evidence, or ask a question about a branch.
+title: Review changes
+description: Choose what to review, read the findings, and review only what changed since the last time.
 ---
 
 ## Run a review
 
 ```sh
-mortis review --connection work --progress
+mortis review
 ```
 
-Mortis takes a snapshot of your changes, reviews eligible files, and checks candidates against the pinned source before reporting findings. Since Engine 0.1.12, the review also proposes likely defects on unchanged lines that a changed caller, lock, contract, or control flow makes reachable. Assessment confirms a defect when normal operation can trigger it and the supplied source does not rule it out. The output includes a run ID and coverage. With one saved profile, you can omit `--connection`.
+Without flags, Mortis reviews everything you changed since the last commit. Use a flag to choose something else:
 
 | Command | What it reviews |
 | --- | --- |
-| `mortis review` | Staged, unstaged, and eligible untracked changes against `HEAD` |
-| `mortis review --staged` | The Git index against `HEAD` |
-| `mortis review --base main --head HEAD` | Changes from the common ancestor with local `main` to the current commit |
-| `mortis review --all` | Every eligible tracked file in the current commit |
-| `mortis review --all --head main` | Every eligible tracked file at the tip of local `main` |
+| `mortis review` | Staged, unstaged, and new files |
+| `mortis review --staged` | Only the staged changes |
+| `mortis review --base main` | The current branch, compared with `main` |
+| `mortis review --base main --head feature` | A different branch, compared with `main` |
+| `mortis review --all` | Every file in the current commit |
+| `mortis review --all --head main` | Every file at the tip of `main` |
 
-Add `--preview` to any of these scopes to check your selection. Use `--repo PATH` to select another local clone. For optional code graph context, build the parser image with `mortis graph build` (requires Docker), then pass `--graph` to the review. After upgrading to Engine 0.1.17, rerun `mortis graph build` to create the parser image `mortis-engine-parser:0.1.5`. Graph context is unavailable until this image exists. The image uses Python 3.15 and Tree-sitter 0.27. Since Engine 0.1.17, it also reads valid syntax that the pinned grammars reject, such as a bare `&` in a quoted JSX attribute, `export type * from` in TypeScript, and `lazy import` in Python 3.15. Since Engine 0.1.10, it also resolves absolute Python imports of unique local modules. Review context still uses relative-file imports only. A review can use available graph facts when graph coverage is incomplete.
+A branch review starts at the point where the branch left `main`. It does not include changes that you did not commit. The branches must exist in your local clone.
 
-Set graph extraction limits under `[review.code_graph_limits]` with `max_files`, `max_file_bytes`, and `max_source_bytes`. The defaults are 1,000 files, 1 MiB per file, and 8 MiB in total. The maximums are 5,000 files, 4 MiB, and 32 MiB, and the limits cannot be unlimited. For one run, pass `--graph-max-files`, `--graph-max-file-bytes`, or `--graph-max-source-bytes` with `--graph`. The limits count eligible source files of the whole repository, and since Engine 0.1.16 they include test files. When a repository exceeds a limit, graph context is unavailable for that review and the review continues without it. Raise the limits, or exclude tests with `exclusions`.
+Add `--preview` to any of these commands to see the files first. Add `--progress` to see live progress.
 
-The terminal lists paths where optional graph context was dropped to fit a discovery request. The JSON report lists the affected review units in `code_graph.discovery_omissions`. Read `coverage` for the outcome of the source review.
+## Read the evidence
 
-Since Engine 0.1.11, the review tool folder exclusion matches only a folder whose own name starts with a dot and ends with `review`, such as `.codereview/`. A file such as `.github/actions/code-review/action.yml` is eligible. Program source such as `src/api.key.ts` is also eligible. Other names with a `.pem`, `.key`, `.p12`, or `.pfx` part stay excluded, such as `server.key.bak`. The first incremental or unchanged-tree comparison after this change runs in full.
-
-Since Engine 0.1.16, reviews include test files as review targets, for example `test_*.py`, `*.test.ts`, and files under `__tests__/`. A review of a PR that changes tests uses more tokens. Fixtures, snapshots, `testdata`, and generated files stay excluded, and tests are never executed. To exclude tests, add their globs to [`exclusions`](/docs/engine/configuration/) on the base branch. Tests excluded this way are also not read as supporting evidence. `mortis ask` and `mortis describe` also read test files. A review started before the upgrade keeps its saved selection on `--resume`, and the first incremental or unchanged-tree comparison after the upgrade runs in full.
-
-Since Engine 0.1.17, reviews also report low-severity issues in the changed code: style, formatting, naming, readability, maintainability, test, documentation, and accessibility problems. Speculation stays excluded. Expect more findings and higher token use. A review started before the upgrade keeps its original scope on `--resume`, and the first incremental or unchanged-tree comparison after the upgrade runs in full.
-
-Working-tree reviews read files without following symlinks or running Git filters. If the platform cannot provide safe no-follow file access, use `--staged` for the changes you intend to review. Files over 20 MB or otherwise unreadable are reported as coverage gaps when the snapshot can still be built.
-
-A working-tree review can follow an unstaged replacement of a file with a directory or a directory with a file. A file marked only with `git add -N` appears in working-tree scope and enters staged scope once its contents are staged. For files marked `text=auto`, the snapshot applies Git’s line-ending rules.
-
-### Read the evidence
-
-A confirmed finding cites the reviewed path and lines at the pinned revision. New reviews count lines the same way Git does, including in files with bare carriage returns or Unicode line separators. Mortis can read supporting source from unchanged files and look up literal symbols without Docker. When a proposed line replacement is supported by the evidence, the report can include a suggestion. Inspect coverage and errors even when a review returns findings.
-
-For an experimental second pass, add `--second-pass` to a review. It uses the same analysis budget and sends new candidates through assessment. It is off by default. Since Engine 0.1.16, `--second-pass=candidates` revisits only the units whose first pass proposed a candidate, which uses fewer tokens. If it fails, the report retains validated first-pass results and records incomplete coverage.
-
-### Review callers of deleted or renamed files
-
-Starting with Engine 0.1.6, branch, staged, and working-tree reviews look for surviving references to eligible deleted or renamed files. For example, deleting a shell script can bring an unchanged Python line that invokes it into review. Discovery uses the review's file policy and runs without Docker. It also recognizes absolute imports of Python modules under `src/`. For example, moving `src/billing/tax.py` can bring an unchanged `from billing.tax import rate` into review.
-
-```sh
-mortis review --base main --preview --format json
+```text title="Output"
+[high] src/billing/reminders.py:6-6
+  | Invoices due on the last day of the period are skipped.
+Trigger: An invoice has a due date equal to period_end.
+Consequence: The customer does not receive a reminder.
+  src/billing/reminders.py:6-6      return [item for item in invoices if item.due < period_end]
 ```
 
-Look for `affected_callers` in the preview and report. It lists the triggering changes, caller ranges, and discovery limits. An examined range counts only toward caller coverage for that range. Discovery examines at most 512 eligible caller files and 8 MiB of caller source per run. When a discovery limit leaves coverage incomplete, the CLI exits with code `2` and the review retains validated findings. Dynamically constructed references can escape discovery.
+| Part | Meaning |
+| --- | --- |
+| `[high]` | The severity: `critical`, `high`, `medium`, or `low` |
+| **Trigger** | What makes the problem occur |
+| **Consequence** | What goes wrong |
+| Last line | The source line that proves it |
 
-Discovery also recognizes package-relative Python imports, including multiline imports and aliases. Calls through an imported alias can be reviewed even when they are several lines from the import. A shell caller such as `sh ./scripts/rebuild\ cache.sh` can be selected when that script is deleted. The assessor receives the deletion or rename verified against the merge base and head, then checks its effect on the caller.
+The last part of the output is a summary of the change. A finding can also include a replacement for the lines, in the [JSON report](/docs/engine/report-format/#finding).
 
-## Ask about or describe a branch comparison
+**Read the coverage before you trust a clean result.** `Coverage: 2/2 files fully reviewed` means that Mortis read every selected file. If a file failed, its name is in a line that starts with `Incomplete`.
 
-Mortis Engine 0.1.5 adds two commands for comparing the common ancestor of a local base and head with the head commit. Both use the base commit's review settings and send eligible diff context to the selected connection. Use `--connection NAME` to select a saved profile.
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The review is complete, or there was nothing to review. |
+| `1` | The review failed. |
+| `2` | Part of the review is missing, or the command is not valid. |
+| `130` | You cancelled the review. |
 
-```sh
-mortis ask --base main --head HEAD --question-file question.txt --format json
-mortis ask --base main --head HEAD --question-file question.txt --path app.py --line 4:6 --side right --format json
-mortis describe --base main --head HEAD --format json
-```
+Findings do not change the exit code.
 
-`ask` takes a nonempty UTF-8 question file of at most 8,000 characters. Use `--path`, `--line START[:END]`, and `--side` together to focus the question. A range can overlap multiple hunks on the `left` (merge base) or `right` (head) side. Each answer citation gives the path, exact commit, and line range of a supporting hunk.
+## Which files are reviewed
 
-`describe` drafts a title, narrative, and groups of changes that you can review before using in a pull request.
+Reviews read source code, configuration, documentation, and tests. Tests are read, but never executed.
 
-JSON uses `mortis.ask/v1` or `mortis.describe/v1`. Both `completed` and `insufficient_context` exit with code 0. Check `status` before reading `result`. If `limited_context` is true, the context budget left out some hunks. Use `mortis runs RUN_ID` to read a saved result when the output includes a `run_id`. Each command starts a fresh comparison.
+These files are always excluded:
+
+- Lockfiles, images, fonts, archives, and compiled files.
+- Dependencies, build output, caches, and minified or generated files.
+- Test fixtures and snapshots.
+- Files whose names suggest a secret, a credential, or a private key.
+- Instructions for agents, such as `AGENTS.md` and `CLAUDE.md`.
+
+A preview shows the reason for each excluded file:
+
+| Reason | Meaning |
+| --- | --- |
+| `mandatory_exclusion` | Mortis never reads this file. |
+| `configured_exclusion` | Your `exclusions` leave it out. |
+| `rule_exclusion` | Your `rules.exclude` leaves it out. |
+| `unsupported_source` | Mortis does not know this file type. |
+| `default_directory`, `default_pattern` | The file is a fixture, a snapshot, or generated. |
+
+To exclude more files, set [`exclusions`](/docs/engine/configuration/#choose-the-files).
+
+## Get fewer or more findings
+
+| You want | Do this |
+| --- | --- |
+| Fewer findings | Set [`review_sensitivity = "low_noise"`](/docs/engine/configuration/#tune-the-review). Mortis tries to disprove each finding before it reports it. |
+| More findings | Add `--second-pass`. Mortis reads every file again. This uses more tokens. |
+| More findings at a lower cost | Add `--second-pass=candidates`. Mortis reads again only the files where it found something. |
+| Deeper reasoning | Add `--effort high`. |
+| Findings about your conventions | [Add rules](/docs/engine/configuration/#add-rules). |
+
+Reviews also report low-severity issues, such as style, naming, and documentation problems.
 
 ## Review subsequent commits
+
+When you push more commits to a branch, you can review only what is new:
 
 ```sh
 mortis review --base main --incremental --skip-unchanged
 ```
 
-`--incremental` analyzes files changed since the last compatible, fully covered review of the same branch. Each selected file uses its cumulative diff from the common ancestor. The summary and `max_files` still cover the full branch comparison. Use a branch name or its checked-out `HEAD` to keep a consistent history scope. Missing or incomplete history, a changed Engine version, base or configuration, and unavailable ancestry trigger a full comparison. A changed head tree with an eligible deletion or rename also gets a full comparison so callers are checked again. `--graph` and `--second-pass` use the full comparison.
+- `--incremental` reviews only the files that changed since your last complete review of this branch.
+- `--skip-unchanged` sends nothing to the model if the files are identical to that review.
 
-Mortis rechecks previously reviewed Python importers when a module-level function changes its required parameters or its acceptance of `*args` or `**kwargs`. Mortis also rechecks importers when the function is removed, switches between `def` and `async def`, loses an optional keyword, or changes which parameter receives an existing argument. Examples include reordering positional-only parameters and adding a named parameter that captures a keyword previously passed through `**kwargs`. Compatible optional additions and body-only changes still allow reuse.
+```text title="Output"
+Review completed  c972a96a1f77..b1d70ceecb27
+Coverage: 1/3 files fully reviewed. Excluded: 1. Findings: 0. Tokens: 4080.
+Run: 6184c99736724efc9cbe46134172c966
+Comparison: incremental (compatible ancestor). Reused coverage: 2 files. Previous run: 073c7cc5fb4848e5940c63740d784f25.
+```
 
-The first comparison after upgrading establishes a fresh baseline. If the bounded inspection cannot finish, Mortis reviews the full comparison. Fully reverting a reviewed file change also triggers a full review of the remaining branch diff when it would otherwise reuse coverage.
+This report lists only new findings. To see the earlier ones too, run `mortis findings --run RUN_ID`.
 
-`--skip-unchanged` skips model calls when a compatible review already covered the same Git tree, including after an empty commit. The report records `status: skipped`, reuses the prior coverage, including any complete caller coverage, and links to the earlier run. Both options default to `false`. Set `incremental` and `skip_unchanged` under `[review]` on the base branch to enable them independently. Use `--no-incremental` and `--no-skip-unchanged` to override those defaults for one run.
+To make this the default, set [`incremental` and `skip_unchanged`](/docs/engine/configuration/#review-only-what-is-new). To force a full review once, add `--no-incremental --no-skip-unchanged`.
 
-A preview shows the full scope without reading saved reviews. Run `mortis review --base main --preview` separately from the comparison flags. `--resume` uses the saved selection.
+### When Mortis reviews everything again
+
+Mortis runs a full review when it cannot safely reuse the earlier result:
+
+- There is no earlier review of this branch, or it was not complete.
+- The base branch, your configuration, the connection, or the Engine version changed.
+- You rebased the branch.
+- A file was deleted or renamed.
+- You added `--graph` or `--second-pass`.
+
+It also reviews Python files again when a function that they import changes its parameters.
+
+## Review callers of deleted or renamed files
+
+If you delete or rename a file, other files can still use it. Mortis searches the repository for those references and reviews them, even if you did not change them.
+
+For example, if you move `src/billing/tax.py`, Mortis finds an unchanged file that still contains `from billing.tax import rate`.
+
+```text title="Output"
+Affected callers (completed) across 1 deleted or renamed files
+  src/billing/tax.py → src/billing/rates.py
+  src/orders/total.py:1-7 (completed)
+```
+
+Mortis cannot find names that the program builds at run time. The search reads up to 512 files and 8 MiB. If it reaches a limit, the exit code is `2`.
+
+## Ask about or describe a branch comparison
+
+Write a question in a file, then ask it:
+
+```sh
+echo "Can this change skip a reminder?" > question.txt
+mortis ask --base main --question-file question.txt
+```
+
+```text title="Output"
+Yes. The new comparison excludes the last day of the period.
+src/billing/reminders.py:3-9
+```
+
+To ask about specific lines, add all three of these flags:
+
+```sh
+mortis ask --base main --question-file question.txt \
+  --path src/billing/reminders.py --line 4:6 --side right
+```
+
+Use `--side right` for the new code and `--side left` for the old code.
+
+To draft a title and a description for a pull request:
+
+```sh
+mortis describe --base main
+```
+
+Both commands read only the diff. With `--format json`, the exit code is `0` even if the diff does not contain the answer. In that case, `status` is `insufficient_context`.
+
+## Add context from the code graph
+
+The code graph finds the files that your changed files import, and gives them to the model as extra context. It needs Docker.
+
+```sh
+mortis graph build
+mortis review --base main --graph
+```
+
+Build the image once, and again after each upgrade that changes it. The parser runs without network access.
+
+If the graph is not available, the review continues without it. This occurs in repositories with more than 1,000 source files or 8 MiB of source. You can [raise the limits](/docs/engine/configuration/#limit-the-code-graph).
