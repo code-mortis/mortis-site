@@ -4,8 +4,6 @@ description: Start a review, read its findings, and follow each fix through the 
 ---
 
 import DocCapture from '../../../../components/DocCapture.astro';
-import review from '../../../../../assets/docs/code-mortis-review.svg';
-import reviewFinding from '../../../../../assets/code-mortis-review-finding.svg';
 
 ## Review a pull request
 
@@ -16,7 +14,7 @@ import reviewFinding from '../../../../../assets/code-mortis-review-finding.svg'
 
 You need write access to the repository on GitHub. The repository must have [reviews turned on](/docs/app/deployment/#connect-github-and-an-ai-provider).
 
-<DocCapture image={review} alt="Pull request 42 showing its completed review, two open findings, and the affected source paths." />
+<DocCapture name="review" alt="Pull request 42 with a complete review and two open findings." />
 
 ### When a review starts
 
@@ -68,7 +66,7 @@ In **Changes**, choose a file to see its **Diff** or its **Findings**. If the [c
 
 Open a finding to read its evidence. With write access, you can resolve it, dismiss it with a reason, or reopen it. Choose **Board** to see findings in columns and drag a card to change its status.
 
-<DocCapture image={reviewFinding} alt="Review finding drawer with the affected file, suggested change, and resolution actions." />
+<DocCapture name="finding" alt="A review finding with its explanation, a suggested change, and buttons to resolve or dismiss it." />
 
 Status changes go both ways. If you resolve a finding in the App, the GitHub thread is resolved. If you resolve the thread on GitHub, the finding is resolved in the App.
 

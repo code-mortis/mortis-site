@@ -1,25 +1,35 @@
 ---
 import type { ImageMetadata } from 'astro';
 
+// Each picture has a light and a dark version: assets/docs/code-mortis-<name>-<light|dark>.svg
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/docs/*.svg', { eager: true });
+
 interface Props {
-  image: ImageMetadata;
+  name: string;
   alt: string;
 }
 
-const { image, alt } = Astro.props;
+const { name, alt } = Astro.props;
+const images = ['light', 'dark'].map(mode => {
+  const file = files[`../../assets/docs/code-mortis-${name}-${mode}.svg`];
+  if (!file) throw new Error(`Missing ${mode} picture: ${name}`);
+  return { mode, ...file.default };
+});
 ---
 
 <figure class="doc-capture">
-  <a href={image.src} title="Open full-size capture">
-    <img src={image.src} width={image.width} height={image.height} alt={alt} loading="lazy" decoding="async" />
-  </a>
+  {images.map(({ mode, src, width, height }) => <a class={mode} href={src} title="Open full-size picture">
+    <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+  </a>)}
 </figure>
 
 <style>
-  .doc-capture {
-    width: 100%;
-    margin-inline: 0;
+  .doc-capture { margin: 1.75rem 0; }
+  a { display: block; max-width: max-content; overflow: hidden; border: 1px solid var(--sl-color-hairline); border-radius: 12px; }
+  img { display: block; width: auto; max-width: 100%; height: auto; }
+  .dark { display: none; }
+  @media screen {
+    :global([data-theme='dark']) .light { display: none; }
+    :global([data-theme='dark']) .dark { display: block; }
   }
-  a, img { display: block; }
-  img { width: 100%; height: auto; border-radius: .5rem; }
 </style>

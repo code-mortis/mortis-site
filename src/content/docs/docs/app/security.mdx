@@ -4,8 +4,6 @@ description: Scan the default branch, read the grade, and follow each finding un
 ---
 
 import DocCapture from '../../../../components/DocCapture.astro';
-import scanReport from '../../../../../assets/docs/code-mortis-scan-report.svg';
-import scanFinding from '../../../../../assets/code-mortis-scan-finding.svg';
 
 ## Scan a repository
 
@@ -36,8 +34,6 @@ The App does not run your code during a scan. Trivy has no network access while 
 5. **Fix verification** checks whether earlier findings are fixed.
 6. **Report** saves the findings and the grade.
 
-<DocCapture image={scanReport} alt="Saved scan report with the scanned revision, grade, coverage, and findings." />
-
 ## Read the grade
 
 The most severe unresolved finding sets the grade. An accepted risk is not resolved, so it still counts.
@@ -49,6 +45,8 @@ The most severe unresolved finding sets the grade. An accepted risk is not resol
 | **C** | Medium |
 | **D** | High |
 | **F** | Critical |
+
+<DocCapture name="security" alt="The Security page with a C grade, the scanned commit, and three open findings." />
 
 Read the grade together with two other values:
 
@@ -70,7 +68,7 @@ Open a finding to read its evidence, remediation, and history. With write access
 
 Choose **Board** to see all states in columns and drag a card between them.
 
-<DocCapture image={scanFinding} alt="Security finding drawer with saved evidence, remediation, verification guidance, and triage actions." />
+<DocCapture name="security-finding" alt="A security finding with its evidence, its fix, and buttons to create a GitHub issue or change its status." />
 
 ### Fix an exposed secret
 

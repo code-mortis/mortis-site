@@ -3,6 +3,8 @@ title: Code graph
 description: Index a repository to see which files import each other, and give reviews and chat more context.
 ---
 
+import DocCapture from '../../../../components/DocCapture.astro';
+
 ## Explore a code graph
 
 An administrator turns the graph on:
@@ -17,7 +19,7 @@ Then any member with access to the repository can explore it:
 - **Highlight a file** to see its imports. Set **Import direction** and **Connection depth** to show more or fewer files.
 - **Open the file** to read its source at the indexed commit.
 
-![The code graph focused on reminders.py and its import relationships.](../../../../../assets/details/code-mortis-graph.webp)
+<DocCapture name="graph" alt="The code graph with reminders.py highlighted and the files around it." />
 
 ## What the graph improves
 
