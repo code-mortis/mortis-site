@@ -132,6 +132,8 @@ Each field is a list of files. Each file has a `path`.
 | `commit`, `ref` | What was scanned. |
 | `findings` | The [findings](#scan-finding). |
 | `problems` | Why the scan is not complete. |
+| `problem_details` | One `{"code", "message"}` item for each entry in `problems`, in the same order. For example, `code` is `snapshot`, `scanner` or `grade_unknown`. |
+| `invalid_history` | Earlier findings that failed their checks, as `{"id", "reason", "record"}`. The scan does not use them and is partial. |
 | `coverage` | `selected_files` and `completed_files`, the number of files for the model. `inventory` and `excluded` list all the files. |
 | `stages` | The status of each step: `snapshot`, `trivy`, `analysis`, `assessment`, `verification`, and `report`. |
 | `candidates` | Every possible finding from the model, with the reason it was confirmed or rejected. |

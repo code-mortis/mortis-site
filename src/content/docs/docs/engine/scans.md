@@ -5,7 +5,7 @@ description: Check a commit for vulnerable dependencies, unsafe configuration, s
 
 ## Before you start
 
-Install [Trivy 0.77.0](https://github.com/aquasecurity/trivy/releases/tag/v0.77.0) and add it to your `PATH`. Engine 0.1.19 accepts only this version.
+Install [Trivy 0.77.0](https://github.com/aquasecurity/trivy/releases/tag/v0.77.0) and add it to your `PATH`. Engine 0.1.20 accepts only this version.
 
 ```sh
 trivy --version
@@ -54,6 +54,8 @@ A scan has a grade only if it is **complete**. A partial scan shows `Grade: unav
 | A file could not be analyzed | Scan again, or raise the token budget. |
 | Trivy reported a warning | Run Trivy by itself to see the cause. |
 | Two paths differ only by letter case | Rename one of the files. Mortis scans neither of them. |
+| A path cannot be used as evidence, for example one with a backslash | Rename the file. |
+| An earlier finding is not valid | The scan sets it aside in `invalid_history`. Check it, then scan again with `--discard-invalid FINDING_ID`. |
 | The scan stopped | [Resume it](/docs/engine/saved-runs/#resume-a-run). |
 
 These manifests need a lockfile in the same directory: `package.json`, `pyproject.toml`, `Cargo.toml`, `composer.json`, and `Gemfile`.

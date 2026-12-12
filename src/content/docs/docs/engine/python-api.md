@@ -161,6 +161,7 @@ run(
     concurrency=None,
     progress=lambda value: None,
     overrides=None,
+    discarded=(),
 )
 ```
 
@@ -177,6 +178,7 @@ run(
 | `effort` | `str` | `"low"`, `"medium"`, or `"high"`. |
 | `rotations` | list | The IDs of secrets that you rotated. Only for `"scan"`. |
 | `concurrency` | `int` | Requests at the same time, from 1 to 8. Only for `"scan"`. |
+| `discarded` | list | The IDs of set-aside earlier findings to remove, from `invalid_history`. Only for `"scan"`. |
 | `progress` | function | Called with each [progress event](#progress-events). |
 | `overrides` | `dict` | Settings for this run. For a scan, the keys of the [`[scan]` table](/docs/engine/configuration/#configure-scans) except `model`. |
 
@@ -393,5 +395,7 @@ options = new_run(review_sensitivity="balanced", second_pass=None, compares=Fals
 It returns the rule versions and the second pass of a new run. Set `compares=True` for an incremental or unchanged-tree review. It raises `ValueError` for a value that `mortis.toml` does not allow. Save the options with the run and pass them back when the run continues.
 
 To check a key or header value before you save it, call `mortis_engine.security.check_new_secret(value, name)`. It raises `ValueError` if the value has fewer than 8 characters. It accepts an empty value.
+
+Your service can also run the Engine workflows on its own jobs. Subclass `mortis_engine.workflow.Session` and override `send`, which dispatches one prepared request. The Engine keeps the request text, the schema, the validation and the repair attempt. `ask` raises `workflow.StageResultError`, a `ValueError`, when an answer fails validation again after the repair attempt. To cancel a workflow, raise `mortis_engine.review.errors.Cancelled` from its `stopped` callback or from your session. `Cancelled` is not a `ValueError`, and no workflow records it as a failed unit. The [Engine README](https://github.com/code-mortis/mortis-engine#readme) lists the workflow functions and the inputs that they accept.
 
 To run the code graph parser in your own process, install `mortis-engine[graph]` and import `enrich` from `mortis_engine.code_graph.enrichment`.

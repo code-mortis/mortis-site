@@ -65,6 +65,7 @@ mortis scan [--ref REF] [options]
 | --- | --- |
 | `--ref REF` | The branch, tag, or commit to scan. The default is `HEAD`. |
 | `--acknowledge-rotation FINDING_ID` | Records that you rotated or revoked a leaked secret. You can repeat it. |
+| `--discard-invalid FINDING_ID` | Removes an earlier finding that the scan set aside in `invalid_history`. Later scans do not report it again. You can repeat it. |
 | `--output FILE` | Saves the report as `.md`, `.markdown`, or `.json`. You can repeat it. |
 
 It also accepts the [common flags](#common-flags) and these [limits](#limits): `--token-budget`, `--timeout-seconds`, `--max-output-tokens`, `--assessment-token-budget`, and `--verification-token-budget`.
