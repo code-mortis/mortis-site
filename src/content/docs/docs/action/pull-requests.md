@@ -137,4 +137,10 @@ incremental = true
 auto_resolve = true
 ```
 
-After each push, Mortis checks if you fixed the earlier findings. If the evidence shows the fix, it resolves the thread on GitHub. A thread with replies stays open.
+After each push, Mortis checks if you fixed the earlier findings. If the evidence shows the fix, it resolves the thread on GitHub. A thread with replies stays open. This needs the `contents: write` permission, because GitHub resolves threads only for a token with write access.
+
+A review that is partial only because some verdicts were uncertain still resolves verified fixes, when it reviewed every selected file and no file or step failed.
+
+### Dismiss a finding
+
+To dismiss a finding, resolve its Mortis thread. The resolver must have write access to the repository. The finding leaves the summary and the `fail-on-severity` count. A thread that another user resolves, such as the author of a pull request from a fork, does not dismiss the finding. To list the finding again, unresolve the thread.

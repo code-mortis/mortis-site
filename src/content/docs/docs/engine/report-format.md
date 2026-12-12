@@ -59,6 +59,10 @@ mortis review --base main --format json > review.json
 | `provider`, `model` | The model that did the review. |
 | `findings` | The confirmed [findings](#finding). |
 | `history` | Earlier findings of the same scope, with their status. |
+| `open_findings` | Every open finding as `{"id", "severity"}`: the open findings of this run, then earlier findings that are still open. |
+| `earlier_open_findings` | The saved finding of each earlier open finding, with `source_sha`, the commit where it was seen. |
+| `fully_covered` | `true` when every selected file was reviewed or reused, and no file, step, or caller review failed. |
+| `verified_fixes` | Earlier findings that this run resolved after a verified fix, as `{"id", "source_sha"}`. |
 | `coverage` | The [files](#coverage) that were reviewed. |
 | `excluded_files` | The files that were left out, each with a `reason`. |
 | `errors` | The files that failed, each with a `path` and a `message`. |

@@ -29,7 +29,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: code-mortis/mortis-action@2928bf5599f49f6ae3ad5faeab567c4402e8c764 # v0.2.10
+      - uses: code-mortis/mortis-action@02b93fc9bfda35ba68900ffe8a12462fc4e82e55 # v0.2.11
         id: mortis
         with:
           command: scan
@@ -68,7 +68,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: code-mortis/mortis-action@2928bf5599f49f6ae3ad5faeab567c4402e8c764 # v0.2.10
+      - uses: code-mortis/mortis-action@02b93fc9bfda35ba68900ffe8a12462fc4e82e55 # v0.2.11
         id: mortis
         with:
           base: origin/main

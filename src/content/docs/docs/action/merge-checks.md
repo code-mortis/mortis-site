@@ -56,7 +56,7 @@ If you change the severity, the name of the check changes. Update the rule of yo
 | `blocked` | There is an open finding that blocks. | Fix it and push. |
 | `unevaluated` | The review is not complete, or the history cannot be read. | Run the job again. |
 
-To unblock a finding that is wrong, remove the requirement or raise the severity. You cannot dismiss a finding in the Action. If you need this, use the [App](/docs/app/reviews/#follow-a-finding-through-the-next-commit).
+With `fail-on-severity: none`, a review that is partial only because some verdicts were uncertain gets a neutral check with a warning, when it reviewed every selected file. To unblock a finding that is wrong, [resolve its thread](/docs/action/pull-requests/#dismiss-a-finding).
 
 ## Merge queues
 

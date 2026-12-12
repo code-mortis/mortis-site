@@ -16,6 +16,7 @@ Set these under `with`. All are optional.
 | `model` | — | The model. A `model` in `mortis.toml` replaces it. One of the two is required. |
 | `protocol` | — | Replaces the protocol of the preset: `openai`, `openai-responses`, or `anthropic`. |
 | `base-url` | — | Replaces the address of the preset. |
+| `provider-options` | — | [Provider options](/docs/engine/providers/) as a JSON object, for example `'{"prompt_caching":false}'`. Do not put secrets in it. |
 
 ### For pull requests
 
@@ -50,6 +51,7 @@ Set these under `env`.
 | Permission | When you need it |
 | --- | --- |
 | `contents: read` | Always |
+| `contents: write` | `auto_resolve` in `mortis.toml`. GitHub resolves threads only for a token with write access. |
 | `pull-requests: write` | Pull request reviews |
 | `actions: read` | Incremental reviews |
 | `issues: read` | `check-linked-issues` |
