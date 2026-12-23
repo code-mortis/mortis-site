@@ -389,10 +389,10 @@ To start a run with the same rules as `mortis review`, use `new_run`:
 ```python
 from mortis_engine.review.run_policy import new_run
 
-options = new_run(review_sensitivity="balanced", second_pass=None, compares=False)
+options = new_run(review_sensitivity="balanced", second_pass=None, context_package=None, compares=False)
 ```
 
-It returns the rule versions and the second pass of a new run. Set `compares=True` for an incremental or unchanged-tree review. It raises `ValueError` for a value that `mortis.toml` does not allow. Save the options with the run and pass them back when the run continues.
+It returns the rule versions, the second pass, and the context package of a new run. `None` selects the Engine default, so pass the value from `mortis.toml` if there is one. Set `compares=True` for an incremental or unchanged-tree review. It raises `ValueError` for a value that `mortis.toml` does not allow. Save the options with the run and pass them back when the run continues.
 
 To check a key or header value before you save it, call `mortis_engine.security.check_new_secret(value, name)`. It raises `ValueError` if the value has fewer than 8 characters. It accepts an empty value.
 

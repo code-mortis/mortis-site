@@ -45,9 +45,11 @@ mortis review [--base REF | --staged | --all] [--head REF] [options]
 | `--prompt-token-ceiling N` | With `--preview`, plans for a model with this input limit. |
 | `--incremental`, `--no-incremental` | Reviews only the files that changed since the last review. Needs `--base`. |
 | `--skip-unchanged`, `--no-skip-unchanged` | Skips the review if the files are identical. Needs `--base`. |
-| `--second-pass` | Reads every file again. |
-| `--second-pass=candidates` | Reads again only the files with a possible finding. This is the default, except with `--incremental` or `--skip-unchanged`. |
+| `--second-pass=parallel` | Reads every file twice at the same time, independently. This is the default, except with `--incremental` or `--skip-unchanged`. |
+| `--second-pass=candidates` | After the first read, reads again only the files with a possible finding. |
+| `--second-pass` | After the first read, reads every file again. |
 | `--second-pass=off` | Reads each file once. |
+| `--context-package`, `--no-context-package` | Adds related files to each request: package manifests, relative imports, and test support files. On by default. |
 | `--graph` | Adds context from the code graph. |
 | `--graph-max-files N`, `--graph-max-file-bytes N`, `--graph-max-source-bytes N` | Changes the limits of the code graph. Needs `--graph`. |
 | `--output FILE` | Saves the report as `.md`, `.markdown`, or `.json`. You can repeat it. |

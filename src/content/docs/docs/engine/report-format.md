@@ -66,9 +66,9 @@ mortis review --base main --format json > review.json
 | `coverage` | The [files](#coverage) that were reviewed. |
 | `excluded_files` | The files that were left out, each with a `reason`. |
 | `errors` | The files that failed, each with a `path` and a `message`. |
-| `stage_errors` | The steps that failed after analysis, such as the summary. |
+| `stage_errors` | The steps that failed after analysis, such as the summary. If the step is `deduplication`, duplicate findings can remain in its `path`. |
 | `warnings` | Other messages. |
-| `candidates` | Every possible finding, with the reason it was confirmed or rejected. |
+| `candidates` | Every possible finding, with the reason it was confirmed or rejected. If it was merged into another finding, `duplicate_of` has the ID of that finding. |
 | `summary` | The [summary](#summary) of the change. |
 | `settings` | The settings of the run. |
 | `usage` | The [tokens](#token-usage) that were used. |
@@ -80,7 +80,8 @@ Some fields appear only when you use a feature:
 | --- | --- |
 | `comparison` | `incremental` or `skip_unchanged` is on. It contains the `strategy`, the `reason`, and the `baseline_run_id`. |
 | `affected_callers` | You [deleted or renamed a file](/docs/engine/reviews/#review-callers-of-deleted-or-renamed-files). It contains `triggers`, `sites`, and `limits_reached`. |
-| `second_pass` | `second_pass` is on, as it is by default. It contains `status`, `units`, and `added_candidates`. |
+| `second_pass` | `second_pass` is on, as it is by default. It contains `status`, `units`, and `added_candidates`. `selection` is `parallel` or `candidates`, and is absent for `true`. A unit has `first_look_error` if only the second read succeeded. |
+| `context_package_omissions` | Some requests ran without the [related files](/docs/engine/configuration/#tune-the-review). Each item has the `reason` and the `unit_keys`. |
 | `code_graph` | `graph` is on. It contains the `status` and, if it failed, the `reason`. |
 | `verification` | `auto_resolve` is on. It contains the [verification](#verification) of earlier findings. |
 | `fix_prompts` | `ai_fix_prompts_enabled` is on. It contains text for a coding agent. |
@@ -122,7 +123,7 @@ Each field is a list of files. Each file has a `path`.
 | `total_tokens` | The tokens used, or `null` if the provider did not report them. |
 | `reserved_tokens` | The tokens counted against the budget. |
 | `budget_exceeded` | `true` if a budget stopped some work. |
-| `requests` | Each request, with its `stage`, `status`, and `usage`. |
+| `requests` | Each request, with its `stage`, `status`, and `usage`. `queued_at`, `started_at`, and `finished_at` are Unix times in seconds. |
 
 ## Scan report
 

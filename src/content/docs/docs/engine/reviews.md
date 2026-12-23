@@ -83,8 +83,8 @@ To exclude more files, set [`exclusions`](/docs/engine/configuration/#choose-the
 | You want | Do this |
 | --- | --- |
 | Fewer findings | Set [`review_sensitivity = "low_noise"`](/docs/engine/configuration/#tune-the-review). Mortis tries to disprove each finding before it reports it. |
-| More findings | Add `--second-pass`. Mortis reads every file again. This uses more tokens. |
-| A faster, cheaper review | Add `--second-pass=off`. By default, Mortis reads again the files where it found something. |
+| More findings | Set [`review_sensitivity = "broad"`](/docs/engine/configuration/#tune-the-review). |
+| A faster, cheaper review | Add `--second-pass=off`. By default, Mortis reads every file twice at the same time. |
 | Deeper reasoning | Add `--effort high`. |
 | Findings about your conventions | [Add rules](/docs/engine/configuration/#add-rules). |
 
